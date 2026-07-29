@@ -1,5 +1,25 @@
 [
   {
+    "title": "O In\u00EDcio da Minha Jornada de Certifica\u00E7\u00F5es em IA: Azure AI Fundamentals e os Pr\u00F3ximos Passos",
+    "date": "2026-07-29T00:00:00",
+    "tags": [
+      "ai",
+      "certificacao",
+      "azure",
+      "microsoft-foundry",
+      "agent-framework",
+      "carreira",
+      "aprendizagem-continua"
+    ],
+    "summary": "Conquistei recentemente a certifica\u00E7\u00E3o Microsoft Azure AI Fundamentals (AI-901). Partilho como a experi\u00EAncia pr\u00E1tica no Microsoft Foundry, o uso di\u00E1rio de SDKs do Azure AI, forma\u00E7\u00E3o em Agent Framework e exames de treino impulsionaram este primeiro passo.",
+    "slug": "ai-certification-journey-azure-ai-fundamentals",
+    "lang": "pt",
+    "readTimeMinutes": 5,
+    "hasTranslation": true,
+    "translationSlug": "ai-certification-journey-azure-ai-fundamentals",
+    "coverImage": "/images/posts/ai-certification-roadmap.svg"
+  },
+  {
     "title": "Para al\u00E9m do Vibe Coding: A minha experi\u00EAncia com Spec-Driven Development e o GitHub Spec Kit",
     "date": "2026-05-26T00:00:00",
     "tags": [

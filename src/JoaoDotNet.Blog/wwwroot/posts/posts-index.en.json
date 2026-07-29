@@ -1,5 +1,25 @@
 [
   {
+    "title": "Beginning My AI Certification Journey: Azure AI Fundamentals \u0026 What Comes Next",
+    "date": "2026-07-29T00:00:00",
+    "tags": [
+      "ai",
+      "certification",
+      "azure",
+      "microsoft-foundry",
+      "agent-framework",
+      "career",
+      "continuous-learning"
+    ],
+    "summary": "I recently passed the Microsoft Azure AI Fundamentals certification (AI-901). Here is how real-world experience at Microsoft Foundry, hands-on Azure AI SDKs usage, Agent Framework training, and targeted practice exams launched my AI certification journey.",
+    "slug": "ai-certification-journey-azure-ai-fundamentals",
+    "lang": "en",
+    "readTimeMinutes": 4,
+    "hasTranslation": true,
+    "translationSlug": "ai-certification-journey-azure-ai-fundamentals",
+    "coverImage": "/images/posts/ai-certification-roadmap.svg"
+  },
+  {
     "title": "Beyond Vibe Coding: My Experience with Spec-Driven Development and GitHub Spec Kit",
     "date": "2026-05-26T00:00:00",
     "tags": [

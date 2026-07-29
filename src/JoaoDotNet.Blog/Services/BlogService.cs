@@ -19,15 +19,7 @@ public sealed class BlogService
     public async Task<IReadOnlyList<PostMetadata>> GetPostsAsync()
     {
         var cultureCode = GetCultureCode();
-        if (cache.TryGetValue(cultureCode, out var posts))
-        {
-            return posts;
-        }
-
-        var indexPath = $"posts/posts-index.{cultureCode}.json";
-        var loadedPosts = await httpClient.GetFromJsonAsync<List<PostMetadata>>(indexPath) ?? new List<PostMetadata>();
-        cache[cultureCode] = loadedPosts;
-        return loadedPosts;
+        return await GetPostsByCultureAsync(cultureCode);
     }
 
     public async Task<(PostMetadata? Metadata, string Content, bool IsFallback)> GetPostAsync(string slug)
@@ -58,32 +50,40 @@ public sealed class BlogService
             return posts;
         }
 
-        var indexPath = $"posts/posts-index.{cultureCode}.json";
-        var loadedPosts = await httpClient.GetFromJsonAsync<List<PostMetadata>>(indexPath) ?? new List<PostMetadata>();
-        cache[cultureCode] = loadedPosts;
-        return loadedPosts;
+        try
+        {
+            var indexPath = $"posts/posts-index.{cultureCode}.json";
+            var loadedPosts = await httpClient.GetFromJsonAsync<List<PostMetadata>>(indexPath) ?? new List<PostMetadata>();
+            cache[cultureCode] = loadedPosts;
+            return loadedPosts;
+        }
+        catch
+        {
+            return Array.Empty<PostMetadata>();
+        }
     }
 
     private async Task<string?> TryGetMarkdownAsync(string slug, string cultureCode)
     {
-        var response = await httpClient.GetAsync($"posts/{slug}.{cultureCode}.md");
-        if (!response.IsSuccessStatusCode)
+        try
+        {
+            var response = await httpClient.GetAsync($"posts/{slug}.{cultureCode}.md");
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            return await response.Content.ReadAsStringAsync();
+        }
+        catch
         {
             return null;
         }
-
-        return await response.Content.ReadAsStringAsync();
     }
 
     private string GetCultureCode()
     {
-        if (cultureService.IsPortuguese)
-        {
-            return "pt";
-        }
-
-        var cultureName = CultureInfo.CurrentUICulture.Name;
-        return cultureName.StartsWith("pt", StringComparison.OrdinalIgnoreCase) ? "pt" : "en";
+        return cultureService.IsPortuguese ? "pt" : "en";
     }
 
     private static string StripFrontMatter(string content)

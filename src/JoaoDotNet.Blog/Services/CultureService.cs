@@ -36,6 +36,8 @@ public sealed class CultureService
         var normalizedCulture = NormalizeCulture(culture);
         CurrentCulture = normalizedCulture;
         var cultureInfo = CultureInfo.GetCultureInfo(normalizedCulture);
+        CultureInfo.CurrentCulture = cultureInfo;
+        CultureInfo.CurrentUICulture = cultureInfo;
         CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
         CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
     }

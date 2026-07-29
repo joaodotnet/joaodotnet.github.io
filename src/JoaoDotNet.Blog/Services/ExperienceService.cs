@@ -64,12 +64,6 @@ public sealed class ExperienceService
 
     private string GetCultureCode()
     {
-        if (cultureService.IsPortuguese)
-        {
-            return "pt";
-        }
-
-        var cultureName = CultureInfo.CurrentUICulture.Name;
-        return cultureName.StartsWith("pt", StringComparison.OrdinalIgnoreCase) ? "pt" : "en";
+        return cultureService.IsPortuguese ? "pt" : "en";
     }
 }
