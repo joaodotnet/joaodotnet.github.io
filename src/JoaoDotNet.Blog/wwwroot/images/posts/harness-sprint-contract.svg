@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280">
+  <rect width="800" height="280" fill="#f8f9fa" rx="10"/>
+  <!-- Sprint blocks -->
+  <rect x="60" y="90" width="150" height="100" rx="8" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="2"/>
+  <text x="135" y="125" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="13" font-weight="bold">Sprint 1</text>
+  <text x="135" y="150" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Contract agreed</text>
+  <text x="135" y="170" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Testable criteria</text>
+  <rect x="250" y="90" width="150" height="100" rx="8" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="2"/>
+  <text x="325" y="125" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="13" font-weight="bold">Sprint 2</text>
+  <text x="325" y="150" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Contract agreed</text>
+  <text x="325" y="170" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Testable criteria</text>
+  <rect x="440" y="90" width="150" height="100" rx="8" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="2"/>
+  <text x="515" y="125" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="13" font-weight="bold">Sprint 3</text>
+  <text x="515" y="150" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Contract agreed</text>
+  <text x="515" y="170" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="10">Testable criteria</text>
+  <!-- Final -->
+  <rect x="630" y="90" width="120" height="100" rx="8" fill="#d4edda" stroke="#198754" stroke-width="2"/>
+  <text x="690" y="135" text-anchor="middle" fill="#0f5132" font-family="sans-serif" font-size="13" font-weight="bold">Done</text>
+  <text x="690" y="160" text-anchor="middle" fill="#0f5132" font-family="sans-serif" font-size="10">All sprints pass</text>
+  <!-- Arrows -->
+  <path d="M210 140 L250 140" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M400 140 L440 140" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M590 140 L630 140" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#495057"/></marker></defs>
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" fill="#212529" font-family="sans-serif" font-size="16" font-weight="bold">Breaking Work into Sprint Contracts</text>
+</svg>

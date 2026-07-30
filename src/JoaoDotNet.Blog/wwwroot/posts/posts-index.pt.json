@@ -1,5 +1,24 @@
 [
   {
+    "title": "Dominar a Harness Engineering: Transformar Modelos de IA em Agentes Impar\u00E1veis",
+    "date": "2026-07-30T00:00:00",
+    "tags": [
+      "ai",
+      "harness-engineering",
+      "agentes",
+      "llm",
+      "prompt-engineering",
+      "produtividade-developer"
+    ],
+    "summary": "Um modelo de IA sozinho \u00E9 apenas autocomplete sofisticado. Para o transformar num agente verdadeiramente capaz, \u00E9 preciso um harness. Eis cinco dicas de especialista para construir melhores harnesses agn\u00F3sticos que melhoram drasticamente os resultados da IA.",
+    "slug": "mastering-harness-engineering",
+    "lang": "pt",
+    "readTimeMinutes": 7,
+    "hasTranslation": true,
+    "translationSlug": "mastering-harness-engineering",
+    "coverImage": "/images/posts/harness-engineering-cover.svg"
+  },
+  {
     "title": "O In\u00EDcio da Minha Jornada de Certifica\u00E7\u00F5es em IA: Azure AI Fundamentals e os Pr\u00F3ximos Passos",
     "date": "2026-07-29T00:00:00",
     "tags": [
