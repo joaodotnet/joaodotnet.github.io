@@ -1,40 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f8f9fa"/>
-      <stop offset="100%" style="stop-color:#e9ecef"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#181824"/>
     </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#26263a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#74c0fc"/>
+    </marker>
   </defs>
-  <rect width="800" height="350" fill="url(#bg2)" rx="10"/>
-  <!-- Left side: Engine alone -->
-  <rect x="50" y="100" width="180" height="140" rx="10" fill="#dee2e6" stroke="#495057" stroke-width="2"/>
-  <text x="140" y="160" text-anchor="middle" fill="#495057" font-family="sans-serif" font-size="14" font-weight="bold">AI Model</text>
-  <text x="140" y="185" text-anchor="middle" fill="#6c757d" font-family="sans-serif" font-size="11">(Engine alone)</text>
-  <text x="140" y="215" text-anchor="middle" fill="#6c757d" font-family="sans-serif" font-size="10">Next-token prediction</text>
-  <!-- Arrow -->
-  <path d="M270 170 L330 170" stroke="#495057" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#495057"/></marker></defs>
-  <text x="300" y="155" text-anchor="middle" fill="#495057" font-family="sans-serif" font-size="10">+ Harness</text>
-  <!-- Right side: Full car -->
-  <rect x="370" y="60" width="380" height="230" rx="15" fill="#ffffff" stroke="#0d6efd" stroke-width="2.5"/>
-  <text x="560" y="90" text-anchor="middle" fill="#0d6efd" font-family="sans-serif" font-size="14" font-weight="bold">Agentic Harness</text>
-  <!-- Inner engine -->
-  <rect x="480" y="120" width="120" height="60" rx="8" fill="#e7f1ff" stroke="#0d6efd" stroke-width="1.5"/>
-  <text x="540" y="155" text-anchor="middle" fill="#0d6efd" font-family="sans-serif" font-size="11">AI Model</text>
-  <!-- Surrounding components -->
-  <rect x="390" y="120" width="70" height="35" rx="5" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="1"/>
-  <text x="425" y="142" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="9">Tools</text>
-  <rect x="390" y="165" width="70" height="35" rx="5" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="1"/>
-  <text x="425" y="187" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="9">Context</text>
-  <rect x="620" y="120" width="70" height="35" rx="5" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="1"/>
-  <text x="655" y="142" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="9">Loop</text>
-  <rect x="620" y="165" width="70" height="35" rx="5" fill="#d1ecf1" stroke="#0dcaf0" stroke-width="1"/>
-  <text x="655" y="187" text-anchor="middle" fill="#055160" font-family="sans-serif" font-size="9">Evaluation</text>
-  <!-- Bottom labels -->
-  <rect x="420" y="220" width="100" height="30" rx="5" fill="#d4edda" stroke="#198754" stroke-width="1"/>
-  <text x="470" y="240" text-anchor="middle" fill="#0f5132" font-family="sans-serif" font-size="9">Feedforward</text>
-  <rect x="540" y="220" width="100" height="30" rx="5" fill="#f8d7da" stroke="#dc3545" stroke-width="1"/>
-  <text x="590" y="240" text-anchor="middle" fill="#842029" font-family="sans-serif" font-size="9">Feedback</text>
-  <!-- Result label -->
-  <text x="560" y="275" text-anchor="middle" fill="#198754" font-family="sans-serif" font-size="12" font-weight="bold">= Autonomous Agent</text>
+
+  <rect width="100%" height="100%" fill="url(#bg)" rx="12"/>
+  <rect width="100%" height="100%" fill="url(#grid)" rx="12"/>
+
+  <!-- Left: Raw Model (Engine Alone) -->
+  <rect x="40" y="70" width="220" height="210" rx="14" fill="url(#cardGrad)" stroke="#ff4757" stroke-width="1.5"/>
+  <text x="150" y="105" text-anchor="middle" fill="#ff6b81" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">AI Model (Engine)</text>
+  <text x="150" y="130" text-anchor="middle" fill="#8b8ba7" font-family="system-ui, sans-serif" font-size="11">Raw Model Alone</text>
+
+  <rect x="65" y="150" width="170" height="40" rx="8" fill="#14141f" stroke="#ff4757" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="150" y="174" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11">Next-Token Prediction</text>
+
+  <rect x="65" y="200" width="170" height="40" rx="8" fill="#14141f" stroke="#ff4757" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="150" y="224" text-anchor="middle" fill="#ff8787" font-family="system-ui, sans-serif" font-size="11">Stateless &amp; Passive</text>
+
+  <!-- Arrow Middle -->
+  <line x1="280" y1="175" x2="345" y2="175" stroke="#74c0fc" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="312" y="155" text-anchor="middle" fill="#74c0fc" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">+ Harness</text>
+
+  <!-- Right: Autonomous Agent (Model + Harness) -->
+  <rect x="365" y="45" width="395" height="260" rx="16" fill="url(#cardGrad)" stroke="#339af0" stroke-width="2"/>
+  <text x="562" y="78" text-anchor="middle" fill="#74c0fc" font-family="system-ui, sans-serif" font-size="15" font-weight="bold">Autonomous Agent</text>
+
+  <!-- Inner Engine -->
+  <rect x="492" y="105" width="140" height="60" rx="10" fill="#141420" stroke="#ff4757" stroke-width="1.5"/>
+  <text x="562" y="140" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">AI Model Core</text>
+
+  <!-- Harness Layers around Core -->
+  <rect x="390" y="105" width="85" height="40" rx="6" fill="#141420" stroke="#51cf66" stroke-width="1"/>
+  <text x="432" y="129" text-anchor="middle" fill="#51cf66" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Tools / APIs</text>
+
+  <rect x="390" y="155" width="85" height="40" rx="6" fill="#141420" stroke="#cc5de8" stroke-width="1"/>
+  <text x="432" y="179" text-anchor="middle" fill="#cc5de8" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Context / RAG</text>
+
+  <rect x="650" y="105" width="85" height="40" rx="6" fill="#141420" stroke="#ff922b" stroke-width="1"/>
+  <text x="692" y="129" text-anchor="middle" fill="#ff922b" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">ReAct Loop</text>
+
+  <rect x="650" y="155" width="85" height="40" rx="6" fill="#141420" stroke="#20c997" stroke-width="1"/>
+  <text x="692" y="179" text-anchor="middle" fill="#20c997" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Evaluation</text>
+
+  <!-- Feedforward & Feedback Controls -->
+  <rect x="410" y="215" width="135" height="35" rx="6" fill="#141420" stroke="#51cf66" stroke-width="1"/>
+  <text x="477" y="237" text-anchor="middle" fill="#a9e91c" font-family="system-ui, sans-serif" font-size="10">Feedforward Guides</text>
+
+  <rect x="580" y="215" width="135" height="35" rx="6" fill="#141420" stroke="#ff922b" stroke-width="1"/>
+  <text x="647" y="237" text-anchor="middle" fill="#ffd8a8" font-family="system-ui, sans-serif" font-size="10">Feedback Sensors</text>
+
+  <!-- Result text -->
+  <text x="562" y="285" text-anchor="middle" fill="#51cf66" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Full Autonomous Capability</text>
 </svg>

@@ -1,6 +1,6 @@
 ---
 title: "Mastering Harness Engineering: Turning AI Models into Unstoppable Agents"
-date: 2026-07-30
+date: 2026-08-02
 tags: [ai, harness-engineering, agents, llm, prompt-engineering, developer-productivity]
 summary: "An AI model alone is just fancy autocomplete. To turn it into a truly capable agent, you need a harness. Here are five expert tips for building better agentic harnesses that drastically improve your AI outputs."
 slug: mastering-harness-engineering
@@ -8,7 +8,7 @@ lang: en
 coverImage: /images/posts/harness-engineering-cover.svg
 ---
 
-If you want to get the most out of modern AI, you need to understand that an AI model by itself is simply doing next-token prediction—fancy autocomplete. To turn that model into a truly capable agent, it needs a "harness."
+If you want to get the most out of modern AI, you need to understand that an AI model by itself is simply doing next-token prediction: fancy autocomplete. To turn that model into a truly capable agent, it needs a "harness."
 
 ## What is a Harness?
 
@@ -35,7 +35,7 @@ Combining both ensures your agent stays on track and catches errors before human
 
 ## 2. Implement a "Generator-Evaluator" Loop
 
-When asked to evaluate their own work, AI agents suffer from extreme leniency—they will confidently praise their own mediocre results. To solve this, separate the agent doing the work from the agent judging it.
+When asked to evaluate their own work, AI agents suffer from extreme leniency: they will confidently praise their own mediocre results. To solve this, separate the agent doing the work from the agent judging it.
 
 ![Generator-Evaluator Loop](/images/posts/harness-generator-evaluator.svg)
 
@@ -73,7 +73,7 @@ Always look for opportunities to strip away scaffolding that is no longer load-b
 
 ## Harness Engineering in the Wild
 
-You don't always have to build a harness from scratch—in fact, you are likely already using one. Modern AI developer tools are essentially custom-built agent harnesses wrapped around powerful foundation models:
+You don't always have to build a harness from scratch; in fact, you are likely already using one. Modern AI developer tools are essentially custom-built agent harnesses wrapped around powerful foundation models:
 
 *   **VS Code Agent Mode & GitHub Copilot App:** Built on Microsoft's **Copilot Agentic Harness**, these tools combine workspace context (AST, Git diffs, `copilot-instructions.md`) with feedback sensors that monitor terminal diagnostics and LSP errors to trigger self-correction loops.
 *   **Claude Code:** Driven by the **Claude Code Agent Harness**, Anthropic takes a CLI-first approach using standard Unix tools (`bash`, `ripgrep`), Model Context Protocol (MCP) servers, and prompt caching to keep the execution loop lean and fast.
