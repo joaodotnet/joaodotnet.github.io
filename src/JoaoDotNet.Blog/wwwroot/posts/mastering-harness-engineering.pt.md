@@ -71,6 +71,19 @@ Procure sempre oportunidades de remover andaimes que já não suportam carga, ma
 
 ---
 
+## Harness Engineering no Mundo Real
+
+Não precisa de construir um harness do zero — na verdade, é provável que já esteja a usar um. As ferramentas de desenvolvimento de IA modernas são, no fundo, harnesses de agentes personalizados que envolvem modelos de fundação poderosos:
+
+*   **VS Code Agent Mode & GitHub Copilot App:** Construídos sobre o **Copilot Agentic Harness** da Microsoft, estas ferramentas combinam contexto do espaço de trabalho (AST, diffs de Git, `copilot-instructions.md`) com sensores de feedback que monitorizam diagnósticos de terminal e erros do LSP para despoletar ciclos de autocorreção.
+*   **Claude Code:** Impulsionado pelo **Claude Code Agent Harness**, a Anthropic adota uma abordagem focada em CLI utilizando ferramentas Unix padrão (`bash`, `ripgrep`), servidores Model Context Protocol (MCP) e cache de prompts para manter o ciclo de execução simples e rápido.
+*   **OpenAI Codex:** Suportado pelo **Codex Agent Runtime**, a OpenAI utiliza uma arquitetura de servidor de aplicações JSON-RPC combinada com sandboxes isoladas e portões de avaliação automatizada para executar e verificar alterações de código em segurança.
+*   **Google Antigravity (IDE & CLI `agy`):** Baseia-se no **Antigravity Harness** unificado através da sua aplicação desktop, IDE e CLI de terminal, permitindo que um agente gestor principal orquestre fluxos de trabalho multi-agente e registe skills personalizadas em paralelo.
+
+Quer esteja a escrever um ficheiro de regras `AGENTS.md`, a conectar um servidor MCP ou a configurar testes automatizados em segundo plano para o seu agente, está ativamente a praticar harness engineering.
+
+---
+
 ## Conclusão
 
 Harness engineering é a disciplina-chave que separa o uso amador de IA dos agentes autónomos de nível de produção. Ao equilibrar controlos feedforward e feedback, implementar ciclos gerador-avaliador, praticar empatia com o agente, usar contratos de sprint, e iterar continuamente, pode transformar qualquer modelo de linguagem capaz num trabalhador fiável e de alta qualidade.

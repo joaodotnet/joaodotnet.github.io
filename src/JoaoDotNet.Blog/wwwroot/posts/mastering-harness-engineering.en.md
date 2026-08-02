@@ -71,6 +71,19 @@ Always look for opportunities to strip away scaffolding that is no longer load-b
 
 ---
 
+## Harness Engineering in the Wild
+
+You don't always have to build a harness from scratch—in fact, you are likely already using one. Modern AI developer tools are essentially custom-built agent harnesses wrapped around powerful foundation models:
+
+*   **VS Code Agent Mode & GitHub Copilot App:** Built on Microsoft's **Copilot Agentic Harness**, these tools combine workspace context (AST, Git diffs, `copilot-instructions.md`) with feedback sensors that monitor terminal diagnostics and LSP errors to trigger self-correction loops.
+*   **Claude Code:** Driven by the **Claude Code Agent Harness**, Anthropic takes a CLI-first approach using standard Unix tools (`bash`, `ripgrep`), Model Context Protocol (MCP) servers, and prompt caching to keep the execution loop lean and fast.
+*   **OpenAI Codex:** Powered by the **Codex Agent Runtime**, OpenAI uses a JSON-RPC app server architecture paired with isolated sandboxes and automated evaluation gates to safely run and verify code changes.
+*   **Google Antigravity (IDE & `agy` CLI):** Relies on the unified **Antigravity Harness** across its desktop builder, IDE, and terminal CLI, allowing a primary manager agent to orchestrate multi-agent workflows and register custom skills in parallel.
+
+Whether you are writing an `AGENTS.md` rules file, connecting an MCP server, or setting up automated background tests for your agent, you are actively practicing harness engineering.
+
+---
+
 ## Conclusion
 
 Harness engineering is the key discipline that separates hobbyist AI usage from production-grade autonomous agents. By balancing feedforward and feedback controls, implementing generator-evaluator loops, practicing agent empathy, using sprint contracts, and continuously iterating, you can turn any capable language model into a reliable, high-quality worker.
