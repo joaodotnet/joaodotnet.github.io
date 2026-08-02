@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#181824"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#26263a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#51cf66"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b6b"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bg)" rx="12"/>
+  <rect width="100%" height="100%" fill="url(#grid)" rx="12"/>
+
+  <!-- Generator Box -->
+  <rect x="60" y="70" width="220" height="160" rx="14" fill="url(#cardGrad)" stroke="#fcc419" stroke-width="1.5"/>
+  <text x="170" y="105" text-anchor="middle" fill="#ffe066" font-family="system-ui, sans-serif" font-size="15" font-weight="bold">Generator Agent</text>
+  <text x="170" y="130" text-anchor="middle" fill="#8b8ba7" font-family="system-ui, sans-serif" font-size="11">Produces work &amp; writes code</text>
+  
+  <rect x="85" y="145" width="170" height="30" rx="6" fill="#141420" stroke="#fcc419" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="170" y="165" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10">Generates Output</text>
+
+  <rect x="85" y="185" width="170" height="30" rx="6" fill="#141420" stroke="#fcc419" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="170" y="205" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10">Iterates on Feedback</text>
+
+  <!-- Evaluator Box -->
+  <rect x="520" y="70" width="220" height="160" rx="14" fill="url(#cardGrad)" stroke="#339af0" stroke-width="1.5"/>
+  <text x="630" y="105" text-anchor="middle" fill="#74c0fc" font-family="system-ui, sans-serif" font-size="15" font-weight="bold">Evaluator Agent</text>
+  <text x="630" y="130" text-anchor="middle" fill="#8b8ba7" font-family="system-ui, sans-serif" font-size="11">Judges quality &amp; compliance</text>
+
+  <rect x="545" y="145" width="170" height="30" rx="6" fill="#141420" stroke="#339af0" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="630" y="165" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10">Hard Threshold Criteria</text>
+
+  <rect x="545" y="185" width="170" height="30" rx="6" fill="#141420" stroke="#339af0" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="630" y="205" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10">Files Critiques / Bugs</text>
+
+  <!-- Output Arrow (Top Curved) -->
+  <path d="M 280 115 Q 400 70 520 115" stroke="#51cf66" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="345" y="72" width="110" height="22" rx="4" fill="#141420" stroke="#51cf66" stroke-width="1"/>
+  <text x="400" y="87" text-anchor="middle" fill="#51cf66" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Draft Output</text>
+
+  <!-- Feedback Arrow (Bottom Curved) -->
+  <path d="M 520 185 Q 400 230 280 185" stroke="#ff6b6b" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
+  <rect x="330" y="205" width="140" height="22" rx="4" fill="#141420" stroke="#ff6b6b" stroke-width="1"/>
+  <text x="400" y="220" text-anchor="middle" fill="#ff6b6b" font-family="system-ui, sans-serif" font-size="10" font-weight="bold">Critique &amp; Revision Loop</text>
+
+  <!-- Pass Indicator -->
+  <text x="630" y="260" text-anchor="middle" fill="#51cf66" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Passed Threshold? Ship Code!</text>
+</svg>

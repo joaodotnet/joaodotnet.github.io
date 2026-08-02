@@ -1,5 +1,24 @@
 [
   {
+    "title": "Mastering Harness Engineering: Turning AI Models into Unstoppable Agents",
+    "date": "2026-08-02T00:00:00",
+    "tags": [
+      "ai",
+      "harness-engineering",
+      "agents",
+      "llm",
+      "prompt-engineering",
+      "developer-productivity"
+    ],
+    "summary": "An AI model alone is just fancy autocomplete. To turn it into a truly capable agent, you need a harness. Here are five expert tips for building better agentic harnesses that drastically improve your AI outputs.",
+    "slug": "mastering-harness-engineering",
+    "lang": "en",
+    "readTimeMinutes": 5,
+    "hasTranslation": true,
+    "translationSlug": "mastering-harness-engineering",
+    "coverImage": "/images/posts/harness-engineering-cover.svg"
+  },
+  {
     "title": "Beginning My AI Certification Journey: Azure AI Fundamentals \u0026 What Comes Next",
     "date": "2026-07-29T00:00:00",
     "tags": [
