@@ -1,87 +1,79 @@
 ---
-title: "Beginning My AI Certification Journey: Azure AI Fundamentals & What Comes Next"
+title: "Beginning my AI certification journey: Azure AI Fundamentals and what comes next"
 date: 2026-07-29
 tags: [ai, certification, azure, microsoft-foundry, agent-framework, career, continuous-learning]
-summary: "I recently passed the Microsoft Azure AI Fundamentals certification (AI-901). Here is how real-world experience at Microsoft Foundry, hands-on Azure AI SDKs usage, Agent Framework training, and targeted practice exams launched my AI certification journey."
+summary: "I recently passed the Microsoft Azure AI Fundamentals certification (AI-901). Here is how hands-on work at Microsoft Foundry, Agent Framework training, and practice exams helped me prepare, plus my next goal: AI-103."
 slug: ai-certification-journey-azure-ai-fundamentals
 lang: en
 coverImage: /images/posts/ai-certification-roadmap.svg
 ---
 
-I am excited to share that I have recently achieved the [Microsoft Certified: Azure AI Fundamentals](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/) certification (AI-901).
+I recently passed the [Microsoft Certified: Azure AI Fundamentals](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/) exam (AI-901).
 
-While earning any certification is a satisfying milestone, I view this achievement not as a final destination or a massive triumph, but as the essential first step in a broader, continuous AI certification journey.
+Foundational exams are useful for cementing core concepts: machine learning workloads, computer vision, natural language processing (NLP), generative AI, and responsible AI principles. For me, the exam was also a good check on how well daily development work translates into test readiness.
 
-In software engineering, foundational exams establish a shared vocabulary and baseline understanding of core concepts: machine learning workloads, computer vision, natural language processing (NLP), generative AI, and responsible AI principles. But more than just passing a test, what made this experience rewarding was reflecting on how daily hands-on practice directly fueled my readiness.
-
-Here is a breakdown of how real-world work, structured training, and targeted preparation came together, alongside where I am heading next.
+Here is what went into my preparation and where I am focusing next.
 
 ---
 
-## 1. The Core Advantage: Hands-On Experience at Microsoft Foundry
+## 1. Hands-on experience at Microsoft Foundry
 
-If there is one key lesson from this exam, it is that hands-on experience beats passive cramming every single time.
+Working inside Microsoft Foundry over the past year gave me direct experience with most of the services on the exam long before I opened a study guide.
 
-Over the past year at my company, working within Microsoft Foundry and leveraging modern AI tools on a daily basis provided the bedrock for everything tested on the exam.
+Instead of memorizing service definitions in abstract, I had already spent time using them in production:
 
-Instead of trying to memorize abstract definitions of Azure AI services, I had already spent months interacting with them in practice:
+- **Microsoft Foundry Portal**: Configuring AI resources, managing deployments, and setting up resource groups in the portal made service boundaries and access controls clear.
+- **Azure AI Services SDKs**: Working directly with SDKs for vision, language, document intelligence, and OpenAI models meant questions about endpoints, authentication, and request payloads were straightforward.
+- **Daily AI tooling**: Using AI assistants and agent tools in daily development gave me practical experience with prompt engineering, token limits, and model capabilities.
 
-- **Navigating the Microsoft Foundry Portal**: Configuring AI resources, managing deployments, and understanding resource group structures directly in the portal gave me intuitive clarity on service boundaries and access models.
-- **Working with Azure AI Services SDKs**: Interacting with SDKs across vision, language, document intelligence, and OpenAI models made technical questions about endpoint configurations, authentication, and payload structures second nature.
-- **Daily AI Tool Integration**: Using AI coding assistants and agentic tools in software engineering workflows provided first-hand appreciation of generative AI capabilities, token limits, and prompt engineering principles.
-
-When exam questions asked about selecting the right Azure AI service for a specific business scenario, I could draw directly from real-world usage at Microsoft Foundry.
+When scenario questions asked which Azure AI service fit a given requirement, I could ground my answer in actual usage rather than memory recall.
 
 ---
 
-## 2. Architectural Depth: Microsoft Agent Framework Training
+## 2. Training on the Microsoft Agent Framework
 
-Beyond day-to-day tool usage, having structured architectural training was instrumental in connecting individual services into cohesive systems.
+Complementing day-to-day SDK usage, structured architectural training helped connect individual APIs into larger systems.
 
-Recently, I completed class training on the Microsoft Agent Framework (highlighted in seminars like [Live360 Training Seminars](https://live360events.com/events/training-seminars/2026/oct6/home.aspx)).
+I recently completed classroom training on the Microsoft Agent Framework (similar to topics covered in [Live360 Training Seminars](https://live360events.com/events/training-seminars/2026/oct6/home.aspx)).
 
-This training was crucial because it shifted my perspective from viewing AI as isolated APIs to understanding agentic workflows. Key takeaways included:
+The training shifted my focus from calling standalone APIs to building agentic workflows:
 
-- Core concepts of autonomous agents, tool orchestration, and memory persistence.
-- How Azure AI Services serve as foundational building blocks for complex, multi-agent systems.
-- Designing responsible guardrails and safety filters for agent actions in enterprise environments.
+- Autonomous agent design, tool orchestration, and state persistence.
+- How Azure AI Services act as modular building blocks within multi-agent architectures.
+- Implementing safety guardrails and content filters for agents in enterprise environments.
 
-Understanding these higher-level architectural patterns made the fundamental concepts of Azure AI feel part of a much bigger, exciting paradigm shift.
-
----
-
-## 3. Fine-Tuning Exam Readiness: Whizlabs & Udemy
-
-While practical experience provides deep comprehension, exam success also requires knowing how Microsoft structures its questions.
-
-To bridge the gap between building software and taking a timed exam, I used practice test platforms:
-
-- **Whizlabs**: Great for testing domain knowledge across specific sub-topics (such as Computer Vision vs. NLP feature sets).
-- **Udemy Practice Exams**: Excellent for simulating the real exam interface, time pressure, and multi-choice question formats.
-
-Practice tests helped identify minor blind spots in peripheral topics I do not touch daily, while reinforcing time management so I could complete the test with confidence.
+Seeing how individual AI services fit into broader agent systems made studying the fundamentals much more practical.
 
 ---
 
-## My AI Certification Roadmap
+## 3. Practice exams: Whizlabs and Udemy
 
-Below is a visualization of how these preparation pillars fit together to achieve Azure AI Fundamentals (AI-901), and where the journey leads next:
+Practical experience covers real-world application, but exam success still requires familiarity with how Microsoft formats questions.
+
+To adjust to the exam layout and pacing, I used two practice platforms:
+
+- **Whizlabs**: Useful for checking specific knowledge areas, such as feature differences between Computer Vision and NLP services.
+- **Udemy Practice Exams**: Good for simulating the timed environment, interface, and multiple-choice question formats.
+
+The practice tests highlighted a few edge cases in services I do not use daily, helping me manage my time effectively during the actual exam.
+
+---
+
+## My AI certification roadmap
+
+This diagram shows how these preparation steps fit together for AI-901 and how they lead into my next target:
 
 ![My Azure AI Certification Roadmap](/images/posts/ai-certification-roadmap.svg)
 
 ---
 
-## What Comes Next: Azure AI Apps and Agents Developer Associate (AI-103)
+## What comes next: Azure AI Apps and Agents Developer Associate (AI-103)
 
-Achieving AI Fundamentals is just the starting line. As AI rapidly evolves from simple chat interfaces to autonomous, action-oriented agent systems, my focus is already set on the next milestone.
+My next goal is the [Microsoft Certified: Azure AI Apps and Agents Developer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/) (AI-103).
 
-The next target on my certification roadmap is the [Microsoft Certified: Azure AI Apps and Agents Developer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/).
+To prepare for this associate-level exam, I am taking [Tiago Costa's](https://learn.tiagocosta.com/) training course, **AI-103: Azure AI Apps and Agents Developer**, which focuses on building agent-driven applications on Azure.
 
-To prepare for this associate-level exam, I have been participating in the specialized training courses taught by [Tiago Costa](https://learn.tiagocosta.com/), specifically his course on **AI-103: Azure AI Apps and Agents Developer**. This course is proving invaluable in bridging fundamental concepts with advanced agent engineering.
-
-Key focus areas for this next stage include:
-- Designing and implementing production-grade AI solutions on Azure.
-- Building intelligent agents using Azure AI Agent Service, Semantic Kernel, and AutoGen.
-- Integrating enterprise data sources, RAG (Retrieval-Augmented Generation), and custom tool integrations.
-
-Continuous learning is the heart of modern software engineering. I look forward to sharing more insights, code snippets, and architectural lessons as I progress toward the Associate level.
+My main focus areas for AI-103 include:
+- Building and deploying production AI solutions on Azure.
+- Developing agents with Azure AI Agent Service, Semantic Kernel, and AutoGen.
+- Integrating enterprise data using Retrieval-Augmented Generation (RAG) and custom tools.

@@ -1,8 +1,8 @@
 ---
-title: "Bem-vindo ao Meu Blog"
+title: "Bem-vindo ao meu blog"
 date: 2026-02-22
 tags: [pessoal, introducao, carreira]
-summary: "Uma introdução sobre mim, os meus interesses e o que podem esperar deste blog."
+summary: "Uma breve introdução sobre quem sou, o que faço e o que vou partilhar neste blog."
 slug: welcome
 lang: pt
 coverImage: /images/posts/welcome.jpg
@@ -10,28 +10,27 @@ coverImage: /images/posts/welcome.jpg
 
 # Bem-vindo ao meu blog
 
-Bem-vindo ao meu cantinho na internet! Este espaço foi desenhado para me conhecerem melhor, o que faço, o que me move e as coisas pelas quais sou apaixonado.
+Criei este site como um espaço para escrever sobre o meu trabalho, os projetos em que estou envolvido e os temas que gosto de explorar.
 
-## Sobre Mim
+## Sobre mim
 
-Sou profundamente apaixonado por tecnologia e estou constantemente a desafiar-me para aprender coisas novas. Seja a tirar novas certificações ou a dominar as ferramentas mais recentes, esforço-me para estar sempre na vanguarda. Mas aprender é apenas metade da diversão, também adoro partilhar conhecimento. Acompanhar colegas, ensinar boas práticas e ajudar a equipa a alcançar os nossos objetivos coletivos dá-me um enorme sentido de realização. Podes saber mais sobre o meu percurso profissional na minha página [Sobre](/about).
+Passo bastante tempo a aprender coisas novas em tecnologia, desde tirar certificações a experimentar ferramentas recentes. Além de programar, gosto muito de fazer mentoria a colegas, partilhar boas práticas e ajudar as equipas a atingir os seus objetivos. Podes ler mais sobre o meu percurso na página [Sobre](/about).
 
-Sou viciado em boas práticas de desenvolvimento e adoro tanto programar como configurar infraestrutura. Ferramentas de assistência por IA tornaram-se parte fundamental do meu fluxo de trabalho, ajudando-me a manter a produtividade e a aprender mais rápido. Uso extensivamente o GitHub Copilot, mas também já experimentei ferramentas como o Claude Code.
+Dou muita importância à qualidade do código e a boas práticas de engenharia. Gosto tanto de programar como de configurar infraestrutura. As ferramentas de IA já fazem parte do meu dia a dia: uso o GitHub Copilot com frequência e gosto de testar alternativas como o Claude Code. Ultimamente, tenho explorado desenvolvimento guiado por especificações (spec-driven development), especialmente em projetos de raiz onde ter um plano claro (baseado numa PRD) e uma arquitetura bem definida evita o caos.
 
-Atualmente, estou muito interessado em desenvolvimento guiado por especificações (spec-driven development). É fantástico para projetos novos (greenfield) onde queremos seguir um plano e aderir estritamente às diretrizes de arquitetura.
+## Fora da tecnologia
 
-## Para Além da Tecnologia
+Quando não estou ao computador, acompanho bastante desporto. Sou grande adepto de futebol (e orgulhosamente benfiquista), e raramente falho corridas de F1, MotoGP ou ciclismo. Fora da tecnologia e do desporto, também danço danças latinas.
 
-Quando não estou a programar, normalmente estou a acompanhar desporto, especialmente futebol (sou Benfiquista com orgulho!). Também sou um grande fã de desportos motorizados (F1 e MotoGP) e ciclismo. Numa nota completamente diferente, também sou dançarino, especificamente dançarino de danças latinas.
+## O que esperar por aqui
 
-## O Que Esperar Aqui
-
-Este blog irá focar-se nos tópicos que mais me entusiasmam:
+Estes são os tópicos principais sobre os quais vou escrever:
 - Arquitetura de Software
 - .NET e Aspire
 - Azure
 - IA
 
-E, claro, Blazor! Na verdade, todo este blog é construído com Blazor WebAssembly, mas essa é uma história para outro post.
+E Blazor, claro. Todo este site foi feito em Blazor WebAssembly, um tema sobre o qual pretendo detalhar num próximo artigo.
 
-Obrigado pela visita. Vamos aprender e construir juntos.
+Obrigado pela visita.
+

@@ -2,7 +2,7 @@
 title: "Welcome to My Blog"
 date: 2026-02-22
 tags: [personal, introduction, career]
-summary: "An introduction to me, my interests, and what you can expect from this blog."
+summary: "A quick introduction to who I am, what I do, and what I will be writing about here."
 slug: welcome
 lang: en
 coverImage: /images/posts/welcome.jpg
@@ -10,28 +10,27 @@ coverImage: /images/posts/welcome.jpg
 
 # Welcome to my blog
 
-Welcome to my personal corner on the internet! This space is designed for you to get to know me better, what I do, what drives me, and the things I'm passionate about.
+I built this site as a place to write about what I do, what I'm working on, and the topics I enjoy digging into.
 
-## About Me
+## About me
 
-I'm deeply passionate about technology and constantly pushing myself to learn new things. Whether it's pursuing new certifications or mastering the latest tools, I strive to stay ahead of the curve. But learning is only half the fun, I also love sharing knowledge. Mentoring coworkers, teaching best practices, and helping the team achieve our collective goals gives me a huge sense of accomplishment. You can learn more about my background and professional journey on my [About](/about) page.
+I spend a lot of time learning new things in tech, from taking certifications to picking up new tools. Beyond writing code myself, I really enjoy mentoring colleagues, sharing best practices, and helping teams build things together. You can read more about my background on the [About](/about) page.
 
-I’m addicted to good development practices and love both coding and setting up infrastructure. AI assistant tools have become a core part of my workflow, helping me stay productive and learn faster. I use GitHub Copilot extensively but also enjoy experimenting with tools like Claude Code.
+I care a lot about software craft and dev practices, and I'm just as comfortable working on infrastructure as I am writing application code. AI tools are part of my daily routine: I rely on GitHub Copilot regularly and experiment with tools like Claude Code. Lately, I've been using spec-driven development, especially on greenfield projects where having a clear plan (from a PRD) and consistent architecture keeps things organized.
 
-Currently, I’m really into spec-driven development. It’s amazing for greenfield projects where we want to follow a plan (based on a PRD) and strictly adhere to architecture guidelines.
+## Outside tech
 
-## Beyond Tech
+When I'm away from the keyboard, I follow sports closely. I'm a big football fan (and a proud Benfica supporter), and I rarely miss F1, MotoGP, or cycling races. Outside of tech and sports, I also dance latin dances.
 
-When I'm not coding, I'm usually following sports, especially football (proud Benfica fan!). I'm also a big fan of motor racing (F1 and MotoGP) and cycling. On a completely different note, I'm also a dancer, specifically a latin dancer.
+## What I'll write about
 
-## What to Expect Here
-
-This blog will focus on the topics that excite me most:
+Here are the main topics you can expect to see on this blog:
 - Software Architecture
 - .NET and Aspire
 - Azure
 - AI
 
-And, of course, Blazor! In fact, this entire blog is built with Blazor WebAssembly, but that's a story for another post.
+And Blazor, of course. This entire site is built on Blazor WebAssembly, which I'll write about in detail soon.
 
-Thanks for stopping by. Let's learn and build together.
+Thanks for reading.
+

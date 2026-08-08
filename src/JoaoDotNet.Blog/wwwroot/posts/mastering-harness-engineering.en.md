@@ -2,90 +2,88 @@
 title: "Mastering Harness Engineering: Turning AI Models into Unstoppable Agents"
 date: 2026-08-02
 tags: [ai, harness-engineering, agents, llm, prompt-engineering, developer-productivity]
-summary: "An AI model alone is just fancy autocomplete. To turn it into a truly capable agent, you need a harness. Here are five expert tips for building better agentic harnesses that drastically improve your AI outputs."
+summary: "An AI model on its own is just fast autocomplete. To turn it into a useful agent, you need a harness. Here is how to build better agentic harnesses for reliable performance."
 slug: mastering-harness-engineering
 lang: en
 coverImage: /images/posts/harness-engineering-cover.svg
 ---
 
-If you want to get the most out of modern AI, you need to understand that an AI model by itself is simply doing next-token prediction: fancy autocomplete. To turn that model into a truly capable agent, it needs a "harness."
+An AI model on its own just predicts the next token: it is fancy autocomplete. To turn that model into an agent that actually completes work, you need a harness.
 
-## What is a Harness?
+## What is a harness?
 
-Think of an AI model as the engine of a car. On its own, an engine isn't very useful. The "harness" is everything else built around that engine to make it helpful: the wheels, the steering wheel, the seats, and the instrument cluster. In the context of AI, an agentic harness is all the infrastructure placed around a Large Language Model (LLM) to turn it into an autonomous worker.
+Think of an AI model as a car engine. An engine by itself gets you nowhere. The harness is everything built around it: the wheels, steering wheel, seats, and dashboard. For AI, an agentic harness is the software built around a Large Language Model (LLM) to turn raw text generation into working software.
 
 ![Engine vs Harness Analogy](/images/posts/harness-engine-analogy.svg)
 
-This includes how the agent accesses tools, how it pulls in context from external sources, the programming that keeps it running in a loop, and the evaluation logic used to determine if it has successfully completed a task. Harness engineering is the practice of designing, customizing, and optimizing this surrounding infrastructure to improve the quality, reliability, and autonomy of your AI agents.
+It controls how the agent accesses tools, fetches context, loops through tasks, and evaluates its output. Harness engineering is the work of designing and refining this setup so agents run reliably.
 
-Here are five expert tips to help you build better agentic harnesses and drastically improve your AI's outputs:
-
----
-
-## 1. Balance Feedforward and Feedback Controls
-
-A well-engineered harness acts like a cybernetic governor, utilizing two distinct types of controls to regulate the agent's behavior.
-
-*   **Guides (Feedforward controls):** These steer the agent *before* it acts, increasing the probability of a good result on the first try. Examples include system instructions, coding conventions, or providing a clear architectural template.
-*   **Sensors (Feedback controls):** These observe the agent *after* it acts to help it self-correct. Sensors can be "computational" (fast, deterministic tools like linters and test suites) or "inferential" (AI-driven semantic analysis and code review).
-
-Combining both ensures your agent stays on track and catches errors before human review.
+Here are five practical ways to build better agentic harnesses:
 
 ---
 
-## 2. Implement a "Generator-Evaluator" Loop
+## 1. Balance feedforward and feedback controls
 
-When asked to evaluate their own work, AI agents suffer from extreme leniency: they will confidently praise their own mediocre results. To solve this, separate the agent doing the work from the agent judging it.
+A good harness uses two types of controls to keep an agent on track:
+
+* **Guides (Feedforward controls):** Steer the agent *before* it acts. Examples include system prompts, coding standards, and architectural blueprints.
+* **Sensors (Feedback controls):** Inspect output *after* the agent acts so it can fix mistakes. Computational sensors use linters and test suites; inferential sensors use LLM code reviews.
+
+Using both helps agents catch mistakes before you ever look at the output.
+
+---
+
+## 2. Create a generator and evaluator loop
+
+AI agents are terrible at reviewing their own output. They almost always approve mediocre work. To fix this, split the workflow between a Generator agent and an Evaluator agent.
 
 ![Generator-Evaluator Loop](/images/posts/harness-generator-evaluator.svg)
 
-By creating a multi-agent architecture with a "Generator" and an "Evaluator," you introduce a critical feedback loop. Give your Evaluator concrete, gradable criteria with hard thresholds to follow. The Evaluator can scrutinize the Generator's output, file bug reports or critiques, and send it back for iteration until the work truly meets your standards.
+Give the Evaluator strict, testable criteria. When the Generator produces code or text, the Evaluator checks it, flags issues, and sends it back until the output passes every test.
 
 ---
 
-## 3. Practice "Agent Empathy" and Progressive Disclosure
+## 3. Use progressive disclosure and agent empathy
 
-A common mistake is dumping all of your context onto the agent at the start of a conversation, which clutters the context window and confuses the model. Instead, use **progressive disclosure** by organizing context into specialized "skills" or external integrations (like Notion or GitHub) so the agent only pulls the specific data it needs exactly when it needs it.
+Dumping all repository docs and context into the prompt up front floods the context window. Use **progressive disclosure** instead: organize instructions into modular skills or integration calls (like GitHub or Notion) so the agent fetches context only when necessary.
 
-To test if your setup is effective, use **agent empathy**: put yourself in the agent's shoes. Ask yourself, "Given *only* the context and tools currently provided in this harness, would I be able to accomplish the task?" If the answer is no, your harness needs improvement.
+To check if a harness works, test it with **agent empathy**: look at the exact prompt and tools the agent gets. If you could not complete the task with only that information, the agent won't be able to either.
 
 ---
 
-## 4. Bridge the Gap with "Sprint Contracts"
+## 4. Define sprint contracts for complex tasks
 
-When having an agent tackle complex, multi-step projects, giving it a single, massive prompt often leads to the agent going off the rails. Instead, break the work down into structured chunks or "sprints."
+Giving an agent one massive prompt for a multi-step task usually ends in drift. Break big tasks into small sprints.
 
 ![Sprint Contracts](/images/posts/harness-sprint-contract.svg)
 
-Before any actual work begins, force your Generator and Evaluator agents to negotiate a **sprint contract**. This means the agents must agree on exactly what is going to be built and the specific, testable behaviors that define "done" for that sprint. This ensures the agent stays faithful to your high-level specs without getting lost in the weeds.
+Before writing code, have your Generator and Evaluator establish a **sprint contract**: a clear agreement on what will be built and what tests define completion. This keeps the agent focused on explicit goals instead of wandering off.
 
 ---
 
-## 5. Continuously Iterate and Simplify as Models Evolve
+## 5. Simplify your harness as models improve
 
-Harness engineering is an ongoing practice, not a one-time setup. You should constantly be in a "steering loop," tweaking your tools and instructions whenever an agent repeatedly makes the same mistake.
+Harness engineering requires ongoing adjustments. When an agent repeatedly fails in the same spot, update your prompts, context, or tools.
 
-Furthermore, as base AI models become inherently smarter, pieces of your harness might become unnecessary overhead. For instance, a harness feature built to combat a model's poor long-context retrieval might be entirely redundant in the next model generation.
-
-Always look for opportunities to strip away scaffolding that is no longer load-bearing, keeping your harness as fast, cheap, and simple as possible.
+As base models get better, parts of your harness will become dead weight. Scaffolding built to fix poor context retrieval or weak reasoning in older models might slow down newer ones. Remove workaround code when the underlying model no longer needs it.
 
 ---
 
-## Harness Engineering in the Wild
+## Harness engineering in real developer tools
 
-You don't always have to build a harness from scratch; in fact, you are likely already using one. Modern AI developer tools are essentially custom-built agent harnesses wrapped around powerful foundation models:
+Most modern AI developer tools are custom agent harnesses around foundation models:
 
-*   **VS Code Agent Mode & GitHub Copilot App:** Built on Microsoft's **Copilot Agentic Harness**, these tools combine workspace context (AST, Git diffs, `copilot-instructions.md`) with feedback sensors that monitor terminal diagnostics and LSP errors to trigger self-correction loops.
-*   **Claude Code:** Driven by the **Claude Code Agent Harness**, Anthropic takes a CLI-first approach using standard Unix tools (`bash`, `ripgrep`), Model Context Protocol (MCP) servers, and prompt caching to keep the execution loop lean and fast.
-*   **OpenAI Codex:** Powered by the **Codex Agent Runtime**, OpenAI uses a JSON-RPC app server architecture paired with isolated sandboxes and automated evaluation gates to safely run and verify code changes.
-*   **Google Antigravity (IDE & `agy` CLI):** Relies on the unified **Antigravity Harness** across its desktop builder, IDE, and terminal CLI, allowing a primary manager agent to orchestrate multi-agent workflows and register custom skills in parallel.
+* **VS Code Agent Mode and GitHub Copilot App:** Combine workspace context (AST, Git diffs, `copilot-instructions.md`) with terminal diagnostics and LSP errors to trigger automatic retries.
+* **Claude Code:** Uses standard Unix tools (`bash`, `ripgrep`), Model Context Protocol (MCP) servers, and prompt caching to keep CLI execution fast.
+* **OpenAI Codex:** Uses a JSON-RPC application server, isolated sandboxes, and test gates to run code safely.
+* **Google Antigravity (IDE and `agy` CLI):** Uses the Antigravity Harness across desktop and CLI environments, letting a lead agent orchestrate workflows and load custom skills as needed.
 
-Whether you are writing an `AGENTS.md` rules file, connecting an MCP server, or setting up automated background tests for your agent, you are actively practicing harness engineering.
+If you write an `AGENTS.md` file, connect an MCP server, or set up automated tests for an AI tool, you are doing harness engineering.
 
 ---
 
 ## Conclusion
 
-Harness engineering is the key discipline that separates hobbyist AI usage from production-grade autonomous agents. By balancing feedforward and feedback controls, implementing generator-evaluator loops, practicing agent empathy, using sprint contracts, and continuously iterating, you can turn any capable language model into a reliable, high-quality worker.
+Building a good harness is what separates fragile prompt experiments from reliable agentic workflows. Focus on feedforward guides, clear evaluation loops, progressive context, and regular cleanup.
 
-The model is just the engine. The harness is what makes it drive.
+The model provides raw reasoning. The harness turns that reasoning into useful work.

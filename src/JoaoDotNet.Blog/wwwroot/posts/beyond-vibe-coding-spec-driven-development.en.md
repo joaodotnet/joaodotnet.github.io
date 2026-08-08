@@ -2,164 +2,163 @@
 title: "Beyond Vibe Coding: My Experience with Spec-Driven Development and GitHub Spec Kit"
 date: 2026-05-26
 tags: [ai, software-architecture, spec-driven-development, github-spec-kit, github-copilot, developer-productivity, enterprise-software]
-summary: "Freestyle AI coding (or vibe coding) is great for small demos, but fails at enterprise scale. Here is my honest experience adopting Spec-Driven Development (SDD) to bring structure, predictability, and guardrails to AI-assisted coding."
+summary: "Freestyle AI coding works fine for small prototypes, but struggles in large enterprise codebases. Here is how adopting Spec-Driven Development (SDD) brought structure and guardrails to our AI workflow."
 slug: beyond-vibe-coding-spec-driven-development
 lang: en
 coverImage: /images/profile.jpg
 ---
 
-Not long ago, the bottleneck in software development was typing. We optimized for typing speed, keyboard shortcuts, IDE macros, and boilerplate generators. 
+For a long time, the main bottleneck in software development was typing speed. We tuned IDE shortcuts, set up macros, and relied on boilerplate generators. 
 
-Today, with AI coding assistants like GitHub Copilot, typing is no longer the bottleneck. An LLM can generate hundreds of lines of code in seconds. Instead, the new bottlenecks are **clarity, alignment, and constraints**.
+With tools like GitHub Copilot, an LLM generates hundreds of lines of code in seconds. Typing is no longer the bottleneck. The real constraints are **clarity, intent, and boundaries**.
 
-When we let AI generate code based on vague prompts, we fall into what the industry calls **"vibe coding"**. We prompt, inspect the code, notice something is wrong, prompt again, tweak, and hope it works. While vibe coding is incredibly fun for small side projects and quick prototypes, it breaks down spectacularly in professional, brownfield enterprise codebases.
+Generating code from vague prompts leads to what people call **"vibe coding"**: prompt, inspect, patch, prompt again, and hope everything holds together. That works fine for side projects, but breaks down when working inside large, existing enterprise codebases.
 
-Recently, I gave a tech talk to my team about my real-world experience moving beyond vibe coding. I wanted to share why and how we adopted **Spec-Driven Development (SDD)** using **GitHub Spec Kit**, the lessons we learned, and why writing specifications before code is the key to unlocking the true power of AI-assisted engineering.
+I recently gave a talk to my team at GlinttGlobal about moving past vibe coding. This post covers how we adopted **Spec-Driven Development (SDD)** using **GitHub Spec Kit**, what worked, what didn't, and why writing specifications before code makes AI assistance far more reliable.
 
 ---
 
-## The Problem with "Vibe Coding"
+## The problem with vibe coding
 
-When you go straight from a vague prompt to code, the AI has to make assumptions. In a simple setup, this might seem fine. But in a complex environment, this lack of structure leads to several major pain points:
+Going straight from a vague prompt to generated code forces the AI to guess. In complex projects, that creates predictable problems:
 
-1. **Ambiguous Requirements**: Prompts like *"add audit logging"* are too open-ended. What should be logged? Where? In what format?
-2. **Missing Edge Cases**: LLMs optimize for the "happy path." They rarely ask you how to handle network timeouts, database deadlocks, or malformed inputs unless you explicitly tell them to.
-3. **Hidden Assumptions**: The AI fills requirement gaps with plausible-sounding but project-incorrect defaults.
-4. **Architecture Drift**: Without guidance, the AI will make premature and potentially incorrect design decisions - such as introducing a new library or choosing a design pattern that conflicts with the rest of your codebase.
-5. **Documentation Drift**: When code is generated directly from prompts, you lose the trace of *why* things were built a certain way. The intent remains locked in your chat history instead of your repository.
-6. **Endless Rework**: When stakeholders finally clarify the expectations, you end up throwing away large chunks of generated code.
+1. **Ambiguous requirements**: A prompt like *"add audit logging"* leaves basic questions unanswered. What gets logged, where, and in what schema?
+2. **Ignored edge cases**: LLMs default to the happy path. They rarely handle network timeouts, database deadlocks, or malformed payloads unless asked directly.
+3. **Silent assumptions**: When requirements are missing, the AI fills gaps with plausible defaults that often contradict project standards.
+4. **Architecture drift**: Without explicit rules, the AI might add an unapproved library or pick design patterns that conflict with existing code.
+5. **Lost context**: Generating code straight from chat prompts leaves no record of why decisions were made. Context stays trapped in chat history instead of version control.
+6. **Wasted work**: Once requirements clear up, you end up discarding large portions of generated code.
 
-Here is what the "Vibe Coding Cycle" looks like in practice:
+The typical vibe coding loop looks like this:
 
 ![The Problem with Vibe Coding](/images/posts/vibe-coding-problem.svg)
 
 ---
 
-## Enter Spec-Driven Development (SDD)
+## What is Spec-Driven Development?
 
-**Spec-Driven Development** is a structured process where the team defines the **what** and **why** of a feature before deciding **how** to implement it. It treats the specification not as a static, forgotten PDF, but as an active, living, version-controlled artifact that serves as context for both human developers and AI agents.
+**Spec-Driven Development** is a process where you define a feature's requirements and constraints before writing code. Instead of a static PDF that nobody reads, the specification lives in git as a version-controlled document that provides operational context for both developers and AI tools.
 
-As I like to say to my team:
-> *"It’s not documentation for documentation’s sake. It’s documentation as operational context for AI and humans."*
+As I tell my team:
+> *"This isn't documentation for documentation’s sake. It’s operational context for AI and humans."*
 
-SDD stands on three core pillars:
-*   **Intent-Driven**: We focus on defining the feature's requirements and constraints first.
-*   **Multi-Step Refinement**: Instead of a single one-shot code generation prompt, we refine our understanding through a structured, step-by-step process.
-*   **Guardrails**: We establish strict rules and engineering principles that the AI is not allowed to violate.
+SDD relies on three main principles:
+* **Intent first**: Focus on requirements and constraints before implementation details.
+* **Step-by-step refinement**: Move through distinct stages instead of trying to generate a full feature in one prompt.
+* **Explicit guardrails**: Define clear rules and boundaries that the AI must follow.
 
-### What SDD is NOT
-When developers hear the word "spec," they often panic and think of old-school Waterfall methods. It is important to clarify:
-*   **It is not Waterfall**: You don't write a 100-page document for the next six months. You write specs incrementally, feature by feature.
-*   **It is not bureaucracy**: It doesn't replace engineering judgment; it focuses it.
-*   **It is not a silver bullet**: It doesn't guarantee the AI will write perfect code, but it drastically reduces the search space for errors.
+### What SDD is not
+
+The word "spec" often makes developers think of heavy upfront planning. A few clarifications:
+* **It is not Waterfall**: You write small, incremental specs per feature, not 100-page specs for the next six months.
+* **It is not extra bureaucracy**: It does not replace engineering judgment; it keeps the team focused.
+* **It is not a silver bullet**: It will not eliminate bugs, but it drastically reduces wrong assumptions.
 
 ---
 
-## Operationalizing SDD with GitHub Spec Kit
+## Using GitHub Spec Kit
 
-To implement this methodology, we chose [GitHub Spec Kit](https://speckit.org/), an open-source, repo-native toolkit designed to structure AI-assisted development workflows.
+We implemented SDD using [GitHub Spec Kit](https://speckit.org/), an open-source, repository-native toolkit for AI-assisted development.
 
-Spec Kit works directly inside your repository and integrates with AI agents (such as GitHub Copilot Chat in VS Code). It enforces a **6-step workflow**, with each step generating a concrete, reviewable markdown file in a dedicated `specs/` directory:
+Spec Kit works inside your repo and integrates with tools like GitHub Copilot Chat. It structures work into six steps, generating reviewable Markdown files under `specs/`:
 
 ![GitHub Spec Kit Workflow](/images/posts/speckit-workflow.svg)
 
-Here is how each command maps to an artifact inside the `.specify/memory/` or `specs/001-feature/` directory:
+Each command produces a specific artifact in `.specify/memory/` or `specs/001-feature/`:
 
 | Command | Output Artifact | Purpose |
 | :--- | :--- | :--- |
-| `/speckit.constitution` | `constitution.md` | Defines project-wide principles, security rules, and coding standards. |
-| `/speckit.specify` | `spec.md` | Captures user stories, acceptance criteria, and feature requirements. |
-| `/speckit.clarify` | Chat Interaction / Log | Prompts the AI to ask questions and identify missing edge cases before code is written. |
-| `/speckit.plan` | `plan.md` (plus contracts & data models) | Defines the technical approach, file changes, and architectural impact. |
-| `/speckit.tasks` | `tasks.md` | Breaks down the plan into a phased, sequential checklist of actionable tasks. |
-| `/speckit.implement` | Real Code / PR | Generates the code, test files, and fixes, constrained by the plan and constitution. |
+| `/speckit.constitution` | `constitution.md` | Project rules, security requirements, and coding standards. |
+| `/speckit.specify` | `spec.md` | User stories, acceptance criteria, and functional requirements. |
+| `/speckit.clarify` | Chat log | Prompts the AI to surface missing edge cases before implementation. |
+| `/speckit.plan` | `plan.md` | Technical approach, affected files, schemas, and contracts. |
+| `/speckit.tasks` | `tasks.md` | Sequential checklist of implementation steps. |
+| `/speckit.implement` | Code & tests | Implementation guided by the plan and constitution. |
 
 ---
 
-## The Key to Enterprise SDD: The Constitution
+## The Constitution: Enforcing team rules
 
-If you take only one thing from this post, let it be this: **The Constitution is the most critical artifact in your AI workflow.**
+The `constitution.md` file is the most effective part of this setup for teams.
 
-In an enterprise environment, we have non-negotiable rules. We have compliance standards, security policies, specific testing expectations, and approved tech stacks. Without a Constitution, the AI doesn't know any of this. It will confidently suggest libraries you aren't allowed to use, write tests in frameworks you don't support, or introduce SQL injection vulnerabilities.
+Enterprise codebases have non-negotiable standards: compliance policies, security rules, testing requirements, and tech stack restrictions. An LLM has no context for those constraints out of the box. Left unguided, it will suggest unvetted libraries, use unsupported test frameworks, or leave open security risks.
 
-> *"Without a constitution, the AI is improvising. With a constitution, the AI is operating inside your engineering system."*
+> *"Without a constitution, the AI improvises. With a constitution, it operates within your engineering standards."*
 
-In our team's Constitution, we encoded rules like:
-*   **Unit Testing**: All new business logic must be covered by unit tests using our approved testing framework.
-*   **Security**: No hardcoded secrets, and all data mutation endpoints must validate roles.
-*   **Architecture**: Follow our Clean Architecture layout; do not bypass the domain layer to write directly to the database.
-*   **Frameworks**: Do not introduce new third-party dependencies without explicit architectural review.
+Our constitution includes rules like:
+* **Unit Testing**: Business logic requires unit tests using our existing test setup.
+* **Security**: Secrets cannot be hardcoded, and mutation endpoints must check user roles.
+* **Architecture**: Respect the project's Clean Architecture structure; do not access the database directly from controllers or UI layers.
+* **Dependencies**: New third-party packages require approval.
 
-When the AI generates a plan or writes code, it checks these rules. If a proposed plan suggests adding a new ORM package, the Constitution acts as a guardrail, keeping the AI aligned with our team's standards.
-
----
-
-## SDD in Brownfield Projects
-
-Many AI tool demos show you how to generate a simple Todo application from scratch. While that looks impressive, it doesn't reflect the daily reality of most developers. Most of us work on **brownfield projects** - large, existing codebases with technical debt, legacy patterns, and complex integrations.
-
-In brownfield environments, SDD is even more valuable:
-*   **Respecting Constraints**: The AI is forced to analyze the existing code patterns (e.g. how error handling or logging is currently structured) and write code that blends in seamlessly, rather than introducing conflicting paradigms.
-*   **Auditability**: Because every change is backed by a `spec.md` and a `plan.md` right in the repo, pull request reviewers can easily verify if the implementation matches the agreed-upon design.
-*   **Safer Modernization**: If we are refactoring a legacy module, we can define the old behavior and the new constraints in the spec, ensuring the AI-generated solution doesn't break existing integrations.
+When the AI drafts a plan or writes code, it evaluates its output against these rules. If a plan suggests pulling in an unapproved package, the constitution blocks it before implementation starts.
 
 ---
 
-## My Honest Experience: The Good, the Difficult, and the Learned
+## SDD in brownfield codebases
 
-Adopting a new workflow is never perfect. Here is my completely honest review of using Spec-Driven Development in a real-world project.
+Demos usually show an AI generating a Todo app from scratch. Real work happens in brownfield codebases with legacy patterns, technical debt, and existing conventions.
 
-### 🟢 The Good
-*   **Incredible AI Output Quality**: The moment we made our requirements and architectural constraints explicit, the AI's first-pass code generation went from "roughly 60% correct" to "almost 90-95% correct."
-*   **Less Wasted Prompting**: We stopped playing the "guess what I want" game with the AI. No more endless cycles of tweaking prompt details because the AI forgot a rule.
-*   **Shared Understanding**: Discussing a feature design using the `spec.md` and `plan.md` in a Pull Request *before* writing code is much faster and cheaper than reviewing a 2,000-line diff later.
-*   **Decomposition**: Having the AI generate a structured `tasks.md` helped us identify which steps could be run in parallel and tackle the implementation systematically without losing context.
-
-### 🔴 The Difficult
-*   **Initial Overhead**: Writing a spec, running clarification loops, and waiting for the AI to draft a plan takes time. For simple 10-minute bug fixes, this process feels far too heavy.
-*   **Developer Temptation**: As developers, our instinct is to jump straight into the editor and start writing code. It requires team discipline to slow down, write the spec, and review the plan first.
-*   **Plan Verification**: The AI's generated technical plans still require critical human review. If you blindly accept a plan, the implementation step will just codify the AI's mistakes.
-*   **Spec Maintenance**: If a requirement changes midway through development, you must update the spec and the plan. Otherwise, they drift, and the AI loses its source of truth.
-
-### 💡 What I Learned
-1. **Right-size the process**: Don't use SDD for everything. It is most valuable when the business logic is complex, the requirements are ambiguous, or the architectural impact is high. For minor tweaks, keep it light.
-2. **The Constitution is a living document**: We update our project's Constitution as we learn new patterns or discover anti-patterns. It becomes the team's shared brain.
-3. **AI is an assistant, not an autonomous agent**: SDD is about *guided development*. You are the architect and the director; the AI is a highly efficient builder. You must provide the blueprint.
+In these environments, specs are particularly useful:
+* **Pattern matching**: The AI analyzes existing error handling or logging conventions and writes code that matches the project style.
+* **Auditable PRs**: Having `spec.md` and `plan.md` in git allows reviewers to compare code against the planned design instead of inferring intent from a massive diff.
+* **Safer refactoring**: When modifying legacy modules, specs explicitly capture existing behavior alongside new constraints to prevent regression.
 
 ---
 
-## The Broader Landscape: Where is the Industry Heading?
+## What worked and what was difficult
 
-GitHub Spec Kit isn't the only player in this space. The entire software engineering industry is converging on spec-driven approaches:
+Changing workflows always comes with friction. Here is what we observed after using SDD on real tasks.
 
-*   **Kiro (AWS)**: An agentic IDE experience (a fork of VS Code) that embeds specs, global steering rules, and event-driven automation hooks directly into the editor.
-*   **BMAD**: The *Breakthrough Method for Agile AI-Driven Development* is an open-source framework that organizes specialized AI agents into virtual agile roles (Product Managers, Architects, Scrum Masters, and QA), mimicking a human product team to generate structured specs and story files before writing code.
-*   **OpenSpec**: An emerging open, vendor-neutral standard for defining software specifications in an machine-readable format that any AI agent can consume.
+### What worked
+* **Higher first-pass accuracy**: Once requirements and architectural rules were explicit, generated code needed far fewer revisions.
+* **Fewer prompt loops**: We spent less time re-prompting Copilot to fix forgotten rules or missing parameters.
+* **Earlier alignment**: Reviewing `spec.md` and `plan.md` in a pull request before code generation caught design flaws when they were easy to fix.
+* **Clearer task breakdown**: A structured `tasks.md` made implementation steps clear and isolated independent work.
 
-This convergence proves that SDD is not just a passing trend. It is the logical evolution of software engineering in the age of generative AI.
+### What was difficult
+* **Overhead on small tasks**: Writing a spec, running clarification rounds, and drafting a plan is unnecessary for a ten-minute bug fix.
+* **Resisting immediate coding**: It takes discipline to pause, write down requirements, and review a plan before opening code files.
+* **Plan verification**: Generated plans require thorough review. Accepting a plan without checking it just automates mistakes.
+* **Keeping specs updated**: If requirements shift mid-task, you must update the spec and plan so the AI context remains accurate.
+
+### Practical takeaways
+1. **Match process to complexity**: Use full SDD for complex features or architectural changes. Skip it or keep it minimal for trivial edits.
+2. **Keep the constitution updated**: Add rules as you establish new patterns or catch recurring mistakes.
+3. **Maintain human ownership**: SDD is guided engineering. The developer owns architecture and verification; the AI handles execution.
 
 ---
 
-## An Adoption Path for Your Team
+## Other spec-driven tooling
 
-If you want to introduce Spec-Driven Development to your team, you don't need to go all-in on day one. You can follow a gradual maturity model:
+GitHub Spec Kit is part of a broader shift toward spec-driven development across the industry:
+
+* **Kiro (AWS)**: A VS Code-based environment that builds specs, steering rules, and automation hooks into the editor.
+* **BMAD**: An open-source framework mapping AI agents to agile roles (Product Manager, Architect, QA) to generate specs and stories before coding.
+* **OpenSpec**: An open standard for machine-readable software specifications.
+
+---
+
+## Adopting SDD in your team
+
+You do not need to change your entire workflow at once. A gradual transition works better:
 
 ![SDD Adoption Maturity Model](/images/posts/maturity-model.svg)
 
-Start at **Level 2** or **Level 3**. Introduce a basic project guidelines file (a Constitution) and write a simple markdown spec for your next major feature. See how the AI responds, measure the quality of the generated code, and iterate from there.
+A practical starting point is Level 2 or 3: create a constitution with basic project rules, then write a simple Markdown spec for your next feature. Evaluate the generated code, adjust your rules, and build from there.
 
 ---
 
-## Conclusion
+## Summary
 
-We are moving away from the era of "vibe coding." As AI models become faster and cheaper, the developers who stand out will not be those who can generate code the quickest, but those who can define requirements, structure architecture, and enforce engineering guardrails the most effectively.
+As AI models get faster, speed of code generation is no longer the main differentiator. Value comes from defining requirements clearly, setting architectural boundaries, and maintaining solid verification loops.
 
-Spec-Driven Development gives us the vocabulary, the workflow, and the discipline to do exactly that. By writing specifications first, we guide the AI to build the right software, the right way, the first time.
+Spec-Driven Development gives teams a structured way to manage AI assistance. Writing specifications upfront ensures AI tools build software that aligns with your engineering standards.
 
 ---
 
-### Additional Resources
-- [GitHub Spec Kit Official Site](https://speckit.org/)
+### Links and references
+- [GitHub Spec Kit](https://speckit.org/)
 - [GitHub Spec Kit Repository](https://github.com/github/spec-kit)
 - [Microsoft Learn: Spec-Driven Development for Enterprise Developers](https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/)
 - [GitHub Blog: Spec-Driven Development with AI](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
@@ -167,4 +166,4 @@ Spec-Driven Development gives us the vocabulary, the workflow, and the disciplin
 
 ---
 
-*This post was inspired by my recent tech talk at GlinttGlobal.*
+*Based on an internal tech talk given at GlinttGlobal.*

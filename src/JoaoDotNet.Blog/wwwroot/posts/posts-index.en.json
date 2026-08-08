@@ -10,16 +10,16 @@
       "prompt-engineering",
       "developer-productivity"
     ],
-    "summary": "An AI model alone is just fancy autocomplete. To turn it into a truly capable agent, you need a harness. Here are five expert tips for building better agentic harnesses that drastically improve your AI outputs.",
+    "summary": "An AI model on its own is just fast autocomplete. To turn it into a useful agent, you need a harness. Here is how to build better agentic harnesses for reliable performance.",
     "slug": "mastering-harness-engineering",
     "lang": "en",
-    "readTimeMinutes": 5,
+    "readTimeMinutes": 4,
     "hasTranslation": true,
     "translationSlug": "mastering-harness-engineering",
     "coverImage": "/images/posts/harness-engineering-cover.svg"
   },
   {
-    "title": "Beginning My AI Certification Journey: Azure AI Fundamentals \u0026 What Comes Next",
+    "title": "Beginning my AI certification journey: Azure AI Fundamentals and what comes next",
     "date": "2026-07-29T00:00:00",
     "tags": [
       "ai",
@@ -30,10 +30,10 @@
       "career",
       "continuous-learning"
     ],
-    "summary": "I recently passed the Microsoft Azure AI Fundamentals certification (AI-901). Here is how real-world experience at Microsoft Foundry, hands-on Azure AI SDKs usage, Agent Framework training, and targeted practice exams launched my AI certification journey.",
+    "summary": "I recently passed the Microsoft Azure AI Fundamentals certification (AI-901). Here is how hands-on work at Microsoft Foundry, Agent Framework training, and practice exams helped me prepare, plus my next goal: AI-103.",
     "slug": "ai-certification-journey-azure-ai-fundamentals",
     "lang": "en",
-    "readTimeMinutes": 4,
+    "readTimeMinutes": 3,
     "hasTranslation": true,
     "translationSlug": "ai-certification-journey-azure-ai-fundamentals",
     "coverImage": "/images/posts/ai-certification-roadmap.svg"
@@ -50,16 +50,16 @@
       "developer-productivity",
       "enterprise-software"
     ],
-    "summary": "Freestyle AI coding (or vibe coding) is great for small demos, but fails at enterprise scale. Here is my honest experience adopting Spec-Driven Development (SDD) to bring structure, predictability, and guardrails to AI-assisted coding.",
+    "summary": "Freestyle AI coding works fine for small prototypes, but struggles in large enterprise codebases. Here is how adopting Spec-Driven Development (SDD) brought structure and guardrails to our AI workflow.",
     "slug": "beyond-vibe-coding-spec-driven-development",
     "lang": "en",
-    "readTimeMinutes": 10,
+    "readTimeMinutes": 7,
     "hasTranslation": true,
     "translationSlug": "beyond-vibe-coding-spec-driven-development",
     "coverImage": "/images/profile.jpg"
   },
   {
-    "title": "Vibe Coding a Blazor WASM Blog: Zero Manual Code",
+    "title": "Vibe coding a Blazor WASM blog: zero manual code",
     "date": "2026-03-19T00:00:00",
     "tags": [
       "blazor",
@@ -67,10 +67,10 @@
       "ai",
       "dotnet10"
     ],
-    "summary": "How I built this Blazor WebAssembly static blog from scratch using AI Agents, Claude Opus 4.6, and GPT-5.3-codex without typing a single line of application code.",
+    "summary": "How I built this Blazor WebAssembly static blog from scratch using AI agents, Claude Opus 4.6, and GPT-5.3-codex without writing application code manually.",
     "slug": "vibe-coding-blazor-blog",
     "lang": "en",
-    "readTimeMinutes": 5,
+    "readTimeMinutes": 4,
     "hasTranslation": true,
     "translationSlug": "vibe-coding-blazor-blog",
     "coverImage": "/images/profile.jpg"
@@ -83,7 +83,7 @@
       "introduction",
       "career"
     ],
-    "summary": "An introduction to me, my interests, and what you can expect from this blog.",
+    "summary": "A quick introduction to who I am, what I do, and what I will be writing about here.",
     "slug": "welcome",
     "lang": "en",
     "readTimeMinutes": 2,

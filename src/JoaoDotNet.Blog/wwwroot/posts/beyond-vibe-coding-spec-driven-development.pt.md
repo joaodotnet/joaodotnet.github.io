@@ -1,165 +1,164 @@
 ---
-title: "Para além do Vibe Coding: A minha experiência com Spec-Driven Development e o GitHub Spec Kit"
+title: "Além do Vibe Coding: A minha experiência com Spec-Driven Development e o GitHub Spec Kit"
 date: 2026-05-26
 tags: [ai, software-architecture, spec-driven-development, github-spec-kit, github-copilot, developer-productivity, enterprise-software]
-summary: "A programação espontânea com IA (ou 'vibe coding') é fantástica para pequenas demonstrações, mas falha à escala empresarial. Eis a minha experiência sincera a adotar o Spec-Driven Development (SDD) para trazer estrutura, previsibilidade e salvaguardas à programação assistida por IA."
+summary: "O vibe coding funciona em protótipos simples, mas torna-se difícil de gerir em projetos empresariais. Mostro como a adoção do Spec-Driven Development (SDD) trouxe estrutura e regras ao nosso fluxo com IA."
 slug: beyond-vibe-coding-spec-driven-development
 lang: pt
 coverImage: /images/profile.jpg
 ---
 
-Não há muito tempo, a dificuldade no desenvolvimento de software era a escrita de código. Otimizávamos a velocidade de escrita, atalhos de teclado, macros do IDE e geradores de código repetitivo (boilerplate).
+Durante muito tempo, o principal estrangulamento no desenvolvimento de software era a velocidade de escrita. Otimizávamos atalhos de teclado, criávamos macros no IDE e usávamos geradores de código repetitivo.
 
-Hoje, com assistentes de programação baseados em IA como o GitHub Copilot, a escrita já não é a principal dificuldade. Um LLM pode gerar centenas de linhas de código em segundos. Em vez disso, os novos pontos de dificuldade são a **clareza, o alinhamento e as restrições**.
+Hoje, com assistentes como o GitHub Copilot, um LLM gera centenas de linhas em segundos. Escrever código deixou de ser a limitação principal. Os desafios reais passaram a ser a **clareza, a intenção e os limites**.
 
-Quando deixamos a IA gerar código com base em prompts vagos, caímos no que a indústria chama de **"vibe coding"**. Escrevemos um prompt, inspecionamos o código, percebemos que algo está errado, escrevemos outro prompt, ajustamos e esperamos que funcione. Embora o "vibe coding" seja incrivelmente divertido para pequenos projetos pessoais e protótipos rápidos, falha espetacularmente em bases de código empresariais complexas e preexistentes (brownfield).
+Gerar código a partir de prompts vagos leva ao que a indústria chama de **"vibe coding"**: escrever um prompt, inspecionar o resultado, fazer ajustes, pedir outra alteração e esperar que tudo funcione. Embora seja prático em projetos pessoais e protótipos rápidos, o método falha em bases de código empresariais existentes (brownfield).
 
-Recentemente, dei uma tech talk à minha equipa sobre a minha experiência real em ir além do "vibe coding". Queria partilhar por que e como adotámos o **Spec-Driven Development (SDD)** usando o **GitHub Spec Kit**, as lições que aprendemos e por que escrever especificações antes do código é a chave para libertar o verdadeiro poder da engenharia assistida por IA.
+Há pouco tempo, apresentei uma tech talk na GlinttGlobal sobre a nossa transição para além do vibe coding. Este artigo resume como adotámos o **Spec-Driven Development (SDD)** com o **GitHub Spec Kit**, o que funcionou bem, os desafios que encontrámos e por que motivo escrever especificações antes do código torna a IA muito mais fiável.
 
 ---
 
-## O Problema do "Vibe Coding"
+## O problema do vibe coding
 
-Quando passamos diretamente de um prompt vago para o código, a IA tem de fazer suposições. Numa configuração simples, isto pode parecer aceitável. Mas num ambiente complexo, esta falta de estrutura leva a várias dificuldades importantes:
+Passar diretamente de um prompt vago para o código obriga a IA a fazer suposições. Em projetos simples isso não cria problemas visíveis, mas em ambientes complexos surgem dificuldades claras:
 
-1. **Requisitos Ambíguos**: Prompts como *"adicionar registo de auditoria"* são demasiado abertos. O que deve ser registado? Onde? Em que formato?
-2. **Casos Extremos (Edge Cases) Esquecidos**: Os LLMs otimizam para o "caminho feliz" (happy path). Raramente perguntam como lidar com falhas de ligação (timeouts), impasses na base de dados (deadlocks) ou dados de entrada malformados, a menos que lhes seja dito explicitamente.
-3. **Suposições Ocultas**: A IA preenche as lacunas dos requisitos com valores predefinidos que parecem plausíveis, mas que estão incorretos para o projeto.
-4. **Desvio Arquitetural (Architecture Drift)**: Sem orientação, a IA tomará decisões de design prematuras e potencialmente incorretas – tais como introduzir uma nova biblioteca ou escolher um padrão de desenho (design pattern) que entra em conflito com o resto da base de código.
-5. **Desvio de Documentação**: Quando o código é gerado diretamente a partir de prompts, perde-se o rasto do *porquê* de as coisas terem sido construídas de determinada forma. A intenção fica guardada no histórico do chat em vez de no repositório.
-6. **Trabalho Redundante Sem Fim**: Quando os stakeholders finalmente clarificam as expectativas, acabamos por deitar fora grandes partes de código gerado.
+1. **Requisitos ambíguos**: Prompts como *"adicionar registo de auditoria"* deixam perguntas fundamentais sem resposta. O que deve ser registado, onde e com que estrutura?
+2. **Casos limite ignorados**: Os LLMs focam-se no caminho principal. Raramente tratam falhas de rede, impasses na base de dados ou payloads inválidos a menos que isso seja pedido explicitamente.
+3. **Decisões ocultas**: Na ausência de detalhes, a IA preenche lacunas com valores padrão que nem sempre correspondem às regras do projeto.
+4. **Desvio arquitetural**: Sem regras explícitas, a IA pode introduzir bibliotecas não aprovadas ou padrões que entram em conflito com o código existente.
+5. **Perda de contexto**: Quando o código nasce diretamente de conversas no chat, a fundamentação das decisões perde-se. A intenção fica guardada no histórico em vez do repositório.
+6. **Trabalho redundante**: Quando os requisitos finais são esclarecidos, partes significativas do código gerado acabam por ser deitadas fora.
 
-Eis como se parece o "Ciclo de Vibe Coding" na prática:
+O ciclo típico de vibe coding funciona assim:
 
 ![O Problema do Vibe Coding](/images/posts/vibe-coding-problem.svg)
 
 ---
 
-## Entra o Spec-Driven Development (SDD)
+## O que é o Spec-Driven Development?
 
-O **Spec-Driven Development** é um processo estruturado onde a equipa define o **quê** e o **porquê** de uma funcionalidade antes de decidir **como** a vai implementar. Trata a especificação não como um PDF estático e esquecido, mas como um artefacto ativo, vivo e sob controlo de versões, que serve de contexto tanto para os programadores humanos como para os agentes de IA.
+O **Spec-Driven Development** é uma abordagem onde a equipa define os requisitos e as restrições de uma funcionalidade antes de escrever código. Em vez de um documento estático em PDF, a especificação fica no repositório, em controlo de versões, servindo de contexto para programadores e agentes de IA.
 
-Como costumo dizer à minha equipa:
-> *"Não é documentação pela documentação em si. É documentação como contexto operacional para a IA e para os humanos."*
+Como costumo referir à minha equipa:
+> *"Não se trata de documentação por formalismo. É documentação como contexto operacional para humanos e IA."*
 
-O SDD apoia-se em três pilares fundamentais:
-*   **Guiado pela Intenção**: Focamo-nos primeiro na definição dos requisitos e restrições da funcionalidade.
-*   **Refinamento em Várias Etapas**: Em vez de um único prompt de geração de código direta (one-shot), refinamos a nossa compreensão através de um processo estruturado, passo a passo.
-*   **Salvaguardas (Guardrails)**: Estabelecemos regras estritas e princípios de engenharia que a IA não pode violar.
+O SDD baseia-se em três pilares:
+* **Foco na intenção**: Definir o comportamento e os limites antes dos detalhes de implementação.
+* **Refinamento por fases**: Avançar em etapas claras em vez de tentar gerar a funcionalidade num único prompt.
+* **Regras explícitas**: Definir limites claros que a IA não pode ultrapassar.
 
-### O que o SDD NÃO é
-Quando os programadores ouvem a palavra "especificação", muitas vezes entram em pânico e pensam nos métodos antigos em Cascata (Waterfall). É importante clarificar:
-*   **Não é Waterfall (Cascata)**: Não vais escrever um documento de 100 páginas para os próximos seis meses. Escreves especificações de forma incremental, funcionalidade a funcionalidade.
-*   **Não é burocracia**: Não substitui o julgamento de engenharia; foca-o.
-*   **Não é uma solução mágica**: Não garante que a IA vá escrever código perfeito, mas reduz drasticamente o espaço de procura de erros.
+### O que o SDD não é
+
+A palavra "especificação" por vezes sugere processos pesados. Convém clarificar:
+* **Não é Waterfall**: As especificações são escritas de forma incremental por funcionalidade, não num documento longo para os meses seguintes.
+* **Não é burocracia**: Não substitui o critério técnico da equipa, apenas dá direção ao trabalho.
+* **Não é uma solução mágica**: Não garante código sem erros, mas reduz substancialmente o espaço para falhas de interpretação.
 
 ---
 
-## Operacionalizar o SDD com o GitHub Spec Kit
+## Como aplicámos o GitHub Spec Kit
 
-Para implementar esta metodologia, escolhemos o [GitHub Spec Kit](https://speckit.org/), um conjunto de ferramentas de código aberto e nativo do repositório, concebido para estruturar fluxos de trabalho de desenvolvimento assistidos por IA.
+Para colocar esta metodologia em prática usámos o [GitHub Spec Kit](https://speckit.org/), um conjunto de ferramentas open-source integrado no repositório.
 
-O Spec Kit funciona diretamente dentro do teu repositório e integra-se com agentes de IA (como o GitHub Copilot Chat no VS Code). Impõe um **fluxo de trabalho de 6 etapas**, com cada etapa a gerar um ficheiro markdown concreto e passível de revisão num diretório dedicado `specs/`:
+O Spec Kit funciona no próprio projeto e liga-se a ferramentas como o GitHub Copilot Chat. O trabalho é dividido em seis passos, com cada passo a gerar um ficheiro Markdown na pasta `specs/`:
 
 ![Fluxo de Trabalho do GitHub Spec Kit](/images/posts/speckit-workflow.svg)
 
-Eis como cada comando se mapeia num artefacto dentro do diretório `.specify/memory/` ou `specs/001-feature/`:
+Cada comando mapeia para um artefacto específico em `.specify/memory/` ou `specs/001-feature/`:
 
-| Comando | Artefacto de Saída | Objetivo |
+| Comando | Ficheiro gerado | Objetivo |
 | :--- | :--- | :--- |
-| `/speckit.constitution` | `constitution.md` | Define princípios globais do projeto, regras de segurança e padrões de código. |
-| `/speckit.specify` | `spec.md` | Regista as user stories, critérios de aceitação e requisitos da funcionalidade. |
-| `/speckit.clarify` | Interação / Registo de Chat | Solicita à IA que faça perguntas e identifique casos extremos esquecidos antes de o código ser escrito. |
-| `/speckit.plan` | `plan.md` (mais contratos e modelos de dados) | Define a abordagem técnica, alterações de ficheiros e impacto arquitetural. |
-| `/speckit.tasks` | `tasks.md` | Divide o plano numa lista de tarefas (checklist) sequencial e faseada de tarefas acionáveis. |
-| `/speckit.implement` | Código Real / PR | Gera o código, ficheiros de teste e correções, limitado pelo plano e pela constituição. |
+| `/speckit.constitution` | `constitution.md` | Define regras do projeto, segurança e convenções de código. |
+| `/speckit.specify` | `spec.md` | Regista user stories, critérios de aceitação e requisitos funcionais. |
+| `/speckit.clarify` | Registo no chat | Pede à IA para identificar casos limite em falta antes do desenvolvimento. |
+| `/speckit.plan` | `plan.md` | Define a abordagem técnica, ficheiros afetados, modelos e contratos. |
+| `/speckit.tasks` | `tasks.md` | Divide o plano numa lista sequencial de tarefas. |
+| `/speckit.implement` | Código e testes | Gera a implementação orientada pelo plano e pela constituição. |
 
 ---
 
-## A Chave para o SDD Empresarial: A Constituição
+## A Constituição: Garantir as regras da equipa
 
-Se retiveres apenas uma coisa deste post, que seja esta: **A Constituição é o artefacto mais crítico no teu fluxo de trabalho com IA.**
+O ficheiro `constitution.md` é o elemento mais determinante deste processo.
 
-Num ambiente empresarial, temos regras não negociáveis. Temos normas de conformidade (compliance), políticas de segurança, expectativas específicas de testes e stacks tecnológicas aprovadas. Sem uma Constituição, a IA não sabe nada disto. Irá sugerir com toda a confiança bibliotecas que não estás autorizado a usar, escrever testes em frameworks que não suporta ou introduzir vulnerabilidades de injeção de SQL.
+Em projetos empresariais existem normas obrigatórias: políticas de segurança, regras de conformidade, exigências de testes e restrições na stack tecnológica. Sem esta orientação, o LLM sugere bibliotecas não autorizadas, escreve testes em frameworks não utilizadas ou ignora validações de segurança.
 
-> *"Sem uma constituição, a IA está a improvisar. Com uma constituição, a IA está a operar dentro do teu sistema de engenharia."*
+> *"Sem uma constituição, a IA improvisa. Com uma constituição, trabalha dentro das regras da equipa."*
 
-Na Constituição da nossa equipa, codificámos regras como:
-*   **Testes Unitários**: Toda a nova lógica de negócio deve ser coberta por testes unitários usando a nossa framework de testes aprovada.
-*   **Segurança**: Sem segredos (secrets) codificados diretamente no código (hardcoded), e todos os endpoints de mutação de dados devem validar perfis de acesso (roles).
-*   **Arquitetura**: Seguir a nossa estrutura de Clean Architecture; não contornar a camada de domínio para escrever diretamente na base de dados.
-*   **Frameworks**: Não introduzir novas dependências de terceiros sem uma revisão arquitetural explícita.
+Na constituição do nosso projeto definimos regras como:
+* **Testes unitários**: Toda a lógica de negócio nova deve ter testes unitários na framework em uso.
+* **Segurança**: Não permitir credenciais ou chaves no código e validar permissões nos endpoints de alteração de dados.
+* **Arquitetura**: Respeitar a estrutura de Clean Architecture, sem aceder à base de dados a partir dos controladores ou da interface.
+* **Dependências**: Não adicionar novos pacotes sem validação prévia.
 
-Quando a IA gera um plano ou escreve código, ela verifica estas regras. Se um plano proposto sugerir a adição de um novo pacote ORM, a Constituição atua como uma salvaguarda, mantendo a IA alinhada com os padrões da nossa equipa.
-
----
-
-## SDD em Projetos Brownfield
-
-Muitas demonstrações de ferramentas de IA mostram como gerar uma aplicação simples de Tarefas do zero. Embora pareça impressionante, isso não reflete a realidade diária da maioria dos programadores. A maioria de nós trabalha em **projetos brownfield** – bases de código grandes e existentes, com dívida técnica, padrões legados e integrações complexas.
-
-Em ambientes brownfield, o SDD é ainda mais valioso:
-*   **Respeito pelas Restrições**: A IA é forçada a analisar os padrões de código existentes (por exemplo, como o tratamento de erros ou o registo de logs estão estruturados atualmente) e a escrever código que se integra perfeitamente, em vez de introduzir paradigmas em conflito.
-*   **Auditabilidade**: Como cada alteração é apoiada por um `spec.md` e um `plan.md` diretamente no repositório, os revisores de pull requests podem facilmente verificar se a implementação coincide com o design acordado.
-*   **Modernização Mais Segura**: Se estivermos a refatorar um módulo legado, podemos definir o comportamento antigo e as novas restrições na especificação, garantindo que a solução gerada pela IA não quebra as integrações existentes.
+Quando a IA elabora um plano ou gera código, valida as propostas contra estas regras. Se um plano sugerir a introdução de uma nova biblioteca não aprovada, a constituição bloqueia essa decisão antes da implementação.
 
 ---
 
-## A Minha Experiência Sincera: O Bom, o Difícil e o que Aprendi
+## SDD em bases de código existentes (brownfield)
 
-Adotar um novo fluxo de trabalho nunca é perfeito. Eis a minha análise totalmente sincera sobre o uso do Spec-Driven Development num projeto real.
+A maioria das demonstrações de IA foca-se na criação de aplicações simples a partir do zero. No entanto, a realidade do trabalho diário envolve bases de código maduras, com histórico, dívida técnica e convenções estabelecidas.
 
-### 🟢 O Bom
-*   **Qualidade Incrível do Código Gerado pela IA**: No momento em que tornámos explícitos os nossos requisitos e restrições arquiteturais, a geração de código da IA à primeira tentativa passou de "cerca de 60% correta" para "quase 90-95% correta".
-*   **Menos Prompts Desperdiçados**: Deixámos de jogar o jogo de "adivinha o que eu quero" com a IA. Acabaram-se os ciclos infinitos de ajuste de detalhes no prompt porque a IA se esqueceu de uma regra.
-*   **Entendimento Partilhado**: Discutir o design de uma funcionalidade usando o `spec.md` e o `plan.md` num Pull Request *antes* de escrever o código é muito mais rápido e barato do que rever um diff de 2000 linhas mais tarde.
-*   **Decomposição**: Ter a IA a gerar um `tasks.md` estruturado ajudou-nos a identificar quais as etapas que podiam ser executadas em paralelo e a abordar a implementação de forma sistemática sem perder o contexto.
-
-### 🔴 O Difícil
-*   **Sobrecarga Inicial (Overhead)**: Escrever uma especificação, executar ciclos de clarificação e esperar que a IA elabore um plano leva o seu tempo. Para correções de bugs simples de 10 minutos, este processo parece demasiado pesado.
-*   **A Tentação do Programador**: Como programadores, o nosso instinto é saltar diretamente para o editor e começar a escrever código. Requer disciplina de equipa para abrandar, escrever a especificação e rever o plano primeiro.
-*   **Verificação do Plano**: Os planos técnicos gerados pela IA ainda requerem uma revisão humana crítica. Se aceitares um plano cegamente, a etapa de implementação irá apenas codificar os erros da IA.
-*   **Manutenção da Especificação**: Se um requisito mudar a meio do desenvolvimento, é necessário atualizar a especificação e o plano. Caso contrário, eles divergem e a IA perde a sua fonte de verdade.
-
-### 💡 O que Aprendi
-1. **Dimensionar adequadamente o processo**: Não uses o SDD para tudo. É mais valioso quando a lógica de negócio é complexa, os requisitos são ambíguos ou o impacto arquitetural é elevado. Para pequenos ajustes, simplifica.
-2. **A Constituição é um documento vivo**: Atualizamos a Constituição do nosso projeto à medida que aprendemos novos padrões ou descobrimos antipadrões. Torna-se o cérebro partilhado da equipa.
-3. **A IA é um assistente, não um agente autónomo**: O SDD foca-se no *desenvolvimento guiado*. Tu és o arquiteto e o diretor; a IA é um construtor altamente eficiente. Tens de fornecer o plano (blueprint).
+Em projetos brownfield, o SDD traz vantagens claras:
+* **Respeito pelas convenções**: A IA analisa o estilo de tratamento de erros ou registo de logs e escreve código alinhado com a estrutura existente.
+* **Revisões auditáveis**: Com o `spec.md` e o `plan.md` no repositório, quem faz revisão de código valida a implementação contra o plano acordado, sem ter de adivinhar intenções num diff extenso.
+* **Refatoração segura**: Ao alterar módulos antigos, a especificação regista o comportamento atual e as novas restrições, evitando regressões.
 
 ---
 
-## O Panorama Geral: Para Onde Caminha a Indústria?
+## O que funcionou e quais foram as dificuldades
 
-O GitHub Spec Kit não é o único player neste espaço. Toda a indústria de engenharia de software está a convergir para abordagens guiadas por especificações:
+A mudança de hábitos de trabalho traz sempre aprendizagens. Estes foram os resultados observados no terreno.
 
-*   **Kiro (AWS)**: Uma experiência de IDE baseada em agentes (agêntica, baseada num fork do VS Code) que incorpora especificações, regras de condução globais e ganchos (hooks) de automatização orientados a eventos diretamente no editor.
-*   **BMAD**: O *Breakthrough Method for Agile AI-Driven Development* é uma framework de código aberto que organiza agentes de IA especializados em papéis ágeis virtuais (Product Managers, Arquitetos, Scrum Masters e QA), imitando uma equipa de produto humana para gerar especificações estruturadas e ficheiros de histórias antes de escrever o código.
-*   **OpenSpec**: Um padrão aberto e neutro emergente para definir especificações de software num formato legível por máquina que qualquer agente de IA possa consumir.
+### O que funcionou
+* **Maior precisão à primeira tentativa**: Com requisitos e regras arquiteturais claras, o código gerado exigiu muito menos correções.
+* **Menos ciclos de prompts**: Reduzimos o tempo gasto a corrigir a IA por ter esquecido regras ou parâmetros do projeto.
+* **Alinhamento antecipado**: Discutir o `spec.md` e o `plan.md` num Pull Request antes de gerar código permitiu corrigir erros de desenho quando a alteração ainda era simples.
+* **Tarefas bem delimitadas**: O ficheiro `tasks.md` ajudou a organizar os passos de implementação e a isolar trabalho independente.
 
-Esta convergência prova que o SDD não é apenas uma tendência passageira. É a evolução lógica da engenharia de software na era da IA generativa.
+### Dificuldades encontradas
+* **Custo inicial em tarefas pequenas**: Escrever a especificação, responder a clarificações e gerar o plano não compensa numa correção rápida de dez minutos.
+* **Resistir ao impulso de programar logo**: Requer disciplina para parar, descrever requisitos e rever o plano antes de abrir os ficheiros de código.
+* **Necessidade de rever o plano**: Os planos gerados pela IA exigem validação humana atenta. Aceitar um plano sem revisão automatiza eventuais falhas.
+* **Manutenção das especificações**: Se os requisitos mudarem a meio do trabalho, é necessário atualizar a especificação e o plano para manter o contexto da IA atualizado.
+
+### Recomendações práticas
+1. **Ajustar o processo à complexidade**: Usar SDD completo em funcionalidades complexas ou com impacto arquitetural. Reduzir a formalidade em alterações pequenas.
+2. **Evoluir a constituição**: Adicionar regras à medida que se identificam novos padrões ou erros recorrentes.
+3. **Manter o controlo no programador**: O SDD é um desenvolvimento guiado. O programador define a arquitetura e valida os resultados; a IA executa as tarefas.
 
 ---
 
-## Um Caminho de Adoção para a Tua Equipa
+## Outras ferramentas baseadas em especificações
 
-Se queres introduzir o Spec-Driven Development na tua equipa, não precisas de adotar tudo de uma vez no primeiro dia. Podes seguir um modelo de maturidade gradual:
+O GitHub Spec Kit insere-se num movimento mais amplo da indústria no sentido de orientar a IA por especificações:
+
+* **Kiro (AWS)**: Ambiente de desenvolvimento baseado em VS Code que integra especificações, regras globais e automações no próprio editor.
+* **BMAD**: Framework open-source que atribui papéis ágeis a agentes de IA (Product Manager, Arquiteto, QA) para gerar especificações e histórias antes de escrever código.
+* **OpenSpec**: Formato aberto para definir especificações de software num padrão legível por máquinas.
+
+---
+
+## Como começar na tua equipa
+
+Não é necessário alterar todo o fluxo de trabalho no primeiro dia. Uma transição gradual traz melhores resultados:
 
 ![Modelo de Maturidade de Adoção do SDD](/images/posts/maturity-model.svg)
 
-Começa no **Nível 2** ou **Nível 3**. Introduz um ficheiro básico de diretrizes de projeto (uma Constituição) e escreve uma especificação markdown simples para a tua próxima grande funcionalidade. Vê como a IA responde, mede a qualidade do código gerado e itera a partir daí.
+Um bom ponto de partida é o Nível 2 ou 3: criar uma constituição com as regras essenciais do projeto e escrever uma especificação simples em Markdown para a funcionalidade seguinte. Avaliar o código gerado, ajustar as regras e evoluir a partir daí.
 
 ---
 
 ## Conclusão
 
-Estamos a afastar-nos da era do "vibe coding". À medida que os modelos de IA se tornam mais rápidos e baratos, os programadores que se vão destacar não serão aqueles que conseguem gerar código mais rapidamente, mas sim os que conseguem definir requisitos, estruturar a arquitetura e impor salvaguardas de engenharia de forma mais eficaz.
+À medida que os modelos de IA ficam mais rápidos, a velocidade de escrita de código deixa de ser o principal fator diferenciador. O valor principal está em definir requisitos com clareza, estabelecer limites arquiteturais e manter processos de validação rigorosos.
 
-O Spec-Driven Development dá-nos o vocabulário, o fluxo de trabalho e a disciplina para fazer exatamente isso. Ao escrever primeiro as especificações, guiamos a IA para construir o software correto, da forma correta, à primeira.
+O Spec-Driven Development oferece uma forma estruturada de trabalhar com assistentes de IA. Ao escrever especificações primeiro, garantimos que a IA produz software alinhado com as regras e expectativas da equipa.
 
 ---
 
-### Recursos Adicionais
-- [Site Oficial do GitHub Spec Kit](https://speckit.org/)
+### Links e referências
+- [Página oficial do GitHub Spec Kit](https://speckit.org/)
 - [Repositório do GitHub Spec Kit](https://github.com/github/spec-kit)
 - [Microsoft Learn: Spec-Driven Development para Programadores Empresariais](https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/)
 - [GitHub Blog: Spec-Driven Development com IA](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
@@ -167,4 +166,4 @@ O Spec-Driven Development dá-nos o vocabulário, o fluxo de trabalho e a discip
 
 ---
 
-*Este post foi inspirado na minha tech talk recente na GlinttGlobal.*
+*Baseado numa tech talk interna apresentada na GlinttGlobal.*
