@@ -24,55 +24,200 @@
     </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="skills-heading">
     <div class="section-header">
         <h2 id="skills-heading">@Localizer["Section_Skills"]</h2>
     </div>
-    <div class="skills-carousel" aria-labelledby="skills-heading">
-        <div class="skills-carousel-track">
-            <div class="skills-carousel-group">
-                @foreach (var skill in skills)
+    <div class="skills-pillars">
+        <div class="skills-band skills-band--ai">
+            <div class="skills-band-label">
+                <span class="skills-band-kicker">@Localizer["SkillsBand_AI_Kicker"]</span>
+                <span class="skills-band-desc">@Localizer["SkillsBand_AI_Description"]</span>
+            </div>
+            <div class="skills-ai-grid">
+                @foreach (var aiSkill in aiSkills)
                 {
-                    <span class="chip skill-chip">@skill</span>
+                    <span class="skill-ai-pill">@aiSkill</span>
                 }
             </div>
-            <div class="skills-carousel-group" aria-hidden="true">
-                @foreach (var skill in skills)
+        </div>
+
+        <div class="skills-band skills-band--arch">
+            <div class="skills-band-label">
+                <span class="skills-band-kicker">@Localizer["SkillsBand_Architecture_Kicker"]</span>
+                <span class="skills-band-desc">@Localizer["SkillsBand_Architecture_Description"]</span>
+            </div>
+            <div class="skills-practice-row">
+                @foreach (var practiceSkill in architectureSkills)
                 {
-                    <span class="chip skill-chip">@skill</span>
+                    <span class="skill-practice-pill">@practiceSkill</span>
+                }
+            </div>
+        </div>
+
+        <div class="skills-band skills-band--core">
+            <div class="skills-band-label">
+                <span class="skills-band-kicker">@Localizer["SkillsBand_Core_Kicker"]</span>
+                <span class="skills-band-desc">@Localizer["SkillsBand_Core_Description"]</span>
+            </div>
+            <div class="skills-core-grid">
+                @foreach (var coreSkill in coreSkills)
+                {
+                    <div class="skill-core-card">
+                        <div class="skill-core-main">
+                            <span class="skill-core-dot" aria-hidden="true"></span>
+                            <span class="skill-core-name">@coreSkill.Name</span>
+                        </div>
+                        <span class="skill-core-tag">@coreSkill.RoleTag</span>
+                    </div>
                 }
             </div>
         </div>
     </div>
 </section>
 
-<section class="section">
+<section class="section" aria-labelledby="certifications-heading">
     <div class="section-header">
         <h2 id="certifications-heading">@Localizer["Section_Certifications"]</h2>
     </div>
-    <div class="certifications-carousel" aria-labelledby="certifications-heading">
-        <div class="certifications-carousel-track">
-            <div class="certifications-carousel-group">
-                @foreach (var certification in certifications)
-                {
-                    <div class="certification-card certification-carousel-card">
-                        <span class="certification-category-label">@Localizer[$"CertificationGroup_{ResolveCertificationCategory(certification)}"]</span>
-                        <img src="@certification.ImageUrl" alt="@certification.Name" class="certification-badge" />
-                        <h4 class="certification-name">@certification.Name</h4>
-                    </div>
-                }
+
+    <div class="prestige-swimlanes">
+        @if (tier1Certifications.Count > 0)
+        {
+            <div class="prestige-lane prestige-lane--tier1">
+                <div class="lane-header">
+                    <span class="lane-label">
+                        <span class="lane-dot" aria-hidden="true"></span>
+                        @Localizer["CertificationLane_Tier1"]
+                    </span>
+                    <span class="lane-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="lane-grid-tier1">
+                    @foreach (var certification in tier1Certifications)
+                    {
+                        var category = ResolveCertificationCategory(certification);
+                        var isSpecialty = string.Equals(category, "Specialty", StringComparison.OrdinalIgnoreCase);
+
+                        <article class="cert-card-tier1 @(isSpecialty ? "cert-card-tier1--specialty" : string.Empty)">
+                            <div class="cert-tier1-top">
+                                <span class="tier-pill @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
+                            </div>
+                            <div class="cert-tier1-main">
+                                <div class="cert-badge-well cert-badge-well--lg">
+                                    <img src="@certification.ImageUrl"
+                                         alt="@certification.Name"
+                                         class="@ResolveBadgeClass(certification)"
+                                         decoding="async" />
+                                </div>
+                                <h3 class="cert-tier1-title">@certification.Name</h3>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
+                            {
+                                <div class="cert-card-footer">
+                                    <a class="cert-verify-link"
+                                       href="@certification.CredentialUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        @Localizer["Certification_VerifyCredential"] ↗
+                                    </a>
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
             </div>
-            <div class="certifications-carousel-group" aria-hidden="true">
-                @foreach (var certification in certifications)
-                {
-                    <div class="certification-card certification-carousel-card">
-                        <span class="certification-category-label">@Localizer[$"CertificationGroup_{ResolveCertificationCategory(certification)}"]</span>
-                        <img src="@certification.ImageUrl" alt="@certification.Name" class="certification-badge" />
-                        <h4 class="certification-name">@certification.Name</h4>
-                    </div>
-                }
+        }
+
+        @if (tier2Certifications.Count > 0)
+        {
+            <div class="prestige-lane prestige-lane--tier2">
+                <div class="lane-header">
+                    <span class="lane-label">
+                        <span class="lane-dot" aria-hidden="true"></span>
+                        @Localizer["CertificationLane_Tier2"]
+                    </span>
+                    <span class="lane-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="lane-grid-tier2">
+                    @foreach (var certification in tier2Certifications)
+                    {
+                        var category = ResolveCertificationCategory(certification);
+
+                        <article class="cert-card-tier2">
+                            <div class="cert-badge-well cert-badge-well--md">
+                                <img src="@certification.ImageUrl"
+                                     alt="@certification.Name"
+                                     class="@ResolveBadgeClass(certification)"
+                                     decoding="async" />
+                            </div>
+                            <div class="cert-tier2-body">
+                                <div class="cert-meta-row">
+                                    <span class="tier-pill @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
+                                    @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
+                                    {
+                                        <a class="cert-verify-link"
+                                           href="@certification.CredentialUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            @Localizer["Certification_VerifyCredential"] ↗
+                                        </a>
+                                    }
+                                </div>
+                                <h4 class="cert-tier2-title">@certification.Name</h4>
+                            </div>
+                        </article>
+                    }
+                </div>
             </div>
-        </div>
+        }
+
+        @if (tier3Certifications.Count > 0)
+        {
+            <div class="prestige-lane prestige-lane--tier3">
+                <div class="lane-header">
+                    <span class="lane-label">
+                        <span class="lane-dot" aria-hidden="true"></span>
+                        @Localizer["CertificationLane_Tier3"]
+                    </span>
+                    <span class="lane-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="lane-grid-tier3">
+                    @foreach (var certification in tier3Certifications)
+                    {
+                        var category = ResolveCertificationCategory(certification);
+
+                        <article class="cert-card-tier3">
+                            <div class="cert-tier3-head">
+                                <span class="tier-pill @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
+                            </div>
+                            <div class="cert-tier3-main">
+                                <div class="cert-badge-well cert-badge-well--sm">
+                                    <img src="@certification.ImageUrl"
+                                         alt="@certification.Name"
+                                         class="@ResolveBadgeClass(certification)"
+                                         decoding="async" />
+                                </div>
+                                <h4 class="cert-tier3-title">@certification.Name</h4>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
+                            {
+                                <div class="cert-card-footer cert-card-footer--compact">
+                                    <a class="cert-verify-link"
+                                       href="@certification.CredentialUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        @Localizer["Certification_VerifyCredential"] ↗
+                                    </a>
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+            </div>
+        }
     </div>
 </section>
 
@@ -104,25 +249,62 @@
 </section>
 
 @code {
-    private static readonly string[] certificationCategoryOrder = ["Specialty", "Expert", "Associate", "Fundamentals", "AppliedSkills"];
+    private sealed record CoreSkillItem(string Name, string RoleTag);
+
+    private static readonly string[] certificationCategoryOrder = ["Expert", "Specialty", "Associate", "AppliedSkills", "Fundamentals"];
     private static readonly IReadOnlyDictionary<string, int> certificationCategoryIndex = certificationCategoryOrder
         .Select((category, index) => new KeyValuePair<string, int>(category, index))
-        .ToDictionary(entry => entry.Key, entry => entry.Value);
+        .ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.OrdinalIgnoreCase);
 
-    private IReadOnlyList<TimelineEntry> timelineItems = Array.Empty<TimelineEntry>();
-    private IReadOnlyList<string> skills = Array.Empty<string>();
-    private IReadOnlyList<Certification> certifications = Array.Empty<Certification>();
+    private IReadOnlyList<TimelineEntry> timelineItems = [];
+    private IReadOnlyList<CoreSkillItem> coreSkills = [];
+    private IReadOnlyList<string> aiSkills = [];
+    private IReadOnlyList<string> architectureSkills = [];
+    private IReadOnlyList<Certification> tier1Certifications = [];
+    private IReadOnlyList<Certification> tier2Certifications = [];
+    private IReadOnlyList<Certification> tier3Certifications = [];
 
     protected override async Task OnInitializedAsync()
     {
-        timelineItems = await ExperienceService.GetExperiencesAsync();
-        certifications = SortCertifications(await CertificationService.GetCertificationsAsync());
+        var experiencesTask = ExperienceService.GetExperiencesAsync();
+        var certificationsTask = CertificationService.GetCertificationsAsync();
 
-        skills = new List<string>
-        {
-            Localizer["Skill_1"],
-            Localizer["Skill_2"],
-            Localizer["Skill_10"],
+        await Task.WhenAll(experiencesTask, certificationsTask);
+
+        timelineItems = experiencesTask.Result;
+        var sortedCertifications = SortCertifications(certificationsTask.Result);
+
+        tier1Certifications = sortedCertifications
+            .Where(certification => ResolveCertificationCategory(certification) is "Expert" or "Specialty")
+            .ToList();
+
+        tier2Certifications = sortedCertifications
+            .Where(certification => ResolveCertificationCategory(certification) is "Associate")
+            .ToList();
+
+        tier3Certifications = sortedCertifications
+            .Where(certification => ResolveCertificationCategory(certification) is not ("Expert" or "Specialty" or "Associate"))
+            .ToList();
+
+        coreSkills =
+        [
+            new(Localizer["Skill_1"], Localizer["SkillTag_Azure"]),
+            new(Localizer["Skill_2"], Localizer["SkillTag_DotNet"]),
+            new(Localizer["Skill_10"], Localizer["SkillTag_Blazor"])
+        ];
+
+        aiSkills =
+        [
+            Localizer["Skill_AI_1"],
+            Localizer["Skill_AI_2"],
+            Localizer["Skill_AI_3"],
+            Localizer["Skill_AI_4"],
+            Localizer["Skill_AI_5"],
+            Localizer["Skill_AI_6"]
+        ];
+
+        architectureSkills =
+        [
             Localizer["Skill_3"],
             Localizer["Skill_4"],
             Localizer["Skill_5"],
@@ -130,13 +312,14 @@
             Localizer["Skill_7"],
             Localizer["Skill_8"],
             Localizer["Skill_9"]
-        };
+        ];
     }
 
-    private IReadOnlyList<Certification> SortCertifications(IReadOnlyList<Certification> items)
+    private static IReadOnlyList<Certification> SortCertifications(IReadOnlyList<Certification> items)
     {
         return items
-            .OrderBy(certification => certificationCategoryIndex.GetValueOrDefault(ResolveCertificationCategory(certification), int.MaxValue))
+            .OrderBy(certification => certification.Importance ?? int.MaxValue)
+            .ThenBy(certification => certificationCategoryIndex.GetValueOrDefault(ResolveCertificationCategory(certification), int.MaxValue))
             .ThenBy(certification => certification.Order ?? int.MaxValue)
             .ThenBy(certification => certification.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
@@ -171,4 +354,18 @@
 
         return "Associate";
     }
+
+    private static string ResolveTierPillClass(string category) => category switch
+    {
+        "Specialty" => "tier-pill--specialty",
+        "Expert" => "tier-pill--expert",
+        "Associate" => "tier-pill--associate",
+        "AppliedSkills" => "tier-pill--applied",
+        _ => "tier-pill--fundamentals"
+    };
+
+    private static string ResolveBadgeClass(Certification certification) =>
+        certification.ImageUrl.EndsWith("applied-skill.svg", StringComparison.OrdinalIgnoreCase)
+            ? "cert-badge-img badge-applied-svg"
+            : "cert-badge-img";
 }

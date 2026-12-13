@@ -102,6 +102,63 @@
   <data name="Skill_10" xml:space="preserve">
     <value>Blazor</value>
   </data>
+  <data name="SkillsBand_Core_Kicker" xml:space="preserve">
+    <value>03 / Core Stack</value>
+  </data>
+  <data name="SkillsBand_Core_Description" xml:space="preserve">
+    <value>Primary Microsoft &amp; Cloud platform</value>
+  </data>
+  <data name="SkillTag_Azure" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="SkillTag_DotNet" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="SkillTag_Blazor" xml:space="preserve">
+    <value>Web UI</value>
+  </data>
+  <data name="SkillsBand_AI_Kicker" xml:space="preserve">
+    <value>01 / AI &amp; Agentic Engineering</value>
+  </data>
+  <data name="SkillsBand_AI_Description" xml:space="preserve">
+    <value>Agent orchestration &amp; AI-assisted development</value>
+  </data>
+  <data name="Skill_AI_1" xml:space="preserve">
+    <value>Prompt &amp; Context Engineering</value>
+  </data>
+  <data name="Skill_AI_2" xml:space="preserve">
+    <value>Spec-Driven Development</value>
+  </data>
+  <data name="Skill_AI_3" xml:space="preserve">
+    <value>Microsoft Foundry &amp; Azure AI</value>
+  </data>
+  <data name="Skill_AI_4" xml:space="preserve">
+    <value>GitHub Copilot</value>
+  </data>
+  <data name="Skill_AI_5" xml:space="preserve">
+    <value>Claude Code</value>
+  </data>
+  <data name="Skill_AI_6" xml:space="preserve">
+    <value>Codex</value>
+  </data>
+  <data name="SkillsBand_Architecture_Kicker" xml:space="preserve">
+    <value>02 / Architecture &amp; Engineering</value>
+  </data>
+  <data name="SkillsBand_Architecture_Description" xml:space="preserve">
+    <value>Software architecture patterns &amp; DevOps</value>
+  </data>
+  <data name="CertificationLane_Tier1" xml:space="preserve">
+    <value>Architecture, DevOps &amp; Specialty</value>
+  </data>
+  <data name="CertificationLane_Tier2" xml:space="preserve">
+    <value>Cloud Engineering</value>
+  </data>
+  <data name="CertificationLane_Tier3" xml:space="preserve">
+    <value>Applied Skills &amp; Fundamentals</value>
+  </data>
+  <data name="Certification_VerifyCredential" xml:space="preserve">
+    <value>Verify credential</value>
+  </data>
   <data name="Cert_1" xml:space="preserve">
     <value>Microsoft Certified: Azure Developer Associate</value>
   </data>

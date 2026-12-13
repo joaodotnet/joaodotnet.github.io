@@ -1,14 +1,8 @@
 [
   {
-    "name": "Microsoft Certified: Azure Cosmos DB Developer Specialty",
-    "category": "Specialty",
-    "order": 1,
-    "imageUrl": "images/certifications/microsoft-certified-specialty-badge.svg",
-    "credentialUrl": ""
-  },
-  {
     "name": "Microsoft Certified: Azure Solutions Architect Expert",
     "category": "Expert",
+    "importance": 1,
     "order": 1,
     "imageUrl": "images/certifications/microsoft-certified-expert-badge.svg",
     "credentialUrl": ""
@@ -16,34 +10,32 @@
   {
     "name": "Microsoft Certified: DevOps Engineer Expert",
     "category": "Expert",
+    "importance": 2,
     "order": 2,
     "imageUrl": "images/certifications/microsoft-certified-expert-badge.svg",
     "credentialUrl": ""
   },
   {
-    "name": "Microsoft Applied Skills: Deploy cloud-native apps using Azure Container Apps",
-    "category": "AppliedSkills",
+    "name": "Microsoft Certified: Azure Cosmos DB Developer Specialty",
+    "category": "Specialty",
+    "importance": 3,
     "order": 1,
-    "imageUrl": "images/certifications/applied-skill.svg",
+    "imageUrl": "images/certifications/microsoft-certified-specialty-badge.svg",
     "credentialUrl": ""
   },
   {
-    "name": "Microsoft Applied Skills: Accelerate AI-assisted development by using GitHub Copilot",
-    "category": "AppliedSkills",
-    "order": 2,
-    "imageUrl": "images/certifications/applied-skill.svg",
+    "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+    "category": "Associate",
+    "importance": 4,
+    "order": 1,
+    "earnedDate": "2026-08",
+    "imageUrl": "images/certifications/microsoft-certified-associate-badge.svg",
     "credentialUrl": ""
   },
   {
     "name": "Microsoft Certified: Azure Security Engineer Associate",
     "category": "Associate",
-    "order": 1,
-    "imageUrl": "images/certifications/microsoft-certified-associate-badge.svg",
-    "credentialUrl": ""
-  },
-  {
-    "name": "Microsoft Certified: Azure Administrator Associate",
-    "category": "Associate",
+    "importance": 5,
     "order": 2,
     "imageUrl": "images/certifications/microsoft-certified-associate-badge.svg",
     "credentialUrl": ""
@@ -51,22 +43,49 @@
   {
     "name": "Microsoft Certified: Azure Developer Associate",
     "category": "Associate",
+    "importance": 6,
     "order": 3,
     "imageUrl": "images/certifications/microsoft-certified-associate-badge.svg",
     "credentialUrl": ""
   },
   {
-    "name": "Microsoft Certified: Azure Fundamentals",
-    "category": "Fundamentals",
+    "name": "Microsoft Certified: Azure Administrator Associate",
+    "category": "Associate",
+    "importance": 7,
+    "order": 4,
+    "imageUrl": "images/certifications/microsoft-certified-associate-badge.svg",
+    "credentialUrl": ""
+  },
+  {
+    "name": "Microsoft Applied Skills: Accelerate AI-assisted development by using GitHub Copilot",
+    "category": "AppliedSkills",
+    "importance": 8,
+    "order": 1,
+    "imageUrl": "images/certifications/applied-skill.svg",
+    "credentialUrl": ""
+  },
+  {
+    "name": "Microsoft Applied Skills: Deploy cloud-native apps using Azure Container Apps",
+    "category": "AppliedSkills",
+    "importance": 9,
     "order": 2,
-    "imageUrl": "images/certifications/microsoft-certified-fundamentals-badge.svg",
+    "imageUrl": "images/certifications/applied-skill.svg",
     "credentialUrl": ""
   },
   {
     "name": "Microsoft Certified: Azure AI Fundamentals",
     "category": "Fundamentals",
+    "importance": 10,
     "order": 1,
     "imageUrl": "images/certifications/microsoft-certified-fundamentals-badge.svg",
     "credentialUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/"
+  },
+  {
+    "name": "Microsoft Certified: Azure Fundamentals",
+    "category": "Fundamentals",
+    "importance": 11,
+    "order": 2,
+    "imageUrl": "images/certifications/microsoft-certified-fundamentals-badge.svg",
+    "credentialUrl": ""
   }
 ]
