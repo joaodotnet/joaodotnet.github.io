@@ -132,23 +132,23 @@
     white-space: nowrap;
 }
 
-/* Band 1: AI & Agentic Engineering (2x2 balanced grid with AI glow) */
+/* Band 1: AI & Agentic Engineering (3x2 balanced grid with AI glow) */
 .skills-ai-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.7rem 0.85rem;
 }
 
 .skill-ai-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.68rem 1.05rem;
+    gap: 0.6rem;
+    padding: 0.66rem 0.95rem;
     border-radius: 0.75rem;
     background: linear-gradient(135deg, rgba(81, 43, 212, 0.14), rgba(24, 24, 24, 0.95) 60%, rgba(220, 38, 38, 0.1));
     border: 1px solid rgba(123, 94, 224, 0.34);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: 0.86rem;
     font-weight: 500;
     line-height: 1.35;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
@@ -688,7 +688,6 @@
 }
 
 @media (max-width: 768px) {
-    .skills-ai-grid,
     .lane-grid-tier2 {
         grid-template-columns: 1fr;
     }

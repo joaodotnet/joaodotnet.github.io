@@ -130,10 +130,16 @@
     <value>Spec-Driven Development</value>
   </data>
   <data name="Skill_AI_3" xml:space="preserve">
-    <value>Multi-Model Workflows (GitHub Copilot, Claude Code, Codex)</value>
+    <value>Microsoft Foundry &amp; Azure AI</value>
   </data>
   <data name="Skill_AI_4" xml:space="preserve">
-    <value>Microsoft Foundry &amp; Azure AI</value>
+    <value>GitHub Copilot</value>
+  </data>
+  <data name="Skill_AI_5" xml:space="preserve">
+    <value>Claude Code</value>
+  </data>
+  <data name="Skill_AI_6" xml:space="preserve">
+    <value>Codex</value>
   </data>
   <data name="SkillsBand_Architecture_Kicker" xml:space="preserve">
     <value>02 / Architecture &amp; Engineering</value>
