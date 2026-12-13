@@ -29,25 +29,6 @@
         <h2 id="skills-heading">@Localizer["Section_Skills"]</h2>
     </div>
     <div class="skills-pillars">
-        <div class="skills-band skills-band--core">
-            <div class="skills-band-label">
-                <span class="skills-band-kicker">@Localizer["SkillsBand_Core_Kicker"]</span>
-                <span class="skills-band-desc">@Localizer["SkillsBand_Core_Description"]</span>
-            </div>
-            <div class="skills-core-grid">
-                @foreach (var coreSkill in coreSkills)
-                {
-                    <div class="skill-core-card">
-                        <div class="skill-core-main">
-                            <span class="skill-core-dot" aria-hidden="true"></span>
-                            <span class="skill-core-name">@coreSkill.Name</span>
-                        </div>
-                        <span class="skill-core-tag">@coreSkill.RoleTag</span>
-                    </div>
-                }
-            </div>
-        </div>
-
         <div class="skills-band skills-band--ai">
             <div class="skills-band-label">
                 <span class="skills-band-kicker">@Localizer["SkillsBand_AI_Kicker"]</span>
@@ -70,6 +51,25 @@
                 @foreach (var practiceSkill in architectureSkills)
                 {
                     <span class="skill-practice-pill">@practiceSkill</span>
+                }
+            </div>
+        </div>
+
+        <div class="skills-band skills-band--core">
+            <div class="skills-band-label">
+                <span class="skills-band-kicker">@Localizer["SkillsBand_Core_Kicker"]</span>
+                <span class="skills-band-desc">@Localizer["SkillsBand_Core_Description"]</span>
+            </div>
+            <div class="skills-core-grid">
+                @foreach (var coreSkill in coreSkills)
+                {
+                    <div class="skill-core-card">
+                        <div class="skill-core-main">
+                            <span class="skill-core-dot" aria-hidden="true"></span>
+                            <span class="skill-core-name">@coreSkill.Name</span>
+                        </div>
+                        <span class="skill-core-tag">@coreSkill.RoleTag</span>
+                    </div>
                 }
             </div>
         </div>

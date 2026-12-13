@@ -1,5 +1,5 @@
 /* =========================================================
-   SKILLS: 3-BAND PANEL (Core Stack / AI / Architecture)
+   SKILLS: 3-BAND PANEL (AI / Architecture / Core Stack)
    ========================================================= */
 .skills-pillars {
     display: flex;
@@ -8,7 +8,7 @@
     padding: 1.45rem 1.65rem;
     border-radius: 1.25rem;
     background:
-        linear-gradient(135deg, rgba(220, 38, 38, 0.06) 0%, rgba(18, 18, 18, 0.94) 38%, rgba(81, 43, 212, 0.07) 100%);
+        linear-gradient(135deg, rgba(81, 43, 212, 0.08) 0%, rgba(18, 18, 18, 0.94) 40%, rgba(220, 38, 38, 0.07) 100%);
     border: 1px solid var(--border);
     position: relative;
     overflow: hidden;
@@ -21,7 +21,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, rgba(220, 38, 38, 0.65), rgba(81, 43, 212, 0.55) 55%, transparent 100%);
+    background: linear-gradient(90deg, rgba(123, 94, 224, 0.72), rgba(220, 38, 38, 0.6) 55%, transparent 100%);
     pointer-events: none;
 }
 
@@ -69,7 +69,7 @@
     line-height: 1.38;
 }
 
-/* Band 1: Core Stack (3 primary cards) */
+/* Band 3: Core Stack (3 primary cards) */
 .skills-core-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -132,7 +132,7 @@
     white-space: nowrap;
 }
 
-/* Band 2: AI & Agentic Engineering (2x2 balanced grid with AI glow) */
+/* Band 1: AI & Agentic Engineering (2x2 balanced grid with AI glow) */
 .skills-ai-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,7 +173,7 @@
     transform: translateY(-1px);
 }
 
-/* Band 3: Architecture & Engineering (7 practices in balanced static rows) */
+/* Band 2: Architecture & Engineering (7 practices in balanced static rows) */
 .skills-practice-row {
     display: flex;
     flex-wrap: wrap;

@@ -103,7 +103,7 @@
     <value>Blazor</value>
   </data>
   <data name="SkillsBand_Core_Kicker" xml:space="preserve">
-    <value>01 / Core Stack</value>
+    <value>03 / Core Stack</value>
   </data>
   <data name="SkillsBand_Core_Description" xml:space="preserve">
     <value>Plataforma principal Microsoft &amp; Cloud</value>
@@ -118,7 +118,7 @@
     <value>Web UI</value>
   </data>
   <data name="SkillsBand_AI_Kicker" xml:space="preserve">
-    <value>02 / IA &amp; Engenharia Agêntica</value>
+    <value>01 / IA &amp; Engenharia Agêntica</value>
   </data>
   <data name="SkillsBand_AI_Description" xml:space="preserve">
     <value>Orquestração de agentes e desenvolvimento assistido por IA</value>
@@ -136,7 +136,7 @@
     <value>Microsoft Foundry &amp; Azure AI</value>
   </data>
   <data name="SkillsBand_Architecture_Kicker" xml:space="preserve">
-    <value>03 / Arquitetura &amp; Engenharia</value>
+    <value>02 / Arquitetura &amp; Engenharia</value>
   </data>
   <data name="SkillsBand_Architecture_Description" xml:space="preserve">
     <value>Arquitetura de software e práticas de DevOps</value>
