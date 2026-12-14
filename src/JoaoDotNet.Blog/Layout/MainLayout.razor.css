@@ -1,2 +1,8 @@
 /* MainLayout styles are defined in app.css */
 
+.error-details {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+

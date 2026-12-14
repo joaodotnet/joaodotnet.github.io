@@ -1,6 +1,6 @@
 # Copilot Instructions
 
-- Target .NET 10 and Blazor WebAssembly.
+- Target .NET 11 and Blazor WebAssembly.
 - Default culture is pt-PT, fallback language is en.
 - UI strings must use resx resources under src/JoaoDotNet.Blog/Resources.
 - Blog posts live in src/JoaoDotNet.Blog/wwwroot/posts.

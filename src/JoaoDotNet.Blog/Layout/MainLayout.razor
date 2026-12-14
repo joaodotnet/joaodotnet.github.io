@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
 
 <div class="app-shell">
@@ -7,7 +7,23 @@
     </header>
 
     <main class="site-main">
-        @Body
+        <ErrorBoundary @ref="errorBoundary">
+            <ChildContent>
+                @Body
+            </ChildContent>
+            <ErrorContent Context="exception">
+                <section class="section">
+                    <div class="info-card">
+                        <h1>@Localizer["Error_Title"]</h1>
+                        <p>@Localizer["Error_Body"]</p>
+                        <EnvironmentView Include="Development">
+                            <pre class="notice error-details">@exception.Message</pre>
+                        </EnvironmentView>
+                        <button type="button" class="btn btn-primary" @onclick="Recover">@Localizer["Error_Retry"]</button>
+                    </div>
+                </section>
+            </ErrorContent>
+        </ErrorBoundary>
     </main>
 
     <footer class="site-footer">
@@ -17,3 +33,17 @@
         </div>
     </footer>
 </div>
+
+@code {
+    private ErrorBoundary? errorBoundary;
+
+    protected override void OnParametersSet()
+    {
+        errorBoundary?.Recover();
+    }
+
+    private void Recover()
+    {
+        errorBoundary?.Recover();
+    }
+}
