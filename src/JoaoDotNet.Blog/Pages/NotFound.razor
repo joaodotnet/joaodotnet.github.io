@@ -1,5 +1,8 @@
-﻿@page "/not-found"
+@page "/not-found"
+@layout MainLayout
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["NotFound_Title"]</PageTitle>
 
 <section class="section">
 	<h1>@Localizer["NotFound_Title"]</h1>

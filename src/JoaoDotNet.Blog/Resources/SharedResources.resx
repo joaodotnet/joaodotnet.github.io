@@ -48,4 +48,13 @@
   <data name="Experience_Technologies" xml:space="preserve">
     <value>Tecnologias</value>
   </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Ocorreu um erro inesperado</value>
+  </data>
+  <data name="Error_Body" xml:space="preserve">
+    <value>Algo correu mal ao apresentar esta página. Tenta novamente.</value>
+  </data>
+  <data name="Error_Retry" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
 </root>

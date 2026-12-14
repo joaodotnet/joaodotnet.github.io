@@ -20,14 +20,31 @@ public sealed class CultureService
 
     public async Task InitializeAsync()
     {
-        var storedCulture = await jsRuntime.InvokeAsync<string>("cultureManager.getCulture", StorageKey, DefaultLocale);
+        string storedCulture;
+        try
+        {
+            storedCulture = await jsRuntime.InvokeAsync<string>("cultureManager.getCulture", StorageKey, DefaultLocale);
+        }
+        catch (JSException)
+        {
+            storedCulture = DefaultLocale;
+        }
+
         ApplyCulture(storedCulture);
     }
 
     public async Task SetCultureAsync(string culture)
     {
         var normalizedCulture = NormalizeCulture(culture);
-        await jsRuntime.InvokeVoidAsync("cultureManager.setCulture", StorageKey, normalizedCulture);
+        try
+        {
+            await jsRuntime.InvokeVoidAsync("cultureManager.setCulture", StorageKey, normalizedCulture);
+        }
+        catch (JSException)
+        {
+            // Ignore storage failures (e.g., restricted browser storage) and still apply in-memory culture.
+        }
+
         ApplyCulture(normalizedCulture);
     }
 
