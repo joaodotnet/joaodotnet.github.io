@@ -11,6 +11,8 @@
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --color-canvas: #F5F6F8;
+    --color-indigo-600: #4F46E5;
+    --color-indigo-700: #4338CA;
 }
 
 @layer base {
@@ -175,6 +177,7 @@
     /* Editorial prose styles for rendered Markdown posts */
     .markdown-body {
         max-inline-size: 70ch;
+        margin-inline: auto;
         color: #1E293B;
         font-size: 1rem;
         line-height: 1.75;

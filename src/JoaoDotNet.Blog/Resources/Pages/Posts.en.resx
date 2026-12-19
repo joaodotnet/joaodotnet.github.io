@@ -27,6 +27,9 @@
   <data name="Filter_All" xml:space="preserve">
     <value>All</value>
   </data>
+  <data name="Filter_ByTag" xml:space="preserve">
+    <value>Filter by tag</value>
+  </data>
   <data name="PostsCountLabel" xml:space="preserve">
     <value>posts</value>
   </data>

@@ -22,7 +22,7 @@
 
         @if (availableTags.Count > 0)
         {
-            <div class="flex flex-wrap gap-2" role="group" aria-label="@Localizer["Filter_All"]">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="@Localizer["Filter_ByTag"]">
                 <button type="button"
                         aria-pressed="@(selectedTag is null ? "true" : "false")"
                         @onclick="() => SelectTag(null)"

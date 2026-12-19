@@ -39,11 +39,17 @@ dotnet run --project src/JoaoDotNet.Blog
 ## Styling (Tailwind CSS v4)
 
 - Source stylesheet: `src/JoaoDotNet.Blog/Styles/app.css`
-- Generated output: `src/JoaoDotNet.Blog/wwwroot/css/app.css`
-- Rebuild after changing styles or utility classes:
+- Generated output: `src/JoaoDotNet.Blog/wwwroot/css/app.css` (committed, so `dotnet run` works out of the box without rebuilding CSS)
+- Rebuild only after changing `Styles/app.css` or adding/changing Tailwind utility classes:
 
-```bash
-./scripts/build-css.sh
+```powershell
+.\scripts\build-css.ps1
+```
+
+Pass `-Watch` while iterating on styles:
+
+```powershell
+.\scripts\build-css.ps1 -Watch
 ```
 
 Uses a local `tailwindcss` binary when available on `PATH`, otherwise runs
