@@ -37,7 +37,13 @@ dotnet run --project src/JoaoDotNet.Blog
 - Rebuild minified CSS after changing Razor markup or styles:
 
 ```bash
+# macOS / Linux / Git Bash
 ./scripts/build-css.sh
+```
+
+```powershell
+# Windows PowerShell
+.\scripts\build-css.ps1
 ```
 
 ## Localization

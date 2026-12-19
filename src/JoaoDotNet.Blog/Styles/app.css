@@ -27,7 +27,7 @@
         margin: 0;
         min-block-size: 100dvh;
         background-color: #FFFFFF;
-        color: #111111;
+        color: var(--color-ink);
         font-family: var(--font-sans);
         line-height: 1.6;
         text-align: start;
@@ -43,7 +43,7 @@
     }
 
     :where(a, button, input, [tabindex]):focus-visible {
-        outline: 2px solid #0052FF;
+        outline: 2px solid var(--color-cobalt);
         outline-offset: 2px;
     }
 
@@ -74,18 +74,6 @@
 }
 
 @layer components {
-    .visually-hidden:where(:not(:focus-within, :active)) {
-        position: absolute !important;
-        clip-path: inset(50%) !important;
-        overflow: hidden !important;
-        inline-size: 1px !important;
-        block-size: 1px !important;
-        margin: -1px !important;
-        padding: 0 !important;
-        border: 0 !important;
-        white-space: nowrap !important;
-    }
-
     .skip-link:where(:not(:focus-within, :active)) {
         position: absolute !important;
         clip-path: inset(50%) !important;
@@ -108,15 +96,15 @@
         align-items: center;
         min-block-size: 2.75rem;
         padding: 0.625rem 1rem;
-        background-color: #111111;
+        background-color: var(--color-ink);
         color: #FFFFFF;
-        border: 1px solid #111111;
+        border: 1px solid var(--color-ink);
         border-radius: 2px;
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         font-weight: 500;
         text-decoration: none;
-        outline: 2px solid #0052FF;
+        outline: 2px solid var(--color-cobalt);
         outline-offset: 2px;
     }
 
@@ -135,14 +123,14 @@
     }
 
     .swiss-nav-link:hover {
-        color: #111111;
+        color: var(--color-ink);
     }
 
     .swiss-nav-link.active,
     .swiss-nav-link[aria-current="page"] {
-        color: #111111;
+        color: var(--color-ink);
         font-weight: 600;
-        border-block-end-color: #111111;
+        border-block-end-color: var(--color-ink);
     }
 
     .swiss-nav-link-mobile {
@@ -160,16 +148,16 @@
     }
 
     .swiss-nav-link-mobile:hover {
-        background-color: #F7F7F5;
-        color: #111111;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
     }
 
     .swiss-nav-link-mobile.active,
     .swiss-nav-link-mobile[aria-current="page"] {
-        color: #111111;
+        color: var(--color-ink);
         font-weight: 600;
-        background-color: #F7F7F5;
-        border-inline-start-color: #0052FF;
+        background-color: var(--color-paper);
+        border-inline-start-color: var(--color-cobalt);
     }
 
     /* Tag list with progressive flex-wrap balance */
@@ -185,6 +173,7 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         border-block-start: 1px solid #E4E4E7;
+        margin-block-end: -1px;
     }
 
     .swiss-post-card {
@@ -199,19 +188,36 @@
 
     @media (min-width: 768px) {
         .swiss-post-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .swiss-post-card {
-            grid-row: span 5;
-            /* Same-cascade fallback before subgrid */
-            grid-template-rows: auto auto 1fr auto auto;
-            grid-template-rows: subgrid;
             padding: 1.75rem;
+        }
+
+        @supports (grid-template-rows: subgrid) {
+            .swiss-post-card {
+                grid-row: span 5;
+                grid-template-rows: subgrid;
+            }
+        }
+
+        .swiss-post-card:not(:nth-child(2n)) {
+            border-inline-end: 1px solid #E4E4E7;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .swiss-post-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
         .swiss-post-card:not(:nth-child(3n)) {
             border-inline-end: 1px solid #E4E4E7;
+        }
+
+        .swiss-post-card:nth-child(3n) {
+            border-inline-end: 0;
         }
     }
 
@@ -231,7 +237,7 @@
     .markdown-body h2,
     .markdown-body h3,
     .markdown-body h4 {
-        color: #111111;
+        color: var(--color-ink);
         font-weight: 700;
         line-height: 1.25;
         letter-spacing: -0.015em;
@@ -264,7 +270,7 @@
     }
 
     .markdown-body a {
-        color: #0052FF;
+        color: var(--color-cobalt);
         text-decoration: underline;
         text-underline-offset: 3px;
         text-decoration-thickness: 1px;
@@ -275,13 +281,13 @@
     }
 
     .markdown-body strong {
-        color: #111111;
+        color: var(--color-ink);
         font-weight: 600;
     }
 
     .markdown-body code {
         background-color: #F4F4F5;
-        color: #111111;
+        color: var(--color-ink);
         border: 1px solid #E4E4E7;
         border-radius: 2px;
         padding: 0.1rem 0.35rem;
@@ -290,7 +296,7 @@
     }
 
     .markdown-body pre {
-        background-color: #111111;
+        background-color: var(--color-ink);
         color: #FAFAFA;
         border: 1px solid #27272A;
         border-radius: 2px;
@@ -311,8 +317,8 @@
     }
 
     .markdown-body blockquote {
-        border-inline-start: 3px solid #0052FF;
-        background-color: #F7F7F5;
+        border-inline-start: 3px solid var(--color-cobalt);
+        background-color: var(--color-paper);
         color: #3F3F46;
         margin-block: 1.5rem;
         margin-inline: 0;
@@ -362,8 +368,8 @@
     }
 
     .markdown-body th {
-        background-color: #F7F7F5;
-        color: #111111;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
         font-family: var(--font-mono);
         font-size: 0.75rem;
         font-weight: 600;
@@ -395,17 +401,17 @@
         display: inline-block;
         inline-size: 0.5rem;
         block-size: 0.5rem;
-        background-color: #111111;
+        background-color: var(--color-ink);
         animation: swiss-pulse 1s infinite ease-in-out;
     }
 
     .spinner-bar:nth-child(2) {
-        background-color: #0052FF;
+        background-color: var(--color-cobalt);
         animation-delay: 0.15s;
     }
 
     .spinner-bar:nth-child(3) {
-        background-color: #111111;
+        background-color: var(--color-ink);
         animation-delay: 0.3s;
     }
 
@@ -421,8 +427,8 @@
     /* Light-theme noscript banner */
     .noscript {
         padding: 1.5rem;
-        background-color: #F7F7F5;
-        color: #111111;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
         border: 1px solid #E4E4E7;
         border-radius: 2px;
         margin-block: 2rem;
@@ -458,7 +464,7 @@
     }
 
     .loading-progress circle:last-child {
-        stroke: #0052FF;
+        stroke: var(--color-cobalt);
         stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
         transition: stroke-dasharray 0.05s ease-in-out;
     }
@@ -481,8 +487,8 @@
     #blazor-error-ui {
         color-scheme: light;
         background-color: #FFFFFF;
-        color: #111111;
-        border-block-start: 2px solid #111111;
+        color: var(--color-ink);
+        border-block-start: 2px solid var(--color-ink);
         box-sizing: border-box;
         display: none;
         position: fixed;
@@ -495,7 +501,7 @@
     }
 
     #blazor-error-ui .reload {
-        color: #0052FF;
+        color: var(--color-cobalt);
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
@@ -512,7 +518,7 @@
         inset-inline-end: 0.75rem;
         inset-block-start: 50%;
         transform: translateY(-50%);
-        color: #111111;
+        color: var(--color-ink);
         padding: 0.25rem 0.5rem;
     }
 

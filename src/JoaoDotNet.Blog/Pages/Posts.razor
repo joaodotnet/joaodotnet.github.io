@@ -8,18 +8,18 @@
 <section>
     <div class="px-6 sm:px-8 py-8 border-b border-zinc-200 bg-white flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="font-mono text-xs uppercase tracking-[0.1em] text-[#0052FF] mb-1.5 mt-0">@Localizer["Archive_Index"]</p>
-            <h1 class="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-bold tracking-[-0.025em] leading-[1.1] text-[#111111] m-0">@Localizer["AllPosts"]</h1>
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-cobalt mb-1.5 mt-0">@Localizer["Archive_Index"]</p>
+            <h1 class="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-bold tracking-[-0.025em] leading-[1.1] text-ink m-0">@Localizer["AllPosts"]</h1>
         </div>
         @if (!isLoading)
         {
-            <span class="font-mono text-xs text-zinc-600 border border-zinc-200 bg-[#F7F7F5] px-3 py-1.5 rounded-[2px]">
+            <span aria-live="polite" class="font-mono text-xs text-zinc-600 border border-zinc-200 bg-paper px-3 py-1.5 rounded-[2px]">
                 @filteredPosts.Count @(filteredPosts.Count == 1 ? Localizer["PostCountLabelSingular"] : Localizer["PostsCountLabel"])
             </span>
         }
     </div>
 
-    <div class="px-6 sm:px-8 py-5 bg-[#F7F7F5] flex flex-col gap-4">
+    <div class="px-6 sm:px-8 py-5 bg-paper flex flex-col gap-4">
         <SearchBar Placeholder="@Localizer["Search_Placeholder"]"
                    ClearLabel="@Localizer["Search_Clear"]"
                    SearchText="@searchText"
@@ -27,11 +27,11 @@
 
         @if (availableTags.Count > 0)
         {
-            <div class="swiss-tag-list">
+            <div class="swiss-tag-list" role="group" aria-label="@Localizer["Filter_TagsLabel"]">
                 <button type="button"
                         aria-pressed="@(string.IsNullOrEmpty(selectedTag) ? "true" : "false")"
                         @onclick="() => OnTagSelected(null)"
-                        class="rounded-[2px] font-mono text-xs px-2.5 py-1.5 min-h-[32px] transition-colors cursor-pointer @(string.IsNullOrEmpty(selectedTag) ? "bg-[#111111] text-white border border-[#111111]" : "bg-white text-zinc-700 border border-zinc-300 hover:border-[#111111] hover:text-[#111111]")">
+                        class="rounded-[2px] font-mono text-xs px-2.5 py-1.5 min-h-[32px] transition-colors cursor-pointer @(string.IsNullOrEmpty(selectedTag) ? "bg-ink text-white border border-ink" : "bg-white text-zinc-700 border border-zinc-300 hover:border-ink hover:text-ink")">
                     @Localizer["Filter_All"]
                 </button>
                 @foreach (var tag in availableTags)
@@ -40,7 +40,7 @@
                     <button type="button"
                             aria-pressed="@(isActive ? "true" : "false")"
                             @onclick="() => OnTagSelected(tag)"
-                            class="rounded-[2px] font-mono text-xs px-2.5 py-1.5 min-h-[32px] transition-colors cursor-pointer @(isActive ? "bg-[#111111] text-white border border-[#111111]" : "bg-white text-zinc-700 border border-zinc-300 hover:border-[#111111] hover:text-[#111111]")">
+                            class="rounded-[2px] font-mono text-xs px-2.5 py-1.5 min-h-[32px] transition-colors cursor-pointer @(isActive ? "bg-ink text-white border border-ink" : "bg-white text-zinc-700 border border-zinc-300 hover:border-ink hover:text-ink")">
                         @tag
                     </button>
                 }
@@ -75,9 +75,9 @@
     private bool isLoading = true;
     private string searchText = string.Empty;
     private string? selectedTag;
-    private List<PostMetadata> allPosts = new();
-    private List<PostMetadata> filteredPosts = new();
-    private List<string> availableTags = new();
+    private List<PostMetadata> allPosts = [];
+    private List<PostMetadata> filteredPosts = [];
+    private List<string> availableTags = [];
 
     protected override async Task OnInitializedAsync()
     {

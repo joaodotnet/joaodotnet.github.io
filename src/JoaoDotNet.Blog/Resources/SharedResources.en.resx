@@ -72,4 +72,16 @@
   <data name="Loading" xml:space="preserve">
     <value>Loading...</value>
   </data>
+  <data name="DateFormat_Short" xml:space="preserve">
+    <value>MMM dd, yyyy</value>
+  </data>
+  <data name="Social_GitHubProfile" xml:space="preserve">
+    <value>GitHub profile</value>
+  </data>
+  <data name="Social_LinkedInProfile" xml:space="preserve">
+    <value>LinkedIn profile</value>
+  </data>
+  <data name="NotFound_Kicker" xml:space="preserve">
+    <value>// ERROR 404</value>
+  </data>
 </root>

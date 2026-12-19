@@ -1,10 +1,12 @@
+@implements IDisposable
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
+@inject NavigationManager NavigationManager
 
 <nav class="max-w-[1200px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4 relative"
      aria-label="@Localizer["Nav_PrimaryLabel"]"
      @onkeydown="HandleKeyDown">
     <a class="inline-flex items-baseline gap-3 no-underline min-h-[28px] shrink-0" href="" @onclick="CloseNavMenu">
-        <span class="text-lg font-bold tracking-tight text-[#111111]">joaodotnet</span>
+        <span class="text-lg font-bold tracking-tight text-ink">joaodotnet</span>
         <span class="hidden sm:inline text-sm font-normal text-zinc-500">João Gonçalves</span>
     </a>
 
@@ -26,8 +28,9 @@
         <LanguageToggle />
     </div>
 
-    <button type="button"
-            class="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 border border-zinc-400 rounded-[2px] bg-white text-[#111111] hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+    <button @ref="menuToggleButton"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 border border-zinc-400 rounded-[2px] bg-white text-ink hover:bg-paper transition-colors cursor-pointer"
             @onclick="ToggleNavMenu"
             aria-expanded="@(isNavOpen ? "true" : "false")"
             aria-controls="mobile-nav-menu"
@@ -75,6 +78,21 @@
 
 @code {
     private bool isNavOpen;
+    private ElementReference menuToggleButton;
+
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        if (isNavOpen)
+        {
+            isNavOpen = false;
+            StateHasChanged();
+        }
+    }
 
     private void ToggleNavMenu()
     {
@@ -86,11 +104,17 @@
         isNavOpen = false;
     }
 
-    private void HandleKeyDown(KeyboardEventArgs e)
+    private async Task HandleKeyDown(KeyboardEventArgs e)
     {
         if (isNavOpen && e.Key == "Escape")
         {
             isNavOpen = false;
+            await menuToggleButton.FocusAsync();
         }
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }

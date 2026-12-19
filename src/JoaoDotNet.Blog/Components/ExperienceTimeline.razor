@@ -4,13 +4,13 @@
     @foreach (var item in Items)
     {
         <article class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-4 p-6 sm:px-8 bg-[#F7F7F5] border-b lg:border-b-0 lg:border-r border-zinc-200 flex flex-col gap-1.5">
-                <span class="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#0052FF]">@item.Period</span>
-                <span class="text-sm font-bold text-[#111111]">@item.Company</span>
+            <div class="lg:col-span-4 p-6 sm:px-8 bg-paper border-b lg:border-b-0 lg:border-r border-zinc-200 flex flex-col gap-1.5">
+                <span class="font-mono text-xs font-medium uppercase tracking-[0.06em] text-cobalt">@item.Period</span>
+                <span class="text-sm font-bold text-ink">@item.Company</span>
             </div>
             <div class="lg:col-span-8 p-6 sm:px-8 bg-white flex flex-col gap-3 min-w-0">
-                <h3 class="text-lg font-bold tracking-tight text-[#111111] m-0">@item.Title</h3>
-                <div class="text-sm sm:text-base text-zinc-700 leading-relaxed max-w-[68ch] [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ul]:my-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:text-[#111111] [&_strong]:font-semibold">@((MarkupString)item.Description)</div>
+                <h3 class="text-lg font-bold tracking-tight text-ink m-0">@item.Title</h3>
+                <div class="text-sm sm:text-base text-zinc-700 leading-relaxed max-w-[68ch] [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ul]:my-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:text-ink [&_strong]:font-semibold">@((MarkupString)item.Description)</div>
                 @if (item.Technologies.Count > 0)
                 {
                     <div class="pt-3 mt-1 border-t border-zinc-100">

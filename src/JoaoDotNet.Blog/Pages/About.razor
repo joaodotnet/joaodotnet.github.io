@@ -8,8 +8,8 @@
 
 <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200 bg-white">
     <div class="lg:col-span-8 p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-5">
-        <p class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-[#0052FF] m-0">// @Localizer["Hero_Kicker"]</p>
-        <h1 class="text-[clamp(2rem,1.3rem+2.4vw,3.25rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[#111111] m-0">@Localizer["Hero_Title"]</h1>
+        <p class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-cobalt m-0">// @Localizer["Hero_Kicker"]</p>
+        <h1 class="text-[clamp(2rem,1.3rem+2.4vw,3.25rem)] font-bold tracking-[-0.03em] leading-[1.08] text-ink m-0">@Localizer["Hero_Title"]</h1>
         <p class="text-zinc-700 text-base sm:text-lg leading-relaxed max-w-[56ch] m-0">@Localizer["Hero_Subtitle"]</p>
         <div class="pt-2">
             <SocialLinks CompactInline="true" />
@@ -26,26 +26,26 @@
     </div>
 </section>
 
-<section class="px-6 sm:px-10 lg:px-12 py-8 bg-[#F7F7F5] border-b border-zinc-200">
-    <div class="text-zinc-700 text-base leading-relaxed max-w-[74ch] [&_strong]:text-[#111111] [&_strong]:font-semibold [&_a]:text-[#0052FF] [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-[#003CC2] [&_p]:mb-3 [&_p:last-child]:mb-0">@((MarkupString)Localizer["Bio_Intro"].Value)</div>
+<section class="px-6 sm:px-10 lg:px-12 py-8 bg-paper border-b border-zinc-200">
+    <div class="text-zinc-700 text-base leading-relaxed max-w-[74ch] [&_strong]:text-ink [&_strong]:font-semibold [&_a]:text-cobalt [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-[#003CC2] [&_p]:mb-3 [&_p:last-child]:mb-0">@((MarkupString)Localizer["Bio_Intro"].Value)</div>
 </section>
 
 <section class="border-b border-zinc-200 bg-white" aria-labelledby="skills-heading">
     <div class="px-6 sm:px-10 lg:px-12 py-6 border-b border-zinc-200">
-        <h2 id="skills-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] m-0">@Localizer["Section_Skills"]</h2>
+        <h2 id="skills-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-ink m-0">@Localizer["Section_Skills"]</h2>
     </div>
     <div class="divide-y divide-zinc-200">
         <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
-            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-[#F7F7F5] flex flex-col justify-center gap-1">
-                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-[#0052FF]">@Localizer["SkillsBand_AI_Kicker"]</span>
+            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-paper flex flex-col justify-center gap-1">
+                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-cobalt">@Localizer["SkillsBand_AI_Kicker"]</span>
                 <span class="text-xs sm:text-sm text-zinc-600 leading-snug">@Localizer["SkillsBand_AI_Description"]</span>
             </div>
             <div class="p-6 sm:px-8 bg-white flex items-center">
                 <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     @foreach (var aiSkill in aiSkills)
                     {
-                        <span class="px-3.5 py-2.5 border border-zinc-200 bg-[#F7F7F5] hover:border-[#0052FF] rounded-[2px] text-sm font-medium text-[#111111] flex items-center gap-2.5 transition-colors">
-                            <span class="w-1.5 h-1.5 bg-[#0052FF] shrink-0" aria-hidden="true"></span>
+                        <span class="px-3.5 py-2.5 border border-zinc-200 bg-paper hover:border-cobalt rounded-[2px] text-sm font-medium text-ink flex items-center gap-2.5 transition-colors">
+                            <span class="w-1.5 h-1.5 bg-cobalt shrink-0" aria-hidden="true"></span>
                             <span>@aiSkill</span>
                         </span>
                     }
@@ -54,8 +54,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
-            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-[#F7F7F5] flex flex-col justify-center gap-1">
-                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-[#111111]">@Localizer["SkillsBand_Architecture_Kicker"]</span>
+            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-paper flex flex-col justify-center gap-1">
+                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-ink">@Localizer["SkillsBand_Architecture_Kicker"]</span>
                 <span class="text-xs sm:text-sm text-zinc-600 leading-snug">@Localizer["SkillsBand_Architecture_Description"]</span>
             </div>
             <div class="p-6 sm:px-8 bg-white flex items-center">
@@ -63,7 +63,7 @@
                     @foreach (var practiceSkill in architectureSkills)
                     {
                         <span class="px-3 py-1.5 border border-zinc-200 bg-white rounded-[2px] text-sm font-medium text-zinc-800 inline-flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 bg-[#111111] shrink-0" aria-hidden="true"></span>
+                            <span class="w-1.5 h-1.5 bg-ink shrink-0" aria-hidden="true"></span>
                             <span>@practiceSkill</span>
                         </span>
                     }
@@ -72,8 +72,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
-            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-[#F7F7F5] flex flex-col justify-center gap-1">
-                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-[#111111]">@Localizer["SkillsBand_Core_Kicker"]</span>
+            <div class="p-6 sm:px-8 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-paper flex flex-col justify-center gap-1">
+                <span class="font-mono text-xs uppercase tracking-[0.08em] font-semibold text-ink">@Localizer["SkillsBand_Core_Kicker"]</span>
                 <span class="text-xs sm:text-sm text-zinc-600 leading-snug">@Localizer["SkillsBand_Core_Description"]</span>
             </div>
             <div class="p-6 sm:px-8 bg-white flex items-center">
@@ -81,8 +81,8 @@
                     @foreach (var coreSkill in coreSkills)
                     {
                         <div class="p-4 flex items-center justify-between gap-2 bg-white min-w-0">
-                            <span class="text-base font-bold text-[#111111]">@coreSkill.Name</span>
-                            <span class="font-mono text-[0.68rem] uppercase tracking-wider px-2 py-0.5 bg-[#F7F7F5] border border-zinc-200 text-zinc-700 rounded-[2px] whitespace-nowrap">@coreSkill.RoleTag</span>
+                            <span class="text-base font-bold text-ink">@coreSkill.Name</span>
+                            <span class="font-mono text-[0.68rem] uppercase tracking-wider px-2 py-0.5 bg-paper border border-zinc-200 text-zinc-700 rounded-[2px] whitespace-nowrap">@coreSkill.RoleTag</span>
                         </div>
                     }
                 </div>
@@ -93,16 +93,16 @@
 
 <section class="border-b border-zinc-200 bg-white" aria-labelledby="certifications-heading">
     <div class="px-6 sm:px-10 lg:px-12 py-6 border-b border-zinc-200">
-        <h2 id="certifications-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] m-0">@Localizer["Section_Certifications"]</h2>
+        <h2 id="certifications-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-ink m-0">@Localizer["Section_Certifications"]</h2>
     </div>
 
     <div>
         @if (tier1Certifications.Count > 0)
         {
             <div class="border-b border-zinc-200 last:border-b-0">
-                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-[#F7F7F5] border-b border-zinc-200 flex items-center gap-2.5">
-                    <span class="w-2 h-2 bg-[#0052FF] shrink-0" aria-hidden="true"></span>
-                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#111111]">@Localizer["CertificationLane_Tier1"]</span>
+                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-paper border-b border-zinc-200 flex items-center gap-2.5">
+                    <span class="w-2 h-2 bg-cobalt shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-ink">@Localizer["CertificationLane_Tier1"]</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200">
@@ -111,27 +111,27 @@
                         var category = ResolveCertificationCategory(certification);
                         var isSpecialty = string.Equals(category, "Specialty", StringComparison.OrdinalIgnoreCase);
 
-                        <article class="p-6 flex flex-col gap-4 bg-white border-t-2 @(isSpecialty ? "border-t-amber-600" : "border-t-[#0052FF]")">
+                        <article class="p-6 flex flex-col gap-4 bg-white border-t-2 @(isSpecialty ? "border-t-amber-600" : "border-t-cobalt")">
                             <div>
                                 <span class="inline-flex items-center rounded-[2px] border font-mono text-[0.65rem] uppercase tracking-[0.06em] px-2 py-0.5 leading-tight whitespace-nowrap @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
                             </div>
                             <div class="flex items-center gap-4 min-w-0">
-                                <div class="cert-badge-well--lg w-16 h-16 border border-zinc-200 bg-[#F7F7F5] flex items-center justify-center shrink-0 p-1.5 overflow-hidden">
+                                <div class="cert-badge-well--lg w-16 h-16 border border-zinc-200 bg-paper flex items-center justify-center shrink-0 p-1.5 overflow-hidden">
                                     <img src="@certification.ImageUrl"
                                          alt="@certification.Name"
                                          class="@ResolveBadgeClass(certification)"
                                          decoding="async" />
                                 </div>
-                                <h3 class="text-base font-bold tracking-tight leading-snug text-[#111111] m-0">@certification.Name</h3>
+                                <h3 class="text-base font-bold tracking-tight leading-snug text-ink m-0">@certification.Name</h3>
                             </div>
                             @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
                             {
                                 <div class="mt-auto pt-3 border-t border-zinc-100 flex justify-end">
-                                    <a class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-[#0052FF] hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
+                                    <a class="inline-flex items-center gap-1 py-1.5 -my-1.5 min-h-[28px] font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-cobalt hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
                                        href="@certification.CredentialUrl"
                                        target="_blank"
                                        rel="noopener noreferrer">
-                                        @Localizer["Certification_VerifyCredential"] &#8599;
+                                        <span>@Localizer["Certification_VerifyCredential"]<span class="sr-only">: @certification.Name</span></span><span aria-hidden="true">&#8599;</span>
                                     </a>
                                 </div>
                             }
@@ -144,9 +144,9 @@
         @if (tier2Certifications.Count > 0)
         {
             <div class="border-b border-zinc-200 last:border-b-0 overflow-hidden">
-                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-[#F7F7F5] border-b border-zinc-200 flex items-center gap-2.5">
-                    <span class="w-2 h-2 bg-[#111111] shrink-0" aria-hidden="true"></span>
-                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#111111]">@Localizer["CertificationLane_Tier2"]</span>
+                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-paper border-b border-zinc-200 flex items-center gap-2.5">
+                    <span class="w-2 h-2 bg-ink shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-ink">@Localizer["CertificationLane_Tier2"]</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 -mb-px">
@@ -154,8 +154,8 @@
                     {
                         var category = ResolveCertificationCategory(certification);
 
-                        <article class="p-5 flex items-center gap-4 bg-white border-b border-b-zinc-200 md:odd:border-r md:odd:border-r-zinc-200 border-l-[3px] border-l-[#0052FF] min-w-0">
-                            <div class="cert-badge-well--md w-14 h-14 border border-zinc-200 bg-[#F7F7F5] flex items-center justify-center shrink-0 p-1 overflow-hidden">
+                        <article class="p-5 flex items-center gap-4 bg-white border-b border-b-zinc-200 md:odd:border-r md:odd:border-r-zinc-200 border-l-[3px] border-l-cobalt min-w-0">
+                            <div class="cert-badge-well--md w-14 h-14 border border-zinc-200 bg-paper flex items-center justify-center shrink-0 p-1 overflow-hidden">
                                 <img src="@certification.ImageUrl"
                                      alt="@certification.Name"
                                      class="@ResolveBadgeClass(certification)"
@@ -166,15 +166,15 @@
                                     <span class="inline-flex items-center rounded-[2px] border font-mono text-[0.65rem] uppercase tracking-[0.06em] px-2 py-0.5 leading-tight whitespace-nowrap @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
                                     @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
                                     {
-                                        <a class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-[#0052FF] hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
+                                        <a class="inline-flex items-center gap-1 py-1.5 -my-1.5 min-h-[28px] font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-cobalt hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
                                            href="@certification.CredentialUrl"
                                            target="_blank"
                                            rel="noopener noreferrer">
-                                            @Localizer["Certification_VerifyCredential"] &#8599;
+                                            <span>@Localizer["Certification_VerifyCredential"]<span class="sr-only">: @certification.Name</span></span><span aria-hidden="true">&#8599;</span>
                                         </a>
                                     }
                                 </div>
-                                <h3 class="text-sm sm:text-[0.95rem] font-bold leading-snug text-[#111111] m-0">@certification.Name</h3>
+                                <h3 class="text-sm sm:text-[0.95rem] font-bold leading-snug text-ink m-0">@certification.Name</h3>
                             </div>
                         </article>
                     }
@@ -185,9 +185,9 @@
         @if (tier3Certifications.Count > 0)
         {
             <div class="border-b border-zinc-200 last:border-b-0 overflow-hidden">
-                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-[#F7F7F5] border-b border-zinc-200 flex items-center gap-2.5">
+                <div class="px-6 sm:px-10 lg:px-12 py-3.5 bg-paper border-b border-zinc-200 flex items-center gap-2.5">
                     <span class="w-2 h-2 bg-zinc-500 shrink-0" aria-hidden="true"></span>
-                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#111111]">@Localizer["CertificationLane_Tier3"]</span>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-ink">@Localizer["CertificationLane_Tier3"]</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 -mb-px">
@@ -200,22 +200,22 @@
                                 <span class="inline-flex items-center rounded-[2px] border font-mono text-[0.65rem] uppercase tracking-[0.06em] px-2 py-0.5 leading-tight whitespace-nowrap @ResolveTierPillClass(category)">@Localizer[$"CertificationGroup_{category}"]</span>
                             </div>
                             <div class="flex items-start gap-3 min-w-0">
-                                <div class="cert-badge-well--sm w-12 h-12 border border-zinc-200 bg-[#F7F7F5] flex items-center justify-center shrink-0 p-1 overflow-hidden">
+                                <div class="cert-badge-well--sm w-12 h-12 border border-zinc-200 bg-paper flex items-center justify-center shrink-0 p-1 overflow-hidden">
                                     <img src="@certification.ImageUrl"
                                          alt="@certification.Name"
                                          class="@ResolveBadgeClass(certification)"
                                          decoding="async" />
                                 </div>
-                                <h3 class="text-sm font-bold leading-snug text-[#111111] m-0">@certification.Name</h3>
+                                <h3 class="text-sm font-bold leading-snug text-ink m-0">@certification.Name</h3>
                             </div>
                             @if (!string.IsNullOrWhiteSpace(certification.CredentialUrl))
                             {
                                 <div class="mt-auto pt-2.5 border-t border-zinc-100 flex justify-end">
-                                    <a class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-[#0052FF] hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
+                                    <a class="inline-flex items-center gap-1 py-1.5 -my-1.5 min-h-[28px] font-mono text-[0.7rem] font-medium uppercase tracking-[0.05em] text-cobalt hover:text-[#003CC2] hover:underline underline-offset-4 transition-colors"
                                        href="@certification.CredentialUrl"
                                        target="_blank"
                                        rel="noopener noreferrer">
-                                        @Localizer["Certification_VerifyCredential"] &#8599;
+                                        <span>@Localizer["Certification_VerifyCredential"]<span class="sr-only">: @certification.Name</span></span><span aria-hidden="true">&#8599;</span>
                                     </a>
                                 </div>
                             }
@@ -229,28 +229,28 @@
 
 <section class="border-b border-zinc-200 bg-white">
     <div class="px-6 sm:px-10 lg:px-12 py-6 border-b border-zinc-200">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] m-0">@Localizer["Section_Experience"]</h2>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink m-0">@Localizer["Section_Experience"]</h2>
     </div>
     <ExperienceTimeline Items="@timelineItems" />
 </section>
 
 <section class="bg-white">
     <div class="px-6 sm:px-10 lg:px-12 py-6 border-b border-zinc-200">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] m-0">@Localizer["Section_Education"]</h2>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink m-0">@Localizer["Section_Education"]</h2>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12">
-        <dl class="lg:col-span-4 bg-[#F7F7F5] border-b lg:border-b-0 lg:border-r border-zinc-200 divide-y divide-zinc-200 m-0">
-            <div class="p-6">
+        <dl class="lg:col-span-4 bg-paper border-b lg:border-b-0 lg:border-r border-zinc-200 divide-y divide-zinc-200 m-0">
+            <div class="p-6 sm:px-8">
                 <dt class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-zinc-600">@Localizer["Education_Dates_Label"]</dt>
-                <dd class="text-sm font-bold text-[#111111] mt-1.5 mb-0">@Localizer["Education_Dates"]</dd>
+                <dd class="text-sm font-bold text-ink mt-1.5 mb-0">@Localizer["Education_Dates"]</dd>
             </div>
-            <div class="p-6">
+            <div class="p-6 sm:px-8">
                 <dt class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-zinc-600">@Localizer["Education_School_Label"]</dt>
-                <dd class="text-sm font-bold text-[#111111] mt-1.5 mb-0">@Localizer["Education_School"]</dd>
+                <dd class="text-sm font-bold text-ink mt-1.5 mb-0">@Localizer["Education_School"]</dd>
             </div>
         </dl>
         <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-center gap-3">
-            <h3 class="text-lg sm:text-xl font-bold text-[#111111] m-0">@Localizer["Education_Title"]</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-ink m-0">@Localizer["Education_Title"]</h3>
             <p class="text-zinc-700 text-base leading-relaxed m-0 max-w-[65ch]">@Localizer["Education_Body"]</p>
         </div>
     </div>
@@ -367,7 +367,7 @@
     {
         "Specialty" => "bg-amber-50 text-amber-900 border-amber-300",
         "Expert" => "bg-[#EEF3FF] text-[#0044CC] border-[#BFD4FF]",
-        "Associate" => "bg-[#F7F7F5] text-[#111111] border-zinc-300",
+        "Associate" => "bg-paper text-ink border-zinc-300",
         "AppliedSkills" => "bg-emerald-50 text-emerald-900 border-emerald-300",
         _ => "bg-zinc-100 text-zinc-700 border-zinc-300"
     };

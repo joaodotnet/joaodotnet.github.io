@@ -1,11 +1,11 @@
 <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200 bg-white">
     <div class="lg:col-span-8 p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-6">
-        <p class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-[#0052FF] m-0">@Kicker</p>
-        <h1 class="text-[clamp(2rem,1.25rem+2.8vw,3.5rem)] font-bold tracking-[-0.03em] leading-[1.08] text-[#111111] m-0">@Title</h1>
+        <p class="font-mono text-xs uppercase tracking-[0.1em] font-medium text-cobalt m-0">@Kicker</p>
+        <h1 class="text-[clamp(2rem,1.25rem+2.8vw,3.5rem)] font-bold tracking-[-0.03em] leading-[1.08] text-ink m-0">@Title</h1>
         <p class="text-zinc-700 text-base sm:text-lg leading-relaxed max-w-[54ch] m-0">@Subtitle</p>
         <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="@PrimaryHref" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-[2px] bg-[#111111] hover:bg-[#0052FF] text-white text-sm font-medium transition-colors">@PrimaryText <span aria-hidden="true">→</span></a>
-            <a href="@SecondaryHref" class="inline-flex items-center justify-center px-5 py-3 min-h-11 rounded-[2px] bg-white hover:bg-[#F7F7F5] text-[#111111] border border-[#111111] text-sm font-medium transition-colors">@SecondaryText</a>
+            <a href="@PrimaryHref" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-[2px] bg-ink hover:bg-cobalt text-white text-sm font-medium transition-colors">@PrimaryText <span aria-hidden="true">→</span></a>
+            <a href="@SecondaryHref" class="inline-flex items-center justify-center px-5 py-3 min-h-11 rounded-[2px] bg-white hover:bg-paper text-ink border border-ink text-sm font-medium transition-colors">@SecondaryText</a>
         </div>
         @if (ChildContent is not null)
         {
@@ -23,15 +23,15 @@
                  fetchpriority="high"
                  decoding="async"
                  onError="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-            <div style="display:none" class="aspect-square w-full border border-zinc-200 bg-[#F7F7F5] p-6 flex-col justify-center gap-2">
-                <p class="font-mono text-xs uppercase tracking-[0.08em] text-[#0052FF] font-medium m-0">@CardTitle</p>
+            <div style="display:none" class="aspect-square w-full border border-zinc-200 bg-paper p-6 flex-col justify-center gap-2">
+                <p class="font-mono text-xs uppercase tracking-[0.08em] text-cobalt font-medium m-0">@CardTitle</p>
                 <p class="text-sm text-zinc-700 leading-relaxed m-0">@CardBody</p>
             </div>
         }
         else if (!string.IsNullOrEmpty(CardTitle) || !string.IsNullOrEmpty(CardBody))
         {
-            <div class="aspect-square w-full border border-zinc-200 bg-[#F7F7F5] p-6 flex flex-col justify-center gap-2">
-                <p class="font-mono text-xs uppercase tracking-[0.08em] text-[#0052FF] font-medium m-0">@CardTitle</p>
+            <div class="aspect-square w-full border border-zinc-200 bg-paper p-6 flex flex-col justify-center gap-2">
+                <p class="font-mono text-xs uppercase tracking-[0.08em] text-cobalt font-medium m-0">@CardTitle</p>
                 <p class="text-sm text-zinc-700 leading-relaxed m-0">@CardBody</p>
             </div>
         }
@@ -42,12 +42,12 @@
                 @if (!string.IsNullOrEmpty(StackValue))
                 {
                     <dt class="text-zinc-500 uppercase tracking-[0.06em]">@StackLabel:</dt>
-                    <dd class="text-[#111111] m-0">@StackValue</dd>
+                    <dd class="text-ink m-0">@StackValue</dd>
                 }
                 @if (!string.IsNullOrEmpty(FocusValue))
                 {
                     <dt class="text-zinc-500 uppercase tracking-[0.06em]">@FocusLabel:</dt>
-                    <dd class="text-[#111111] m-0">@FocusValue</dd>
+                    <dd class="text-ink m-0">@FocusValue</dd>
                 }
             </dl>
         }
