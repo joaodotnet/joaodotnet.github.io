@@ -30,6 +30,16 @@ dotnet run --project src/JoaoDotNet.Blog
 - Front matter supports: title, date, tags, summary, slug, lang, coverImage
 - Add a post, then re-run the tools project to regenerate indexes
 
+## Styling (Tailwind CSS v4)
+
+- Source styles live in `src/JoaoDotNet.Blog/Styles/app.css` and compile to
+  `src/JoaoDotNet.Blog/wwwroot/css/app.css`
+- Rebuild minified CSS after changing Razor markup or styles:
+
+```bash
+./scripts/build-css.sh
+```
+
 ## Localization
 
 - UI strings live in Resources/*.resx and Resources/Pages/*.resx

@@ -1,40 +1,49 @@
-﻿@page "/weather"
+@page "/weather"
 @inject HttpClient Http
 
 <PageTitle>Weather</PageTitle>
 
-<h1>Weather</h1>
+<section aria-labelledby="weather-title">
+    <div class="px-6 sm:px-10 lg:px-12 py-8 border-b border-zinc-200 bg-white">
+        <p class="font-mono text-xs uppercase tracking-[0.1em] text-[#0052FF] mb-2">// DEMO</p>
+        <h1 id="weather-title" class="text-[clamp(1.85rem,1.35rem+1.6vw,2.75rem)] font-bold tracking-[-0.025em] text-[#111111] mb-3">Weather</h1>
+        <p class="text-zinc-700 text-base max-w-[60ch] m-0">This component demonstrates fetching data from the server.</p>
+    </div>
 
-<p>This component demonstrates fetching data from the server.</p>
-
-@if (forecasts == null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
-                <th>Summary</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+    <div class="px-6 sm:px-10 lg:px-12 py-8 bg-white">
+        @if (forecasts == null)
+        {
+            <p class="font-mono text-sm text-zinc-600 border border-zinc-200 bg-[#F7F7F5] px-4 py-3 rounded-[2px] m-0"><em>Loading...</em></p>
+        }
+        else
+        {
+            <div tabindex="0" role="region" aria-labelledby="weather-table-caption" class="overflow-x-auto border border-zinc-200">
+                <table class="w-full border-collapse text-left text-sm">
+                    <caption id="weather-table-caption" class="sr-only">Weather forecast</caption>
+                    <thead class="bg-[#F7F7F5] border-b border-zinc-200 font-mono text-xs uppercase tracking-wider text-zinc-700">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap">Date</th>
+                            <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap" aria-label="Temperature in Celsius">Temp. (C)</th>
+                            <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap" aria-label="Temperature in Fahrenheit">Temp. (F)</th>
+                            <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap">Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-200 tabular-nums">
+                        @foreach (var forecast in forecasts)
+                        {
+                            <tr class="odd:bg-white even:bg-[#FAFAFA]">
+                                <td class="px-4 py-3 text-[#111111] whitespace-nowrap">@forecast.Date.ToShortDateString()</td>
+                                <td class="px-4 py-3 text-zinc-700 whitespace-nowrap">@forecast.TemperatureC</td>
+                                <td class="px-4 py-3 text-zinc-700 whitespace-nowrap">@forecast.TemperatureF</td>
+                                <td class="px-4 py-3 text-zinc-700 whitespace-nowrap">@forecast.Summary</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
 
 @code {
     private WeatherForecast[]? forecasts;

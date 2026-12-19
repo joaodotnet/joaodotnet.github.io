@@ -1,8 +1,7 @@
-/* MainLayout styles are defined in app.css */
+/* MainLayout styles are defined via Tailwind CSS v4 in Styles/app.css */
 
 .error-details {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     overflow-x: auto;
 }
-

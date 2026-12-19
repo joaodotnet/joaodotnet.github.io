@@ -4,7 +4,12 @@
 
 <PageTitle>@Localizer["NotFound_Title"]</PageTitle>
 
-<section class="section">
-	<h1>@Localizer["NotFound_Title"]</h1>
-	<p class="empty-state">@Localizer["NotFound_Body"]</p>
+<section aria-labelledby="not-found-title" class="px-6 sm:px-10 py-16 sm:py-24 bg-white flex flex-col items-start sm:items-center sm:text-center gap-4 max-w-xl mx-auto">
+    <p class="font-mono text-xs uppercase tracking-[0.12em] text-[#0052FF] border border-zinc-200 bg-[#F7F7F5] px-3 py-1 rounded-[2px] m-0">// ERROR 404</p>
+    <h1 id="not-found-title" class="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#111111] m-0">@Localizer["NotFound_Title"]</h1>
+    <p class="text-zinc-600 text-base max-w-[44ch] m-0">@Localizer["NotFound_Body"]</p>
+    <a href="" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 rounded-[2px] bg-[#111111] hover:bg-[#0052FF] text-white text-sm font-medium transition-colors mt-2">
+        <span>@Localizer["NotFound_BackHome"]</span>
+        <span aria-hidden="true">&rarr;</span>
+    </a>
 </section>

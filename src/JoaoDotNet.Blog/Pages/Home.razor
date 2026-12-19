@@ -1,62 +1,89 @@
-﻿@page "/"
+@page "/"
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Home> Localizer
 @inject BlogService BlogService
 
 <PageTitle>@Localizer["PageTitle"]</PageTitle>
 
-<HeroSection Kicker="@Localizer["Hero_Kicker"]"
-			 Title="@Localizer["Hero_Title"]"
-			 Subtitle="@Localizer["Hero_Subtitle"]"
-			 PrimaryText="@Localizer["Hero_Primary"]"
-			 PrimaryHref="posts"
-			 SecondaryText="@Localizer["Hero_Secondary"]"
-			 SecondaryHref="about"
-			 VisualImageSrc="images/profile.jpg"
-			 VisualImageAlt="@Localizer["Hero_ImageAlt"]"
-			 VisualImageWidth="400"
-			 VisualImageHeight="400"
-			 CardTitle="@Localizer["Hero_CardTitle"]"
-			 CardBody="@Localizer["Hero_CardBody"]">
-	<CardFooter>
-		<SocialLinks />
-	</CardFooter>
+<HeroSection Kicker="@Localizer["Hero_Kicker_Full"]"
+             Title="@Localizer["Hero_Title"]"
+             Subtitle="@Localizer["Hero_Subtitle"]"
+             PrimaryText="@Localizer["Hero_Primary"]"
+             PrimaryHref="posts"
+             SecondaryText="@Localizer["Hero_Secondary"]"
+             SecondaryHref="about"
+             VisualImageSrc="images/profile.jpg"
+             VisualImageAlt="@Localizer["Hero_ImageAlt"]"
+             VisualImageWidth="400"
+             VisualImageHeight="400"
+             CardTitle="@Localizer["Hero_CardTitle"]"
+             CardBody="@Localizer["Hero_CardBody"]"
+             StackLabel="@Localizer["Hero_Stack_Label"]"
+             StackValue="@Localizer["Hero_Stack_Value"]"
+             FocusLabel="@Localizer["Hero_Focus_Label"]"
+             FocusValue="@Localizer["Hero_Focus_Value"]">
+    <CardFooter>
+        <SocialLinks CompactInline="true" />
+    </CardFooter>
 </HeroSection>
 
-<section class="section">
-	<div class="section-header">
-		<h2>@Localizer["LatestPosts"]</h2>
-	</div>
+<section class="grid grid-cols-1 md:grid-cols-3 bg-[#F7F7F5] border-b border-zinc-200 divide-y md:divide-y-0 md:divide-x divide-zinc-200" aria-label="@Localizer["Capabilities_Label"]">
+    <div class="p-6 sm:px-8 sm:py-6 flex flex-col gap-1.5">
+        <h2 class="text-sm font-bold text-[#111111] m-0"><span class="font-mono font-normal text-zinc-500 mr-1.5">01 /</span>@Localizer["Cap1_Title"]</h2>
+        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed m-0">@Localizer["Cap1_Body"]</p>
+    </div>
+    <div class="p-6 sm:px-8 sm:py-6 flex flex-col gap-1.5">
+        <h2 class="text-sm font-bold text-[#111111] m-0"><span class="font-mono font-normal text-zinc-500 mr-1.5">02 /</span>@Localizer["Cap2_Title"]</h2>
+        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed m-0">@Localizer["Cap2_Body"]</p>
+    </div>
+    <div class="p-6 sm:px-8 sm:py-6 flex flex-col gap-1.5">
+        <h2 class="text-sm font-bold text-[#111111] m-0"><span class="font-mono font-normal text-zinc-500 mr-1.5">03 /</span>@Localizer["Cap3_Title"]</h2>
+        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed m-0">@Localizer["Cap3_Body"]</p>
+    </div>
+</section>
 
-	@if (isLoading)
-	{
-		<LoadingSpinner />
-	}
-	else if (latestPosts.Count == 0)
-	{
-		<p class="empty-state">@Localizer["LatestPosts_Empty"]</p>
-	}
-	else
-	{
-		<div class="post-grid">
-			@foreach (var post in latestPosts)
-			{
-				<PostCard Post="@post" />
-			}
-		</div>
-	}
+<section aria-labelledby="latest-posts-heading">
+    <div class="px-6 sm:px-8 py-6 flex flex-wrap items-end justify-between gap-4 bg-white">
+        <div>
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-zinc-500 mb-1 mt-0">@Localizer["Writing_Index"]</p>
+            <h2 id="latest-posts-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] m-0">@Localizer["LatestPosts"]</h2>
+        </div>
+        <a href="posts" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#111111] hover:text-[#0052FF] transition-colors">@Localizer["LatestPosts_ViewAll"] <span aria-hidden="true">→</span></a>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="px-6 sm:px-8 py-12 border-t border-zinc-200 bg-white flex justify-center">
+            <LoadingSpinner />
+        </div>
+    }
+    else if (latestPosts.Count == 0)
+    {
+        <div class="px-6 sm:px-8 py-12 border-t border-zinc-200 bg-white">
+            <p class="text-sm font-mono text-zinc-600 m-0">@Localizer["LatestPosts_Empty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="swiss-post-grid">
+            @foreach (var post in latestPosts)
+            {
+                <PostCard Post="@post" />
+            }
+        </div>
+    }
 </section>
 
 @code {
-	private bool isLoading = true;
-	private List<PostMetadata> latestPosts = new();
+    private bool isLoading = true;
+    private List<PostMetadata> latestPosts = new();
 
-	protected override async Task OnInitializedAsync()
-	{
-		var posts = await BlogService.GetPostsAsync();
-		latestPosts = posts
-			.OrderByDescending(post => post.Date)
-			.Take(3)
-			.ToList();
-		isLoading = false;
-	}
+    protected override async Task OnInitializedAsync()
+    {
+        var posts = await BlogService.GetPostsAsync();
+        latestPosts = posts
+            .OrderByDescending(post => post.Date)
+            .Take(3)
+            .ToList();
+        isLoading = false;
+    }
 }

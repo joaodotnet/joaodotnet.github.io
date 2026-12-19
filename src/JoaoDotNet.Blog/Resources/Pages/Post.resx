@@ -27,4 +27,7 @@
   <data name="NotFound" xml:space="preserve">
     <value>Artigo não encontrado.</value>
   </data>
+  <data name="BackToPosts" xml:space="preserve">
+    <value>Voltar aos artigos</value>
+  </data>
 </root>

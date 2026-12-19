@@ -24,4 +24,19 @@
   <data name="NoResults" xml:space="preserve">
     <value>No posts found.</value>
   </data>
+  <data name="Archive_Index" xml:space="preserve">
+    <value>// 01 · ARCHIVE</value>
+  </data>
+  <data name="Search_Clear" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="PostsCountLabel" xml:space="preserve">
+    <value>posts</value>
+  </data>
+  <data name="PostCountLabelSingular" xml:space="preserve">
+    <value>post</value>
+  </data>
 </root>
