@@ -1,6 +1,22 @@
-<span class="tag-badge">@Text</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border @ResolveToneClass(Text)">@Text</span>
 
 @code {
     [Parameter, EditorRequired]
     public string Text { get; set; } = string.Empty;
+
+    private static string ResolveToneClass(string text) => text.Trim().ToLowerInvariant() switch
+    {
+        "ai" or "agents" or "agentes" or "llm" or "harness-engineering" or "prompt-engineering"
+            or "github-copilot" or "developer-productivity" or "produtividade-developer"
+            => "bg-indigo-50 text-indigo-700 border-indigo-200",
+
+        "azure" or "certification" or "certificacao" or "microsoft-foundry" or "agent-framework" or "cloud"
+            => "bg-sky-50 text-sky-700 border-sky-200",
+
+        "software-architecture" or "spec-driven-development" or "github-spec-kit"
+            or "enterprise-software" or "blazor" or "webassembly" or "dotnet10" or "dotnet"
+            => "bg-emerald-50 text-emerald-700 border-emerald-200",
+
+        _ => "bg-slate-100 text-slate-700 border-slate-200"
+    };
 }

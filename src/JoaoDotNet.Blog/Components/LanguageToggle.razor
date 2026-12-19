@@ -1,13 +1,29 @@
 @inject CultureService CultureService
 @inject NavigationManager NavigationManager
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
 
-<div class="lang-toggle" role="group" aria-label="Language toggle">
-    <button class="lang-button @(CultureService.IsPortuguese ? "active" : string.Empty)" @onclick='() => SwitchCulture("pt-PT")'>PT</button>
-    <span class="lang-divider">|</span>
-    <button class="lang-button @(CultureService.IsPortuguese ? string.Empty : "active")" @onclick='() => SwitchCulture("en")'>EN</button>
+<div class="bg-slate-100 p-1 rounded-full border border-slate-200 inline-flex items-center gap-0.5"
+     role="group"
+     aria-label="@Localizer["Language"]">
+    <button type="button"
+            class="@GetButtonClass(CultureService.IsPortuguese)"
+            aria-pressed="@(CultureService.IsPortuguese ? "true" : "false")"
+            @onclick='() => SwitchCulture("pt-PT")'>
+        PT
+    </button>
+    <button type="button"
+            class="@GetButtonClass(!CultureService.IsPortuguese)"
+            aria-pressed="@(!CultureService.IsPortuguese ? "true" : "false")"
+            @onclick='() => SwitchCulture("en")'>
+        EN
+    </button>
 </div>
 
 @code {
+    private static string GetButtonClass(bool isActive) => isActive
+        ? "bg-white text-slate-900 font-semibold border border-slate-200 rounded-full px-3 py-1 text-xs cursor-pointer transition-colors"
+        : "text-slate-600 hover:text-slate-900 font-medium rounded-full px-3 py-1 text-xs border border-transparent cursor-pointer transition-colors";
+
     private async Task SwitchCulture(string culture)
     {
         await CultureService.SetCultureAsync(culture);

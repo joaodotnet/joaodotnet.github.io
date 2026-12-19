@@ -1,44 +1,75 @@
-<section class="hero">
-    <div class="hero-content">
-        <p class="hero-kicker">@Kicker</p>
-        <h1>@Title</h1>
-        <p class="hero-subtitle">@Subtitle</p>
-        <div class="hero-actions">
-            <a class="btn btn-primary" href="@PrimaryHref">@PrimaryText</a>
-            <a class="btn btn-ghost" href="@SecondaryHref">@SecondaryText</a>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-12">
+    <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-7 sm:p-10 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-5">
+            <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                @Kicker
+            </span>
+            <h1 class="text-[clamp(2rem,1.4rem+2.2vw,3.15rem)] font-extrabold tracking-tight leading-[1.1] text-slate-900 text-balance">@Title</h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">@Subtitle</p>
         </div>
-        @if (ChildContent is not null)
-        {
-            @ChildContent
-        }
+        <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors min-h-11 no-underline" href="@PrimaryHref">@PrimaryText</a>
+                <a class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-sm font-semibold transition-colors min-h-11 no-underline" href="@SecondaryHref">@SecondaryText</a>
+            </div>
+            @if (ChildContent is not null)
+            {
+                @ChildContent
+            }
+        </div>
     </div>
-    <div class="hero-visual">
-        <div class="hero-card">
+
+    <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden relative">
             @if (!string.IsNullOrEmpty(VisualImageSrc))
             {
-                <img src="@VisualImageSrc" 
-                     alt="@VisualImageAlt" 
-                     class="hero-image" 
+                <img src="@VisualImageSrc"
+                     alt="@VisualImageAlt"
+                     class="w-full aspect-[4/3] lg:aspect-[16/11] object-cover object-top block"
                      width="@VisualImageWidth"
                      height="@VisualImageHeight"
                      fetchpriority="high"
                      decoding="async"
-                     onError="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <div style="display:none">
-                    <p class="hero-card-title">@CardTitle</p>
-                    <p class="hero-card-body">@CardBody</p>
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="p-6" style="display:none">
+                    <p class="text-base font-bold text-slate-900">@CardTitle</p>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">@CardBody</p>
                 </div>
+                @if (!string.IsNullOrEmpty(PortraitLabel))
+                {
+                    <span class="absolute top-3 left-3 bg-white text-slate-900 border border-slate-200 px-3 py-1 rounded-lg text-xs font-semibold">@PortraitLabel</span>
+                }
             }
             else
             {
-                <p class="hero-card-title">@CardTitle</p>
-                <p class="hero-card-body">@CardBody</p>
-            }
-            @if (CardFooter is not null)
-            {
-                @CardFooter
+                <div class="p-6">
+                    <p class="text-base font-bold text-slate-900">@CardTitle</p>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">@CardBody</p>
+                </div>
             }
         </div>
+
+        @if (!string.IsNullOrEmpty(Stat1Value) || !string.IsNullOrEmpty(Stat2Value))
+        {
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-center">
+                    <span class="text-2xl font-extrabold text-indigo-600 tracking-tight leading-none">@Stat1Value</span>
+                    <span class="text-xs text-slate-600 mt-1">@Stat1Label</span>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-center">
+                    <span class="text-2xl font-extrabold text-slate-900 tracking-tight leading-none">@Stat2Value</span>
+                    <span class="text-xs text-slate-600 mt-1">@Stat2Label</span>
+                </div>
+            </div>
+        }
+
+        @if (CardFooter is not null)
+        {
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5">
+                @CardFooter
+            </div>
+        }
     </div>
 </section>
 
@@ -81,6 +112,21 @@
 
     [Parameter]
     public int? VisualImageHeight { get; set; }
+
+    [Parameter]
+    public string? PortraitLabel { get; set; }
+
+    [Parameter]
+    public string? Stat1Value { get; set; }
+
+    [Parameter]
+    public string? Stat1Label { get; set; }
+
+    [Parameter]
+    public string? Stat2Value { get; set; }
+
+    [Parameter]
+    public string? Stat2Label { get; set; }
 
     [Parameter]
     public RenderFragment? ChildContent { get; set; }

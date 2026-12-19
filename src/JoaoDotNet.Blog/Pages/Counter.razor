@@ -1,12 +1,20 @@
-﻿@page "/counter"
+@page "/counter"
 
 <PageTitle>Counter</PageTitle>
 
-<h1>Counter</h1>
+<section class="max-w-md mx-auto my-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col items-start gap-4">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Counter</h1>
 
-<p role="status">Current count: @currentCount</p>
+    <p role="status" class="text-slate-600 text-base">
+        Current count: <span class="font-mono font-bold text-indigo-700 tabular-nums">@currentCount</span>
+    </p>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+    <button type="button"
+            class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors min-h-11 cursor-pointer"
+            @onclick="IncrementCount">
+        Click me
+    </button>
+</section>
 
 @code {
     private int currentCount = 0;

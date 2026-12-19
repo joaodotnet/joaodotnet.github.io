@@ -4,42 +4,56 @@
 
 <PageTitle>@pageTitle</PageTitle>
 
-<section class="section">
+<article class="max-w-4xl mx-auto">
+    <a href="posts" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-700 transition-colors mb-6 no-underline">
+        <span aria-hidden="true">←</span> @Localizer["BackToPosts"]
+    </a>
+
     @if (isLoading)
     {
-        <LoadingSpinner />
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10">
+            <LoadingSpinner />
+        </div>
     }
     else if (postMetadata is null)
     {
-        <p class="empty-state">@Localizer["NotFound"]</p>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 text-center text-slate-600 text-sm">
+            @Localizer["NotFound"]
+        </div>
     }
     else
     {
-        <div class="post-header">
-            <h1>@postMetadata.Title</h1>
-            <div class="post-header-meta">
+        <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 mb-6 flex flex-col gap-4">
+            @if (postMetadata.Tags.Length > 0)
+            {
+                <div class="flex flex-wrap gap-2">
+                    @foreach (var tag in postMetadata.Tags)
+                    {
+                        <TagBadge Text="@tag" />
+                    }
+                </div>
+            }
+            <h1 class="text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] font-extrabold tracking-tight leading-[1.15] text-slate-900 text-balance">@postMetadata.Title</h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-mono text-slate-500">
                 <span>@postMetadata.Date.ToString("D")</span>
+                <span aria-hidden="true">·</span>
                 <span>@postMetadata.ReadTimeMinutes @Localizer["ReadTime"]</span>
             </div>
-            <div class="post-tags">
-                @foreach (var tag in postMetadata.Tags)
-                {
-                    <TagBadge Text="@tag" />
-                }
-            </div>
-        </div>
+        </header>
 
         @if (isFallback)
         {
-            <div class="notice">
-                <strong>@Localizer["FallbackTitle"]</strong>
-                <p>@Localizer["FallbackBody"]</p>
+            <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-5 mb-6 flex flex-col gap-1" role="status">
+                <strong class="text-sm font-bold">@Localizer["FallbackTitle"]</strong>
+                <p class="text-sm leading-relaxed">@Localizer["FallbackBody"]</p>
             </div>
         }
 
-        <MarkdownRenderer Markdown="@postContent" />
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 overflow-x-auto">
+            <MarkdownRenderer Markdown="@postContent" />
+        </div>
     }
-</section>
+</article>
 
 @code {
     [Parameter]

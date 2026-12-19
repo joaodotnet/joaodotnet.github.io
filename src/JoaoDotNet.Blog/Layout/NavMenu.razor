@@ -1,20 +1,79 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
 
-<nav class="nav-bar">
-    <a class="brand" href="" @onclick="CloseNavMenu">JOÃO GONÇALVES (joaodotnet)</a>
+<nav class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 relative"
+     aria-label="@Localizer["Nav_PrimaryLabel"]"
+     @onkeydown="HandleKeyDown">
+    <a class="inline-flex items-center gap-2.5 text-slate-900 no-underline shrink-0" href="" @onclick="CloseNavMenu">
+        <span class="w-8 h-8 rounded-lg bg-[#4F46E5] text-white font-extrabold flex items-center justify-center text-sm shrink-0" aria-hidden="true">J.</span>
+        <span class="font-bold tracking-tight text-slate-900 text-lg">joaodotnet</span>
+    </a>
 
-    <button class="nav-toggle" @onclick="ToggleNavMenu" aria-expanded="@isNavOpen">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-    </button>
+    <ul class="hidden md:flex items-center gap-1 list-none m-0 p-0">
+        <li>
+            <NavLink class="nav-pill" href="" Match="NavLinkMatch.All" @onclick="CloseNavMenu">@Localizer["Nav_Home"]</NavLink>
+        </li>
+        <li>
+            <NavLink class="nav-pill" href="about" @onclick="CloseNavMenu">@Localizer["Nav_About"]</NavLink>
+        </li>
+        <li>
+            <NavLink class="nav-pill" href="posts" @onclick="CloseNavMenu">@Localizer["Nav_Blog"]</NavLink>
+        </li>
+        <li>
+            <NavLink class="nav-pill" href="contact" @onclick="CloseNavMenu">@Localizer["Nav_Contact"]</NavLink>
+        </li>
+    </ul>
 
-    <div class="nav-links @(isNavOpen ? "open" : string.Empty)">
-        <NavLink class="nav-link" href="" Match="NavLinkMatch.All" @onclick="CloseNavMenu">@Localizer["Nav_Home"]</NavLink>
-        <NavLink class="nav-link" href="about" @onclick="CloseNavMenu">@Localizer["Nav_About"]</NavLink>
-        <NavLink class="nav-link" href="posts" @onclick="CloseNavMenu">@Localizer["Nav_Blog"]</NavLink>
-        <NavLink class="nav-link" href="contact" @onclick="CloseNavMenu">@Localizer["Nav_Contact"]</NavLink>
+    <div class="hidden md:flex items-center shrink-0">
         <LanguageToggle />
     </div>
+
+    <button type="button"
+            class="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+            @onclick="ToggleNavMenu"
+            aria-expanded="@(isNavOpen ? "true" : "false")"
+            aria-controls="mobile-nav-menu"
+            aria-label="@Localizer["Nav_ToggleMenu"]">
+        @if (isNavOpen)
+        {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+            </svg>
+        }
+        else
+        {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16" />
+                <path d="M4 12h16" />
+                <path d="M4 18h16" />
+            </svg>
+        }
+    </button>
+
+    @if (isNavOpen)
+    {
+        <div id="mobile-nav-menu"
+             class="md:hidden absolute top-full left-4 right-4 mt-2 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-1 z-50">
+            <ul class="flex flex-col gap-1 list-none m-0 p-0">
+                <li>
+                    <NavLink class="nav-pill nav-pill-mobile" href="" Match="NavLinkMatch.All" @onclick="CloseNavMenu">@Localizer["Nav_Home"]</NavLink>
+                </li>
+                <li>
+                    <NavLink class="nav-pill nav-pill-mobile" href="about" @onclick="CloseNavMenu">@Localizer["Nav_About"]</NavLink>
+                </li>
+                <li>
+                    <NavLink class="nav-pill nav-pill-mobile" href="posts" @onclick="CloseNavMenu">@Localizer["Nav_Blog"]</NavLink>
+                </li>
+                <li>
+                    <NavLink class="nav-pill nav-pill-mobile" href="contact" @onclick="CloseNavMenu">@Localizer["Nav_Contact"]</NavLink>
+                </li>
+            </ul>
+            <div class="my-2 border-t border-slate-200"></div>
+            <div class="pt-1">
+                <LanguageToggle />
+            </div>
+        </div>
+    }
 </nav>
 
 @code {
@@ -28,5 +87,13 @@
     private void CloseNavMenu()
     {
         isNavOpen = false;
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (isNavOpen && args.Key == "Escape")
+        {
+            isNavOpen = false;
+        }
     }
 }

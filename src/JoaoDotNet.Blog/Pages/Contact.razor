@@ -3,34 +3,63 @@
 
 <PageTitle>@Localizer["PageTitle"]</PageTitle>
 
-<section class="section">
-    <div class="section-header">
-        <h1>@Localizer["Title"]</h1>
+<section aria-labelledby="contact-heading">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-4">
+        <h1 id="contact-heading" class="text-[clamp(1.85rem,1.4rem+1.5vw,2.5rem)] font-extrabold tracking-tight text-slate-900 mb-3">@Localizer["Title"]</h1>
+        <p class="text-slate-600 text-base sm:text-lg max-w-2xl text-pretty">@Localizer["Intro"]</p>
     </div>
 
-    <div class="info-card">
-        <p>@Localizer["Intro"]</p>
-
-        <h2>@Localizer["Section_Email_Title"]</h2>
-        <p>
-            @Localizer["Section_Email_Body"]
-            <a href="mailto:joao.goncalves81@outlook.com" class="contact-email">joao.goncalves81@outlook.com</a>
-        </p>
-
-        <h2>@Localizer["Section_Social_Title"]</h2>
-        <p>@Localizer["Section_Social_Body"]</p>
-        <div class="contact-links">
-            <a href="https://github.com/joaodotnet" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub profile">
-                <span class="contact-link-icon" aria-hidden="true">🔗</span>
-                <span>GitHub</span>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Email_Title"]</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mt-1">@Localizer["Section_Email_Body"]</p>
+                </div>
+            </div>
+            <a href="mailto:joao.goncalves81@outlook.com"
+               class="inline-flex items-center justify-center gap-2 self-start px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors min-h-11 break-all no-underline">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>joao.goncalves81@outlook.com</span>
             </a>
-            <a href="https://www.linkedin.com/in/goncajf/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn profile">
-                <span class="contact-link-icon" aria-hidden="true">🔗</span>
-                <span>LinkedIn</span>
-            </a>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                        <path d="M2 12h20" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Social_Title"]</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mt-1">@Localizer["Section_Social_Body"]</p>
+                </div>
+            </div>
+            <SocialLinks FullWidthGrid="true" />
+        </article>
+    </div>
+
+    <aside class="bg-white rounded-2xl border border-slate-200 p-6 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+            </svg>
         </div>
-
-        <h2>@Localizer["Section_Privacy_Title"]</h2>
-        <p>@Localizer["Section_Privacy_Body"]</p>
-    </div>
+        <div>
+            <h2 class="text-base font-bold text-slate-900">@Localizer["Section_Privacy_Title"]</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mt-1">@Localizer["Section_Privacy_Body"]</p>
+        </div>
+    </aside>
 </section>

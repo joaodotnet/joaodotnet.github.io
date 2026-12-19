@@ -27,4 +27,7 @@
   <data name="NotFound" xml:space="preserve">
     <value>Post not found.</value>
   </data>
+  <data name="BackToPosts" xml:space="preserve">
+    <value>Back to posts</value>
+  </data>
 </root>

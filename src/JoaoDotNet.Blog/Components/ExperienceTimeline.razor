@@ -1,22 +1,28 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
 
-<section class="timeline">
+<section class="relative space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-6 before:bottom-6 before:w-0.5 before:bg-slate-200">
     @foreach (var item in Items)
     {
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <h3>@item.Title</h3>
-                <p class="timeline-meta">@item.Company · @item.Period</p>
-                <div class="timeline-body">@((MarkupString)item.Description)</div>
+        <div class="relative flex gap-4">
+            <div class="w-6 h-6 rounded-full bg-indigo-50 border-2 border-indigo-600 flex items-center justify-center shrink-0 mt-5 z-10" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 flex-1 min-w-0 flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-lg font-bold text-slate-900 leading-snug m-0">@item.Title</h3>
+                    <p class="font-mono text-xs uppercase tracking-wider text-slate-500 m-0">@item.Company · @item.Period</p>
+                </div>
+                <div class="text-sm sm:text-base text-slate-600 leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ul]:my-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:text-slate-900 [&_strong]:font-semibold">
+                    @((MarkupString)item.Description)
+                </div>
                 @if (item.Technologies.Count > 0)
                 {
-                    <div class="timeline-tech">
-                        <h4>@Localizer["Experience_Technologies"]</h4>
-                        <div class="timeline-tech-list">
+                    <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                        <h4 class="font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500 m-0">@Localizer["Experience_Technologies"]</h4>
+                        <div class="flex flex-wrap gap-2">
                             @foreach (var technology in item.Technologies)
                             {
-                                <span class="timeline-tech-item">@technology</span>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">@technology</span>
                             }
                         </div>
                     </div>

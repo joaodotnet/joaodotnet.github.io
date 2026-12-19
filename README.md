@@ -36,6 +36,19 @@ dotnet run --project src/JoaoDotNet.Blog
 - Culture is stored in localStorage under "locale" and a full reload occurs on
   language switch
 
+## Styling (Tailwind CSS v4)
+
+- Source stylesheet: `src/JoaoDotNet.Blog/Styles/app.css`
+- Generated output: `src/JoaoDotNet.Blog/wwwroot/css/app.css`
+- Rebuild after changing styles or utility classes:
+
+```bash
+./scripts/build-css.sh
+```
+
+Uses a local `tailwindcss` binary when available on `PATH`, otherwise runs
+`npx -y @tailwindcss/cli@4`.
+
 ## Deployment
 
 - GitHub Pages workflow lives in .github/workflows/deploy.yml

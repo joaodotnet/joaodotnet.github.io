@@ -5,24 +5,60 @@
 
 <PageTitle>@Localizer["PageTitle"]</PageTitle>
 
-<section class="section">
-    <div class="section-header">
-        <h1>@Localizer["AllPosts"]</h1>
-    </div>
+<section>
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h1 class="text-[clamp(1.85rem,1.4rem+1.5vw,2.5rem)] font-extrabold tracking-tight text-slate-900">@Localizer["AllPosts"]</h1>
+            @if (!isLoading)
+            {
+                <span class="bg-slate-100 border border-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-mono font-medium">@filteredPosts.Count @Localizer["PostsCountLabel"]</span>
+            }
+        </div>
 
-    <SearchBar Placeholder="@Localizer["Search_Placeholder"]" SearchText="@searchText" SearchTextChanged="OnSearchChanged" />
+        <SearchBar Placeholder="@Localizer["Search_Placeholder"]"
+                   ClearLabel="@Localizer["Search_Clear"]"
+                   SearchText="@searchText"
+                   SearchTextChanged="OnSearchChanged" />
+
+        @if (availableTags.Count > 0)
+        {
+            <div class="flex flex-wrap gap-2" role="group" aria-label="@Localizer["Filter_All"]">
+                <button type="button"
+                        aria-pressed="@(selectedTag is null ? "true" : "false")"
+                        @onclick="() => SelectTag(null)"
+                        class="@GetTagPillClass(selectedTag is null)">
+                    @Localizer["Filter_All"]
+                </button>
+                @foreach (var tag in availableTags)
+                {
+                    var currentTag = tag;
+                    var isActive = string.Equals(selectedTag, currentTag, StringComparison.OrdinalIgnoreCase);
+                    <button type="button"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            @onclick="() => SelectTag(currentTag)"
+                            class="@GetTagPillClass(isActive)">
+                        @currentTag
+                    </button>
+                }
+            </div>
+        }
+    </div>
 
     @if (isLoading)
     {
-        <LoadingSpinner />
+        <div class="bg-white rounded-2xl border border-slate-200 p-8">
+            <LoadingSpinner />
+        </div>
     }
     else if (filteredPosts.Count == 0)
     {
-        <p class="empty-state">@Localizer["NoResults"]</p>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600 text-sm">
+            @Localizer["NoResults"]
+        </div>
     }
     else
     {
-        <div class="post-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach (var post in filteredPosts)
             {
                 <PostCard Post="@post" />
@@ -32,23 +68,53 @@
 </section>
 
 @code {
+    private const int MaxTagFilters = 12;
+
     private bool isLoading = true;
     private string searchText = string.Empty;
+    private string? selectedTag;
     private List<PostMetadata> allPosts = new();
     private List<PostMetadata> filteredPosts = new();
+    private List<string> availableTags = new();
 
     protected override async Task OnInitializedAsync()
     {
         var posts = await BlogService.GetPostsAsync();
         allPosts = posts.OrderByDescending(post => post.Date).ToList();
-        filteredPosts = allPosts;
+        availableTags = allPosts
+            .SelectMany(post => post.Tags)
+            .Where(tag => !string.IsNullOrWhiteSpace(tag))
+            .GroupBy(tag => tag.Trim(), StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(group => group.Count())
+            .ThenBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+            .Take(MaxTagFilters)
+            .Select(group => group.First())
+            .ToList();
+        ApplyFilters();
         isLoading = false;
     }
 
     private Task OnSearchChanged(string value)
     {
         searchText = value;
-        filteredPosts = SearchService.FilterPosts(allPosts, searchText, tag: null).ToList();
+        ApplyFilters();
         return Task.CompletedTask;
     }
+
+    private void SelectTag(string? tag)
+    {
+        selectedTag = tag is not null && string.Equals(selectedTag, tag, StringComparison.OrdinalIgnoreCase)
+            ? null
+            : tag;
+        ApplyFilters();
+    }
+
+    private void ApplyFilters()
+    {
+        filteredPosts = SearchService.FilterPosts(allPosts, searchText, selectedTag).ToList();
+    }
+
+    private static string GetTagPillClass(bool isActive) => isActive
+        ? "px-3 py-1.5 rounded-full text-xs font-medium border bg-indigo-600 text-white border-indigo-600 transition-colors cursor-pointer"
+        : "px-3 py-1.5 rounded-full text-xs font-medium border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors cursor-pointer";
 }
