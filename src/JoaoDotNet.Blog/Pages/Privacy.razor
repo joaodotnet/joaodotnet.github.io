@@ -3,23 +3,56 @@
 
 <PageTitle>@Localizer["PageTitle"]</PageTitle>
 
-<section class="section">
-    <div class="section-header">
-        <h1>@Localizer["Title"]</h1>
+<section aria-labelledby="privacy-heading">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-4">
+        <h1 id="privacy-heading" class="text-[clamp(1.85rem,1.4rem+1.5vw,2.5rem)] font-extrabold tracking-tight text-slate-900 mb-3">@Localizer["Title"]</h1>
+        <p class="text-slate-600 text-base sm:text-lg max-w-2xl text-pretty">@Localizer["Intro"]</p>
     </div>
 
-    <div class="info-card">
-        <p>@Localizer["Intro"]</p>
-        <h2>@Localizer["Section_Analytics_Title"]</h2>
-        <p>@Localizer["Section_Analytics_Body"]</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                    <path d="M18 17V9" />
+                    <path d="M13 17V5" />
+                    <path d="M8 17v-3" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Analytics_Title"]</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">@Localizer["Section_Analytics_Body"]</p>
+        </article>
 
-        <h2>@Localizer["Section_Data_Title"]</h2>
-        <p>@Localizer["Section_Data_Body"]</p>
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Data_Title"]</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">@Localizer["Section_Data_Body"]</p>
+        </article>
 
-        <h2>@Localizer["Section_Rights_Title"]</h2>
-        <p>@Localizer["Section_Rights_Body"]</p>
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Rights_Title"]</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">@Localizer["Section_Rights_Body"]</p>
+        </article>
 
-        <h2>@Localizer["Section_Contact_Title"]</h2>
-        <p>@Localizer["Section_Contact_Body"]</p>
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">@Localizer["Section_Contact_Title"]</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">@Localizer["Section_Contact_Body"]</p>
+        </article>
     </div>
 </section>

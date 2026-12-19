@@ -1,5 +1,8 @@
-<div class="loading-spinner" role="status" aria-live="polite">
-    <span class="spinner-dot"></span>
-    <span class="spinner-dot"></span>
-    <span class="spinner-dot"></span>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
+
+<div class="loading-spinner flex items-center justify-center gap-2 py-8" role="status" aria-live="polite">
+    <span class="spinner-dot bg-indigo-600" aria-hidden="true"></span>
+    <span class="spinner-dot bg-indigo-600" aria-hidden="true"></span>
+    <span class="spinner-dot bg-indigo-600" aria-hidden="true"></span>
+    <span class="sr-only">@Localizer["Loading"]</span>
 </div>

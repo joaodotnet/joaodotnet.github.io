@@ -39,8 +39,26 @@
   <data name="Hero_ImageAlt" xml:space="preserve">
     <value>Foto de Perfil de João Gonçalves</value>
   </data>
+  <data name="Hero_PortraitLabel" xml:space="preserve">
+    <value>João Gonçalves</value>
+  </data>
+  <data name="Hero_Stat1_Value" xml:space="preserve">
+    <value>18+</value>
+  </data>
+  <data name="Hero_Stat1_Label" xml:space="preserve">
+    <value>Anos em Azure &amp; .NET</value>
+  </data>
+  <data name="Hero_Stat2_Value" xml:space="preserve">
+    <value>AI &amp; SDD</value>
+  </data>
+  <data name="Hero_Stat2_Label" xml:space="preserve">
+    <value>Engenharia Agêntica</value>
+  </data>
   <data name="LatestPosts" xml:space="preserve">
     <value>Últimos Artigos</value>
+  </data>
+  <data name="LatestPosts_ViewAll" xml:space="preserve">
+    <value>Ver todos</value>
   </data>
   <data name="LatestPosts_Empty" xml:space="preserve">
     <value>Ainda não existem artigos publicados.</value>

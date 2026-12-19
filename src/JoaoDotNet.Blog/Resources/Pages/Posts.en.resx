@@ -21,6 +21,15 @@
   <data name="Search_Placeholder" xml:space="preserve">
     <value>Search posts...</value>
   </data>
+  <data name="Search_Clear" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="PostsCountLabel" xml:space="preserve">
+    <value>posts</value>
+  </data>
   <data name="NoResults" xml:space="preserve">
     <value>No posts found.</value>
   </data>

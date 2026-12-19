@@ -4,7 +4,12 @@
 
 <PageTitle>@Localizer["NotFound_Title"]</PageTitle>
 
-<section class="section">
-	<h1>@Localizer["NotFound_Title"]</h1>
-	<p class="empty-state">@Localizer["NotFound_Body"]</p>
+<section class="max-w-lg mx-auto my-12 bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 text-center flex flex-col items-center gap-4">
+    <span class="font-mono text-sm font-bold px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">404</span>
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">@Localizer["NotFound_Title"]</h1>
+    <p class="text-slate-600 text-base max-w-sm">@Localizer["NotFound_Body"]</p>
+    <a href=""
+       class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors min-h-11 mt-2 no-underline">
+        @Localizer["NotFound_BackHome"]
+    </a>
 </section>
