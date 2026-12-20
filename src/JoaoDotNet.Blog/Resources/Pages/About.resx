@@ -16,7 +16,7 @@
     <value>Sobre Mim</value>
   </data>
   <data name="Hero_Kicker" xml:space="preserve">
-    <value>Arquiteto de Soluções .NET</value>
+    <value>Arquiteto de Soluções</value>
   </data>
   <data name="Hero_Title" xml:space="preserve">
     <value>Olá, sou o João Gonçalves</value>
@@ -25,7 +25,7 @@
     <value>Profissional com mais de 18 anos de experiência na conceção de soluções de TI de alto desempenho, agora impulsionadas por Inteligência Artificial e agentes de desenvolvimento avançados.</value>
   </data>
   <data name="Bio_Intro" xml:space="preserve">
-    <value>Alia um profundo conhecimento técnico ao compromisso com as melhores práticas, traduzindo necessidades de negócio em arquiteturas robustas e escaláveis. Vasta experiência na liderança de equipas e na execução de projetos complexos, com especialização em tecnologias Microsoft (.NET, Azure, Blazor). Apaixonado pelo desenvolvimento de aplicações cloud-native, microsserviços e desenvolvimento full-stack para construir aplicações web de alto desempenho e APIs RESTful.&lt;br/&gt;&lt;br/&gt;Recentemente, transformou os seus fluxos de trabalho de engenharia através da adoção intensiva de ferramentas avançadas de Inteligência Artificial. É um entusiasta do "vibe coding" e do "spec-driven development", utilizando o GitHub Copilot (com Spec-Kit) e o Claude Code. Possui experiência prática na orquestração de ecossistemas assistidos por IA e na utilização de funcionalidades avançadas de inteligência artificial para elevar exponencialmente a produtividade e a qualidade do código entregue.</value>
+    <value>Alia um profundo conhecimento técnico ao compromisso com as melhores práticas, traduzindo necessidades de negócio em arquiteturas robustas e escaláveis. Vasta experiência na liderança de equipas e na execução de projetos complexos, com especialização em tecnologias Microsoft (.NET, Azure, Blazor, Aspire). Apaixonado pelo desenvolvimento de aplicações cloud-native, microsserviços e desenvolvimento full-stack para construir aplicações web de alto desempenho e APIs RESTful.&lt;br/&gt;&lt;br/&gt;Recentemente, transformou os seus fluxos de trabalho de engenharia através da adoção intensiva de engenharia assistida por IA e fluxos agênticos. Focado em spec-driven development e agent harnesses, utiliza GitHub Copilot (com Spec-Kit), Claude Code, Codex e Antigravity, a par do Microsoft Foundry e do Microsoft Agent Framework. Possui experiência prática na orquestração de ecossistemas assistidos por IA para elevar a produtividade de engenharia e a qualidade do software entregue.</value>
   </data>
   <data name="Section_Experience" xml:space="preserve">
     <value>Experiência</value>
@@ -102,6 +102,9 @@
   <data name="Skill_10" xml:space="preserve">
     <value>Blazor</value>
   </data>
+  <data name="Skill_11" xml:space="preserve">
+    <value>Aspire</value>
+  </data>
   <data name="SkillsBand_Core_Kicker" xml:space="preserve">
     <value>03 / Core Stack</value>
   </data>
@@ -116,6 +119,9 @@
   </data>
   <data name="SkillTag_Blazor" xml:space="preserve">
     <value>Web UI</value>
+  </data>
+  <data name="SkillTag_Aspire" xml:space="preserve">
+    <value>Cloud-Native</value>
   </data>
   <data name="SkillsBand_AI_Kicker" xml:space="preserve">
     <value>01 / IA &amp; Engenharia Agêntica</value>
@@ -133,13 +139,19 @@
     <value>Microsoft Foundry &amp; Azure AI</value>
   </data>
   <data name="Skill_AI_4" xml:space="preserve">
-    <value>GitHub Copilot</value>
+    <value>Microsoft Agent Framework</value>
   </data>
   <data name="Skill_AI_5" xml:space="preserve">
-    <value>Claude Code</value>
+    <value>GitHub Copilot</value>
   </data>
   <data name="Skill_AI_6" xml:space="preserve">
+    <value>Claude Code</value>
+  </data>
+  <data name="Skill_AI_7" xml:space="preserve">
     <value>Codex</value>
+  </data>
+  <data name="Skill_AI_8" xml:space="preserve">
+    <value>Antigravity</value>
   </data>
   <data name="SkillsBand_Architecture_Kicker" xml:space="preserve">
     <value>02 / Arquitetura &amp; Engenharia</value>
@@ -158,14 +170,5 @@
   </data>
   <data name="Certification_VerifyCredential" xml:space="preserve">
     <value>Ver credencial</value>
-  </data>
-  <data name="Cert_1" xml:space="preserve">
-    <value>Microsoft Certified: Azure Developer Associate</value>
-  </data>
-  <data name="Cert_2" xml:space="preserve">
-    <value>Scrum Professional</value>
-  </data>
-  <data name="Cert_3" xml:space="preserve">
-    <value>Design Systems for Product Teams</value>
   </data>
 </root>
