@@ -3,34 +3,43 @@
 
 <PageTitle>@Localizer["PageTitle"]</PageTitle>
 
-<section class="section">
-    <div class="section-header">
-        <h1>@Localizer["Title"]</h1>
+<section aria-labelledby="contact-title" class="flex-1 flex flex-col">
+    <div class="px-6 sm:px-10 lg:px-12 py-8 sm:py-10 border-b border-zinc-200 bg-white">
+        <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent mb-2">// 01</p>
+        <h1 id="contact-title" class="text-[clamp(1.85rem,1.35rem+1.6vw,2.75rem)] font-bold tracking-[-0.025em] text-ink mb-3">@Localizer["Title"]</h1>
+        <p class="text-zinc-700 text-base sm:text-lg max-w-[60ch] m-0">@Localizer["Intro"]</p>
     </div>
 
-    <div class="info-card">
-        <p>@Localizer["Intro"]</p>
-
-        <h2>@Localizer["Section_Email_Title"]</h2>
-        <p>
-            @Localizer["Section_Email_Body"]
-            <a href="mailto:joao.goncalves81@outlook.com" class="contact-email">joao.goncalves81@outlook.com</a>
-        </p>
-
-        <h2>@Localizer["Section_Social_Title"]</h2>
-        <p>@Localizer["Section_Social_Body"]</p>
-        <div class="contact-links">
-            <a href="https://github.com/joaodotnet" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub profile">
-                <span class="contact-link-icon" aria-hidden="true">🔗</span>
-                <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/goncajf/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="LinkedIn profile">
-                <span class="contact-link-icon" aria-hidden="true">🔗</span>
-                <span>LinkedIn</span>
+    <div class="grid grid-cols-1 md:grid-cols-2 border-b border-zinc-200 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
+        <div class="p-6 sm:p-10 lg:px-12 bg-white flex flex-col justify-between gap-6 min-w-0">
+            <div class="flex flex-col gap-3">
+                <span class="font-mono text-xs tracking-[0.08em] text-[#52525B]">01 /</span>
+                <h2 class="text-lg font-bold text-ink m-0">@Localizer["Section_Email_Title"]</h2>
+                <p class="text-sm sm:text-base text-zinc-600 m-0">@Localizer["Section_Email_Body"]</p>
+            </div>
+            <a href="mailto:joao.goncalves81@outlook.com"
+               class="inline-flex items-center justify-center gap-2 self-start max-w-full px-5 py-3 min-h-11 rounded-[2px] bg-ink hover:bg-zinc-800 text-white font-mono text-xs sm:text-sm font-medium transition-colors [overflow-wrap:anywhere]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" class="shrink-0" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="1" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>joao.goncalves81@outlook.com</span>
             </a>
         </div>
 
-        <h2>@Localizer["Section_Privacy_Title"]</h2>
-        <p>@Localizer["Section_Privacy_Body"]</p>
+        <div class="p-6 sm:p-10 lg:px-12 bg-white flex flex-col justify-between gap-6 min-w-0">
+            <div class="flex flex-col gap-3">
+                <span class="font-mono text-xs tracking-[0.08em] text-[#52525B]">02 /</span>
+                <h2 class="text-lg font-bold text-ink m-0">@Localizer["Section_Social_Title"]</h2>
+                <p class="text-sm sm:text-base text-zinc-600 m-0">@Localizer["Section_Social_Body"]</p>
+            </div>
+            <SocialLinks />
+        </div>
+    </div>
+
+    <div class="flex-1 px-6 sm:px-10 lg:px-12 py-8 bg-paper">
+        <span class="block font-mono text-xs tracking-[0.08em] text-[#52525B] mb-2">03 /</span>
+        <h2 class="text-base font-bold text-ink mb-2">@Localizer["Section_Privacy_Title"]</h2>
+        <p class="text-sm sm:text-base text-zinc-600 max-w-[70ch] m-0">@Localizer["Section_Privacy_Body"]</p>
     </div>
 </section>

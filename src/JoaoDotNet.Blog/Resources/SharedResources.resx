@@ -57,4 +57,31 @@
   <data name="Error_Retry" xml:space="preserve">
     <value>Tentar novamente</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Saltar para o conteúdo</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Alternar menu</value>
+  </data>
+  <data name="Nav_PrimaryLabel" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="NotFound_BackHome" xml:space="preserve">
+    <value>Voltar ao início</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>A carregar...</value>
+  </data>
+  <data name="DateFormat_Short" xml:space="preserve">
+    <value>dd MMM yyyy</value>
+  </data>
+  <data name="Social_GitHubProfile" xml:space="preserve">
+    <value>Perfil GitHub</value>
+  </data>
+  <data name="Social_LinkedInProfile" xml:space="preserve">
+    <value>Perfil LinkedIn</value>
+  </data>
+  <data name="NotFound_Kicker" xml:space="preserve">
+    <value>// ERRO 404</value>
+  </data>
 </root>

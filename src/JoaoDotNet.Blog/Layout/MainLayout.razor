@@ -1,49 +1,80 @@
 @inherits LayoutComponentBase
+@implements IDisposable
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
+@inject NavigationManager NavigationManager
 
-<div class="app-shell">
-    <header class="site-header">
+<a href="@skipToContentHref" class="skip-link">@Localizer["SkipToContent"]</a>
+
+<div class="min-h-dvh flex flex-col bg-white text-ink">
+    <header class="sticky top-0 z-50 bg-white border-b border-zinc-200">
         <NavMenu />
     </header>
 
-    <main class="site-main">
+    <main id="main-content" tabindex="-1" class="flex-1 flex flex-col w-full max-w-[1200px] mx-auto border-x border-zinc-200 bg-white focus:outline-none">
         <ErrorBoundary @ref="errorBoundary">
             <ChildContent>
                 @Body
             </ChildContent>
             <ErrorContent Context="exception">
-                <section class="section">
-                    <div class="info-card">
-                        <h1>@Localizer["Error_Title"]</h1>
-                        <p>@Localizer["Error_Body"]</p>
+                <section class="p-8 sm:p-12 border-b border-zinc-200 bg-paper">
+                    <div class="max-w-2xl space-y-4">
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">@Localizer["Error_Title"]</h1>
+                        <p class="text-zinc-700 text-base leading-relaxed">@Localizer["Error_Body"]</p>
                         <EnvironmentView Include="Development">
-                            <pre class="notice error-details">@exception.Message</pre>
+                            <pre class="whitespace-pre-wrap [overflow-wrap:anywhere] overflow-x-auto bg-white border border-zinc-300 rounded-[2px] p-4 font-mono text-xs text-ink">@exception.Message</pre>
                         </EnvironmentView>
-                        <button type="button" class="btn btn-primary" @onclick="Recover">@Localizer["Error_Retry"]</button>
+                        <button type="button"
+                                class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 bg-ink text-white text-sm font-medium rounded-[2px] hover:bg-zinc-800 transition-colors cursor-pointer"
+                                @onclick="Recover">
+                            @Localizer["Error_Retry"]
+                        </button>
                     </div>
                 </section>
             </ErrorContent>
         </ErrorBoundary>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
+    <footer class="border-t border-zinc-200 bg-white">
+        <div class="max-w-[1200px] mx-auto px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-600">
             <span>joaodotnet &copy; @DateTime.UtcNow.Year</span>
-            <a class="footer-link" href="privacy">@Localizer["Nav_Privacy"]</a>
+            <a class="text-zinc-600 hover:text-ink underline underline-offset-4 decoration-zinc-300 hover:decoration-ink transition-colors min-h-[24px] inline-flex items-center" href="privacy">@Localizer["Nav_Privacy"]</a>
         </div>
     </footer>
 </div>
 
 @code {
     private ErrorBoundary? errorBoundary;
+    private string skipToContentHref = "#main-content";
+
+    protected override void OnInitialized()
+    {
+        UpdateSkipLink();
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
 
     protected override void OnParametersSet()
     {
         errorBoundary?.Recover();
     }
 
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        UpdateSkipLink();
+        StateHasChanged();
+    }
+
+    private void UpdateSkipLink()
+    {
+        skipToContentHref = $"{NavigationManager.Uri.Split('#')[0]}#main-content";
+    }
+
     private void Recover()
     {
         errorBoundary?.Recover();
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }

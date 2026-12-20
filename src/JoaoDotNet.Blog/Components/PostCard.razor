@@ -1,19 +1,19 @@
+@using System.Globalization
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Localizer
 
-<article class="post-card">
-    <div class="post-card-meta">
-        <span class="post-date">@Post.Date.ToString("D")</span>
-        <span class="post-read">@Post.ReadTimeMinutes @Localizer["ReadTime"]</span>
-    </div>
-    <h3 class="post-title">@Post.Title</h3>
-    <p class="post-summary">@Post.Summary</p>
-    <div class="post-tags">
-        @foreach (var tag in Post.Tags)
+<article class="swiss-post-card group relative hover:bg-[#FAFAFA] transition-colors">
+    <div class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-zinc-500"><time datetime="@Post.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@Post.Date.ToString(Localizer["DateFormat_Short"], CultureInfo.CurrentCulture).Replace(".", string.Empty).ToUpper(CultureInfo.CurrentCulture)</time> · @Post.ReadTimeMinutes @Localizer["ReadTime"]</div>
+    <h3 class="text-base sm:text-lg font-bold tracking-[-0.01em] leading-snug text-ink group-hover:text-accent transition-colors m-0">@Post.Title</h3>
+    <p class="text-sm text-zinc-600 leading-relaxed line-clamp-3 m-0">@Post.Summary</p>
+    <div class="swiss-tag-list self-end">
+        @foreach (var tag in Post.Tags.Take(3))
         {
             <TagBadge Text="@tag" />
         }
     </div>
-    <a class="post-link" href="post/@Post.Slug">@Localizer["ReadMore"]</a>
+    <div>
+        <a class="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-accent-hover after:content-[''] after:absolute after:inset-0" href="post/@Post.Slug"><span>@Localizer["ReadMore"]<span class="sr-only">: @Post.Title</span></span><span aria-hidden="true">→</span></a>
+    </div>
 </article>
 
 @code {

@@ -27,8 +27,16 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Restore
         run: dotnet restore JoaoDotNet.Blog.sln
+
+      - name: Build CSS
+        run: bash ./scripts/build-css.sh
 
       - name: Generate post index
         run: dotnet run --project src/JoaoDotNet.Blog.Tools --configuration Release

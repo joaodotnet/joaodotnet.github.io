@@ -15,9 +15,6 @@
   <data name="PageTitle" xml:space="preserve">
     <value>Início</value>
   </data>
-  <data name="Hero_Kicker" xml:space="preserve">
-    <value>Arquiteto de Soluções .NET</value>
-  </data>
   <data name="Hero_Title" xml:space="preserve">
     <value>Arquiteturas Escaláveis para Soluções Modernas</value>
   </data>
@@ -44,5 +41,47 @@
   </data>
   <data name="LatestPosts_Empty" xml:space="preserve">
     <value>Ainda não existem artigos publicados.</value>
+  </data>
+  <data name="Hero_Kicker_Full" xml:space="preserve">
+    <value>// ARQUITETO DE SOLUÇÕES .NET · 18+ ANOS</value>
+  </data>
+  <data name="Hero_Stack_Label" xml:space="preserve">
+    <value>STACK</value>
+  </data>
+  <data name="Hero_Stack_Value" xml:space="preserve">
+    <value>.NET 11 · Azure · Blazor</value>
+  </data>
+  <data name="Hero_Focus_Label" xml:space="preserve">
+    <value>FOCO</value>
+  </data>
+  <data name="Hero_Focus_Value" xml:space="preserve">
+    <value>IA &amp; Engenharia Agêntica</value>
+  </data>
+  <data name="Capabilities_Label" xml:space="preserve">
+    <value>Especialidades</value>
+  </data>
+  <data name="Cap1_Title" xml:space="preserve">
+    <value>Cloud &amp; Azure</value>
+  </data>
+  <data name="Cap1_Body" xml:space="preserve">
+    <value>Arquiteturas distribuídas de alta disponibilidade, APIs cloud-native e resiliência em Azure.</value>
+  </data>
+  <data name="Cap2_Title" xml:space="preserve">
+    <value>.NET &amp; Blazor</value>
+  </data>
+  <data name="Cap2_Body" xml:space="preserve">
+    <value>Sistemas modernos em .NET 11, monolitos modulares e aplicações Blazor WebAssembly.</value>
+  </data>
+  <data name="Cap3_Title" xml:space="preserve">
+    <value>IA &amp; Spec-Driven Dev</value>
+  </data>
+  <data name="Cap3_Body" xml:space="preserve">
+    <value>Fluxos de engenharia agêntica, desenho de harnesses e entrega guiada por especificações.</value>
+  </data>
+  <data name="Writing_Index" xml:space="preserve">
+    <value>02 / ARTIGOS</value>
+  </data>
+  <data name="LatestPosts_ViewAll" xml:space="preserve">
+    <value>Ver todos os artigos</value>
   </data>
 </root>

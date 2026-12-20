@@ -15,9 +15,6 @@
   <data name="PageTitle" xml:space="preserve">
     <value>Home</value>
   </data>
-  <data name="Hero_Kicker" xml:space="preserve">
-    <value>.NET Solution Architect</value>
-  </data>
   <data name="Hero_Title" xml:space="preserve">
     <value>Scalable Architectures for Modern Solutions</value>
   </data>
@@ -44,5 +41,47 @@
   </data>
   <data name="LatestPosts_Empty" xml:space="preserve">
     <value>No posts published yet.</value>
+  </data>
+  <data name="Hero_Kicker_Full" xml:space="preserve">
+    <value>// .NET SOLUTION ARCHITECT · 18+ YEARS</value>
+  </data>
+  <data name="Hero_Stack_Label" xml:space="preserve">
+    <value>STACK</value>
+  </data>
+  <data name="Hero_Stack_Value" xml:space="preserve">
+    <value>.NET 11 · Azure · Blazor</value>
+  </data>
+  <data name="Hero_Focus_Label" xml:space="preserve">
+    <value>FOCUS</value>
+  </data>
+  <data name="Hero_Focus_Value" xml:space="preserve">
+    <value>AI &amp; Agentic Engineering</value>
+  </data>
+  <data name="Capabilities_Label" xml:space="preserve">
+    <value>Capabilities</value>
+  </data>
+  <data name="Cap1_Title" xml:space="preserve">
+    <value>Cloud &amp; Azure</value>
+  </data>
+  <data name="Cap1_Body" xml:space="preserve">
+    <value>High-availability distributed architectures, cloud-native APIs, and Azure resilience.</value>
+  </data>
+  <data name="Cap2_Title" xml:space="preserve">
+    <value>.NET &amp; Blazor</value>
+  </data>
+  <data name="Cap2_Body" xml:space="preserve">
+    <value>Modern .NET 11 systems, modular monoliths, and static Blazor WebAssembly apps.</value>
+  </data>
+  <data name="Cap3_Title" xml:space="preserve">
+    <value>AI &amp; Spec-Driven Dev</value>
+  </data>
+  <data name="Cap3_Body" xml:space="preserve">
+    <value>Agentic engineering workflows, harness design, and structured spec-driven delivery.</value>
+  </data>
+  <data name="Writing_Index" xml:space="preserve">
+    <value>02 / WRITING</value>
+  </data>
+  <data name="LatestPosts_ViewAll" xml:space="preserve">
+    <value>View all posts</value>
   </data>
 </root>

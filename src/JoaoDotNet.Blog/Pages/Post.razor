@@ -1,45 +1,58 @@
 @page "/post/{slug}"
+@using System.Globalization
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Post> Localizer
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> SharedLocalizer
 @inject BlogService BlogService
 
 <PageTitle>@pageTitle</PageTitle>
 
-<section class="section">
-    @if (isLoading)
-    {
+<div class="px-6 sm:px-8 py-4 border-b border-zinc-200 bg-white">
+    <a href="posts" class="inline-flex items-center gap-1.5 py-2 -my-2 min-h-[28px] font-mono text-xs uppercase tracking-[0.06em] text-zinc-600 hover:text-accent transition-colors"><span aria-hidden="true">←</span> @Localizer["BackToPosts"]</a>
+</div>
+
+@if (isLoading)
+{
+    <div class="px-6 sm:px-10 lg:px-14 py-16 bg-white flex justify-center">
         <LoadingSpinner />
-    }
-    else if (postMetadata is null)
-    {
-        <p class="empty-state">@Localizer["NotFound"]</p>
-    }
-    else
-    {
-        <div class="post-header">
-            <h1>@postMetadata.Title</h1>
-            <div class="post-header-meta">
-                <span>@postMetadata.Date.ToString("D")</span>
-                <span>@postMetadata.ReadTimeMinutes @Localizer["ReadTime"]</span>
-            </div>
-            <div class="post-tags">
+    </div>
+}
+else if (postMetadata is null)
+{
+    <div class="px-6 sm:px-10 lg:px-14 py-16 bg-white">
+        <p class="text-sm font-mono text-zinc-600 m-0">@Localizer["NotFound"]</p>
+    </div>
+}
+else
+{
+    <article>
+        <header class="px-6 sm:px-10 lg:px-14 py-8 sm:py-12 border-b border-zinc-200 bg-paper">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-zinc-600 mt-0 mb-3"><time datetime="@postMetadata.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@postMetadata.Date.ToString(SharedLocalizer["DateFormat_Short"], CultureInfo.CurrentCulture).Replace(".", string.Empty).ToUpper(CultureInfo.CurrentCulture)</time> · @postMetadata.ReadTimeMinutes @Localizer["ReadTime"]</p>
+            <h1 class="text-[clamp(1.75rem,1.25rem+1.8vw,2.75rem)] font-bold tracking-[-0.025em] leading-[1.12] text-ink max-w-[30ch] mt-0 mx-0 mb-5">@postMetadata.Title</h1>
+            <div class="swiss-tag-list">
                 @foreach (var tag in postMetadata.Tags)
                 {
                     <TagBadge Text="@tag" />
                 }
             </div>
-        </div>
+        </header>
 
         @if (isFallback)
         {
-            <div class="notice">
-                <strong>@Localizer["FallbackTitle"]</strong>
-                <p>@Localizer["FallbackBody"]</p>
+            <div class="px-6 sm:px-10 lg:px-14 py-5 border-b border-zinc-200 border-l-4 border-l-amber-600 bg-amber-50 text-amber-950" role="status">
+                <strong class="text-sm font-semibold">@Localizer["FallbackTitle"]</strong>
+                <p class="text-sm m-0 mt-1">@Localizer["FallbackBody"]</p>
             </div>
         }
 
-        <MarkdownRenderer Markdown="@postContent" />
-    }
-</section>
+        <div class="px-6 sm:px-10 lg:px-14 py-8 sm:py-12 bg-white overflow-x-auto">
+            <MarkdownRenderer Markdown="@postContent" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-4 border-t border-zinc-200 bg-paper">
+            <a href="posts" class="inline-flex items-center gap-1.5 py-2 -my-2 min-h-[28px] font-mono text-xs uppercase tracking-[0.06em] text-zinc-600 hover:text-accent transition-colors"><span aria-hidden="true">←</span> @Localizer["BackToPosts"]</a>
+        </div>
+    </article>
+}
 
 @code {
     [Parameter]

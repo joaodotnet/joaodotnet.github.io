@@ -24,4 +24,22 @@
   <data name="NoResults" xml:space="preserve">
     <value>Nenhum artigo encontrado.</value>
   </data>
+  <data name="Archive_Index" xml:space="preserve">
+    <value>// 01 · ARQUIVO</value>
+  </data>
+  <data name="Search_Clear" xml:space="preserve">
+    <value>Limpar pesquisa</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="PostsCountLabel" xml:space="preserve">
+    <value>artigos</value>
+  </data>
+  <data name="PostCountLabelSingular" xml:space="preserve">
+    <value>artigo</value>
+  </data>
+  <data name="Filter_TagsLabel" xml:space="preserve">
+    <value>Filtrar por etiqueta</value>
+  </data>
 </root>
