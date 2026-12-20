@@ -43,13 +43,13 @@
     <value>No posts published yet.</value>
   </data>
   <data name="Hero_Kicker_Full" xml:space="preserve">
-    <value>// .NET SOLUTION ARCHITECT · 18+ YEARS</value>
+    <value>// SOLUTIONS ARCHITECT · 18+ YEARS</value>
   </data>
   <data name="Hero_Stack_Label" xml:space="preserve">
     <value>STACK</value>
   </data>
   <data name="Hero_Stack_Value" xml:space="preserve">
-    <value>.NET 11 · Azure · Blazor</value>
+    <value>.NET · Azure · Blazor · Aspire</value>
   </data>
   <data name="Hero_Focus_Label" xml:space="preserve">
     <value>FOCUS</value>
@@ -70,7 +70,7 @@
     <value>.NET &amp; Blazor</value>
   </data>
   <data name="Cap2_Body" xml:space="preserve">
-    <value>Modern .NET 11 systems, modular monoliths, and static Blazor WebAssembly apps.</value>
+    <value>Modern .NET systems, modular monoliths, and Blazor applications.</value>
   </data>
   <data name="Cap3_Title" xml:space="preserve">
     <value>AI &amp; Spec-Driven Dev</value>

@@ -16,7 +16,7 @@
     <value>About</value>
   </data>
   <data name="Hero_Kicker" xml:space="preserve">
-    <value>.NET Solution Architect</value>
+    <value>Solutions Architect</value>
   </data>
   <data name="Hero_Title" xml:space="preserve">
     <value>Hi, I'm João Gonçalves</value>
@@ -25,7 +25,7 @@
     <value>Professional with over 18 years of experience in designing high-performance IT solutions, now supercharged by Artificial Intelligence and advanced development agents.</value>
   </data>
   <data name="Bio_Intro" xml:space="preserve">
-    <value>Combines deep technical expertise with a commitment to best practices, translating business needs into robust, scalable architectures. Extensive experience leading teams and executing complex projects, specializing in Microsoft technologies (.NET, Azure, Blazor). Passionate about cloud-native applications, microservices, and full-stack development to build high-performance web applications and RESTful APIs.&lt;br/&gt;&lt;br/&gt;Recently transformed engineering workflows through the intensive adoption of advanced AI tools. An enthusiast of "vibe coding" and spec-driven development, leveraging GitHub Copilot (with Spec-Kit) and Claude Code. Possesses hands-on experience orchestrating AI-assisted ecosystems and utilizing advanced AI features to exponentially elevate productivity and the quality of delivered code.</value>
+    <value>Combines deep technical expertise with a commitment to best practices, translating business needs into robust, scalable architectures. Extensive experience leading teams and executing complex projects, specializing in Microsoft technologies (.NET, Azure, Blazor, Aspire). Passionate about cloud-native applications, microservices, and full-stack development to build high-performance web applications and RESTful APIs.&lt;br/&gt;&lt;br/&gt;Recently transformed engineering workflows through the intensive adoption of AI-assisted engineering and agentic workflows. Focused on spec-driven development and agent harnesses, leveraging GitHub Copilot (with Spec-Kit), Claude Code, Codex, and Antigravity, alongside Microsoft Foundry and the Microsoft Agent Framework. Possesses hands-on experience orchestrating AI-assisted ecosystems to elevate engineering productivity and the quality of delivered software.</value>
   </data>
   <data name="Section_Experience" xml:space="preserve">
     <value>Experience</value>
@@ -102,6 +102,9 @@
   <data name="Skill_10" xml:space="preserve">
     <value>Blazor</value>
   </data>
+  <data name="Skill_11" xml:space="preserve">
+    <value>Aspire</value>
+  </data>
   <data name="SkillsBand_Core_Kicker" xml:space="preserve">
     <value>03 / Core Stack</value>
   </data>
@@ -116,6 +119,9 @@
   </data>
   <data name="SkillTag_Blazor" xml:space="preserve">
     <value>Web UI</value>
+  </data>
+  <data name="SkillTag_Aspire" xml:space="preserve">
+    <value>Cloud-Native</value>
   </data>
   <data name="SkillsBand_AI_Kicker" xml:space="preserve">
     <value>01 / AI &amp; Agentic Engineering</value>
@@ -133,13 +139,19 @@
     <value>Microsoft Foundry &amp; Azure AI</value>
   </data>
   <data name="Skill_AI_4" xml:space="preserve">
-    <value>GitHub Copilot</value>
+    <value>Microsoft Agent Framework</value>
   </data>
   <data name="Skill_AI_5" xml:space="preserve">
-    <value>Claude Code</value>
+    <value>GitHub Copilot</value>
   </data>
   <data name="Skill_AI_6" xml:space="preserve">
+    <value>Claude Code</value>
+  </data>
+  <data name="Skill_AI_7" xml:space="preserve">
     <value>Codex</value>
+  </data>
+  <data name="Skill_AI_8" xml:space="preserve">
+    <value>Antigravity</value>
   </data>
   <data name="SkillsBand_Architecture_Kicker" xml:space="preserve">
     <value>02 / Architecture &amp; Engineering</value>
@@ -158,14 +170,5 @@
   </data>
   <data name="Certification_VerifyCredential" xml:space="preserve">
     <value>Verify credential</value>
-  </data>
-  <data name="Cert_1" xml:space="preserve">
-    <value>Microsoft Certified: Azure Developer Associate</value>
-  </data>
-  <data name="Cert_2" xml:space="preserve">
-    <value>Scrum Professional</value>
-  </data>
-  <data name="Cert_3" xml:space="preserve">
-    <value>Design Systems for Product Teams</value>
   </data>
 </root>

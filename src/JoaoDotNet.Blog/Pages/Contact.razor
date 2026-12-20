@@ -10,35 +10,17 @@
         <p class="text-zinc-700 text-base sm:text-lg max-w-[60ch] m-0">@Localizer["Intro"]</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 border-b border-zinc-200 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-        <div class="p-6 sm:p-10 lg:px-12 bg-white flex flex-col justify-between gap-6 min-w-0">
-            <div class="flex flex-col gap-3">
-                <span class="font-mono text-xs tracking-[0.08em] text-[#52525B]">01 /</span>
-                <h2 class="text-lg font-bold text-ink m-0">@Localizer["Section_Email_Title"]</h2>
-                <p class="text-sm sm:text-base text-zinc-600 m-0">@Localizer["Section_Email_Body"]</p>
-            </div>
-            <a href="mailto:joao.goncalves81@outlook.com"
-               class="inline-flex items-center justify-center gap-2 self-start max-w-full px-5 py-3 min-h-11 rounded-[2px] bg-ink hover:bg-zinc-800 text-white font-mono text-xs sm:text-sm font-medium transition-colors [overflow-wrap:anywhere]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" class="shrink-0" aria-hidden="true">
-                    <rect width="20" height="16" x="2" y="4" rx="1" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span>joao.goncalves81@outlook.com</span>
-            </a>
+    <div class="p-6 sm:p-10 lg:px-12 border-b border-zinc-200 bg-white flex flex-col gap-6 min-w-0">
+        <div class="flex flex-col gap-3">
+            <span class="font-mono text-xs tracking-[0.08em] text-[#52525B]">01 /</span>
+            <h2 class="text-lg font-bold text-ink m-0">@Localizer["Section_Social_Title"]</h2>
+            <p class="text-sm sm:text-base text-zinc-600 max-w-[65ch] m-0">@Localizer["Section_Social_Body"]</p>
         </div>
-
-        <div class="p-6 sm:p-10 lg:px-12 bg-white flex flex-col justify-between gap-6 min-w-0">
-            <div class="flex flex-col gap-3">
-                <span class="font-mono text-xs tracking-[0.08em] text-[#52525B]">02 /</span>
-                <h2 class="text-lg font-bold text-ink m-0">@Localizer["Section_Social_Title"]</h2>
-                <p class="text-sm sm:text-base text-zinc-600 m-0">@Localizer["Section_Social_Body"]</p>
-            </div>
-            <SocialLinks />
-        </div>
+        <SocialLinks />
     </div>
 
     <div class="flex-1 px-6 sm:px-10 lg:px-12 py-8 bg-paper">
-        <span class="block font-mono text-xs tracking-[0.08em] text-[#52525B] mb-2">03 /</span>
+        <span class="block font-mono text-xs tracking-[0.08em] text-[#52525B] mb-2">02 /</span>
         <h2 class="text-base font-bold text-ink mb-2">@Localizer["Section_Privacy_Title"]</h2>
         <p class="text-sm sm:text-base text-zinc-600 max-w-[70ch] m-0">@Localizer["Section_Privacy_Body"]</p>
     </div>
