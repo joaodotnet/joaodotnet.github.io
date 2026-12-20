@@ -1,93 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 320" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19"/>
-      <stop offset="100%" stop-color="#141c2e"/>
-    </linearGradient>
-    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0078d4"/>
-      <stop offset="50%" stop-color="#50e6ff"/>
-      <stop offset="100%" stop-color="#0078d4"/>
-    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38daf0" />
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#005A9E"/>
     </marker>
     <marker id="dashedArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0078d4" />
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52525B"/>
     </marker>
   </defs>
-  
-  <rect width="100%" height="100%" fill="url(#bg)" rx="12"/>
 
-  <!-- Subtle grid pattern -->
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
-  </pattern>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
   <rect width="100%" height="100%" fill="url(#grid)"/>
 
   <!-- Title banner -->
-  <text x="540" y="38" fill="#50e6ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">MY AZURE AI CERTIFICATION ROADMAP</text>
+  <text x="540" y="36" fill="#005A9E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="1.5" text-anchor="middle">// MY AZURE AI CERTIFICATION ROADMAP</text>
 
   <!-- Left Block: Preparation Pillars -->
   <g transform="translate(40, 65)">
-    <rect width="300" height="220" rx="10" fill="#131a2a" stroke="#1d2d4a" stroke-width="1.5"/>
-    <text x="150" y="30" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Preparation Pillars</text>
-    
-    <rect x="15" y="48" width="270" height="46" rx="6" fill="#1b253b" stroke="#0078d4" stroke-width="1"/>
-    <text x="25" y="68" fill="#50e6ff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">1. Hands-on Experience</text>
-    <text x="25" y="84" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10">Microsoft Foundry, Azure AI SDKs, Portal</text>
+    <rect width="300" height="220" rx="2" fill="#F7F7F5" stroke="#D4D4D8" stroke-width="1.5"/>
+    <text x="150" y="30" fill="#111111" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Preparation Pillars</text>
 
-    <rect x="15" y="104" width="270" height="46" rx="6" fill="#1b253b" stroke="#0078d4" stroke-width="1"/>
-    <text x="25" y="124" fill="#50e6ff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">2. Architectural Training</text>
-    <text x="25" y="140" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10">Microsoft Agent Framework Seminars</text>
+    <rect x="15" y="48" width="270" height="46" rx="2" fill="#FFFFFF" stroke="#B3D4EC" stroke-width="1"/>
+    <text x="27" y="68" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1. Hands-on Experience</text>
+    <text x="27" y="84" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5">Microsoft Foundry, Azure AI SDKs, Portal</text>
 
-    <rect x="15" y="160" width="270" height="46" rx="6" fill="#1b253b" stroke="#0078d4" stroke-width="1"/>
-    <text x="25" y="180" fill="#50e6ff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">3. Practice &amp; Validation</text>
-    <text x="25" y="196" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10">Whizlabs &amp; Udemy Practice Exams</text>
+    <rect x="15" y="104" width="270" height="46" rx="2" fill="#FFFFFF" stroke="#B3D4EC" stroke-width="1"/>
+    <text x="27" y="124" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2. Architectural Training</text>
+    <text x="27" y="140" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5">Microsoft Agent Framework Seminars</text>
+
+    <rect x="15" y="160" width="270" height="46" rx="2" fill="#FFFFFF" stroke="#B3D4EC" stroke-width="1"/>
+    <text x="27" y="180" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">3. Practice &amp; Validation</text>
+    <text x="27" y="196" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5">Whizlabs &amp; Udemy Practice Exams</text>
   </g>
 
   <!-- Arrow 1 -->
-  <line x1="340" y1="175" x2="390" y2="175" stroke="#38daf0" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="175" x2="390" y2="175" stroke="#005A9E" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- Middle Block: Milestone Achieved -->
   <g transform="translate(395, 65)">
-    <rect width="310" height="220" rx="10" fill="#102a45" stroke="#0078d4" stroke-width="2"/>
-    <rect x="20" y="-12" width="130" height="24" rx="12" fill="#107c41"/>
-    <text x="85" y="4" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">✓ ACHIEVED</text>
+    <rect width="310" height="220" rx="2" fill="#EBF4FA" stroke="#005A9E" stroke-width="2"/>
+    <rect x="20" y="-12" width="112" height="24" rx="2" fill="#166534"/>
+    <text x="76" y="4" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.6" text-anchor="middle">&#10003; ACHIEVED</text>
 
-    <text x="155" y="45" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Microsoft Certified</text>
-    <text x="155" y="68" fill="#50e6ff" font-family="Segoe UI, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Azure AI Fundamentals</text>
-    <text x="155" y="88" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">(AI-901)</text>
+    <text x="155" y="45" fill="#111111" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Microsoft Certified</text>
+    <text x="155" y="68" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Azure AI Fundamentals</text>
+    <text x="155" y="88" fill="#52525B" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" text-anchor="middle">(AI-901)</text>
 
-    <line x1="20" y1="108" x2="290" y2="108" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4,4"/>
+    <line x1="20" y1="108" x2="290" y2="108" stroke="#B3D4EC" stroke-width="1" stroke-dasharray="4,4"/>
 
-    <text x="155" y="132" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Solidified AI Core Concepts</text>
-    <text x="155" y="152" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">Machine Learning, Computer Vision, NLP</text>
-    <text x="155" y="168" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">Generative AI &amp; Responsible AI Practices</text>
-    
-    <text x="155" y="198" fill="#38daf0" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">The Foundation Step</text>
+    <text x="155" y="132" fill="#111111" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Solidified AI Core Concepts</text>
+    <text x="155" y="152" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">Machine Learning, Computer Vision, NLP</text>
+    <text x="155" y="168" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">Generative AI &amp; Responsible AI Practices</text>
+
+    <text x="155" y="198" fill="#004275" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" text-anchor="middle">THE FOUNDATION STEP</text>
   </g>
 
   <!-- Arrow 2 -->
-  <line x1="705" y1="175" x2="755" y2="175" stroke="#0078d4" stroke-width="2.5" stroke-dasharray="5,5" marker-end="url(#dashedArrow)"/>
+  <line x1="705" y1="175" x2="755" y2="175" stroke="#52525B" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#dashedArrow)"/>
 
   <!-- Right Block: Next Target -->
   <g transform="translate(760, 65)">
-    <rect width="280" height="220" rx="10" fill="#181926" stroke="#0078d4" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <rect x="20" y="-12" width="130" height="24" rx="12" fill="#0078d4"/>
-    <text x="85" y="4" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">🚀 NEXT TARGET</text>
+    <rect width="280" height="220" rx="2" fill="#FFFFFF" stroke="#005A9E" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <rect x="20" y="-12" width="124" height="24" rx="2" fill="#005A9E"/>
+    <text x="82" y="4" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.6" text-anchor="middle">NEXT TARGET</text>
 
-    <text x="140" y="45" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Microsoft Certified</text>
-    <text x="140" y="63" fill="#60a5fa" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Azure AI Apps &amp; Agents</text>
-    <text x="140" y="80" fill="#60a5fa" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Developer Associate</text>
-    <text x="140" y="96" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">(AI-103 • Tiago Costa Course)</text>
+    <text x="140" y="45" fill="#111111" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Microsoft Certified</text>
+    <text x="140" y="63" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Azure AI Apps &amp; Agents</text>
+    <text x="140" y="80" fill="#005A9E" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Developer Associate</text>
+    <text x="140" y="96" fill="#52525B" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" text-anchor="middle">(AI-103 · Tiago Costa Course)</text>
 
-    <line x1="20" y1="108" x2="260" y2="108" stroke="#334155" stroke-width="1"/>
+    <line x1="20" y1="108" x2="260" y2="108" stroke="#E4E4E7" stroke-width="1"/>
 
-    <text x="140" y="132" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11" text-anchor="middle">Building Production AI Agents</text>
-    <text x="140" y="152" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">Deep Azure AI Services Integration</text>
-    <text x="140" y="168" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="10" text-anchor="middle">Multi-Agent Systems &amp; Workflows</text>
-    
-    <text x="140" y="198" fill="#60a5fa" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">In Progress</text>
+    <text x="140" y="132" fill="#111111" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Building Production AI Agents</text>
+    <text x="140" y="152" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">Deep Azure AI Services Integration</text>
+    <text x="140" y="168" fill="#52525B" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">Multi-Agent Systems &amp; Workflows</text>
+
+    <text x="140" y="198" fill="#005A9E" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" text-anchor="middle">IN PROGRESS</text>
   </g>
 </svg>
